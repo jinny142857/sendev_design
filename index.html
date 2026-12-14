@@ -8,7 +8,7 @@
 <style>
 /* ─────────────────────────────────────────────
    유리(글래스) 디자인. 색은 아래 변수만 바꾸면 전체가 바뀝니다.
-   라이트(기본) / 다크(data-theme="dark"). 강사 화면에서만 위 줄 버튼으로 바꿉니다.
+   화면은 늘 밝은 바탕. 입장·차시 표지·why 장만 어두운 화면(요소에 data-theme="dark").
    색의 뜻: 채팅 파랑 / Build 초록 / 깃헙 보라 / 형광펜 노랑 / 노하우 금색
    ───────────────────────────────────────────── */
 @font-face{font-family:'Paperlogy';font-weight:600;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2) format('woff2')}
@@ -31,7 +31,7 @@
   --git:#7650F2;--git-l:rgba(118,80,242,.12);--git-d:#5131C2;
   --help:#EC4659;--help-l:rgba(236,70,89,.12);
   --hl:#FFD84D;--hl-l:rgba(255,216,77,.26);
-  --gold:#F3B21B;--know-bg:linear-gradient(135deg,rgba(255,221,110,.55),rgba(255,184,77,.30));--know-ink:#4A3300;--know-line:rgba(230,165,20,.55);
+  --gold:#F3B21B;--know-bg:#171A33;--know-ink:#fff;--know-line:transparent;--know-acc:#FFC940;
   --code:#0F1427;--code2:rgba(255,255,255,.06);--blank:#7BE0C3;
   --scrim:rgba(10,14,34,.45);
   color-scheme:light;
@@ -51,31 +51,10 @@
   --git:#AE93FF;--git-l:rgba(170,140,255,.15);--git-d:#D2C3FF;
   --help:#FF6E7E;--help-l:rgba(255,110,126,.16);
   --hl-l:rgba(255,216,77,.14);
-  --know-bg:linear-gradient(135deg,rgba(255,206,80,.20),rgba(255,150,60,.10));--know-ink:#FFE7A6;--know-line:rgba(255,200,80,.45);
+  --know-bg:rgba(255,255,255,.08);--know-ink:#fff;--know-line:transparent;--know-acc:#FFC940;
   --code:rgba(3,5,18,.62);--code2:rgba(255,255,255,.05);
   --scrim:rgba(0,0,8,.6);
   color-scheme:dark;
-}
-/* 강사 화면 다크: 따뜻한 먹색 + 주황 하나(2026-12-14). html에 data-theme=dark일 때만.
-   연수생(라이트) 화면의 입장·표지·why 장은 위의 남색 그대로 */
-html[data-theme=dark],html[data-theme=dark] [data-theme=dark]{
-  --bg:#12100E;
-  --a1:rgba(255,138,76,.10);--a2:rgba(232,194,122,.05);--a3:rgba(255,120,70,.06);--a4:rgba(255,170,110,.05);
-  --glass:rgba(255,244,230,.045);--glass2:rgba(255,244,230,.035);--glass3:rgba(255,244,230,.07);
-  --stroke:rgba(255,240,220,.10);--line:rgba(255,240,220,.08);--line2:rgba(255,240,220,.16);
-  --ink:#F4EEE4;--sub:#ADA496;--mute:#7E7669;--soft:rgba(255,240,220,.045);
-  --solid:#F4EEE4;--on-solid:#1A1714;
-  --sh:inset 0 1px 0 rgba(255,240,220,.05),0 24px 60px -24px rgba(0,0,0,.7);
-  --sh2:0 10px 30px -14px rgba(0,0,0,.6);
-  --pri:#FF8A4C;--pri2:#FF8A4C;--pri-d:#B9541E;--on-pri:#2A1204;
-  --chat:#93B1EE;--chat-l:rgba(147,177,238,.13);--chat-d:#C6D5F6;
-  --build:#72D1A8;--build-l:rgba(114,209,168,.12);--build-d:#AAE6CB;
-  --git:#BCA8EE;--git-l:rgba(188,168,238,.13);--git-d:#DACFF6;
-  --help:#FF7B7B;--help-l:rgba(255,123,123,.15);
-  --gold:#E8C27A;--hl-l:rgba(232,194,122,.18);
-  --know-bg:rgba(232,194,122,.09);--know-ink:#F2D9A6;--know-line:rgba(232,194,122,.35);
-  --code:rgba(0,0,0,.32);--code2:rgba(255,240,220,.04);
-  --scrim:rgba(0,0,0,.6);
 }
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -101,16 +80,39 @@ h1,h2,h3,p{margin:0}
 .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--pri);background:var(--glass3);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
 
 /* ── 입장 (항상 어두운 유리) ── */
-.join{position:relative;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg);overflow:hidden;color:var(--ink)}
+.join{position:relative;min-height:100vh;display:grid;place-items:center;padding:28px 24px;background:var(--bg);overflow:hidden;color:var(--ink)}
 .join::before{content:"";position:absolute;inset:-10%;background:radial-gradient(40% 32% at 14% 12%,var(--a1),transparent 70%),radial-gradient(36% 30% at 88% 26%,var(--a3),transparent 70%),radial-gradient(44% 36% at 76% 90%,var(--a4),transparent 70%);animation:drift 30s ease-in-out infinite alternate}
-.join .box{position:relative;width:min(460px,100%);background:var(--glass);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);border:1px solid var(--stroke);border-radius:28px;padding:38px 32px 28px;box-shadow:var(--sh);animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
-.join h1{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.25;letter-spacing:-.025em;margin:14px 0 8px}
-.join .jsub{color:var(--sub);margin-bottom:22px}
-.join label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px;color:var(--sub)}
-.join input{width:100%;padding:14px 16px;border:1px solid var(--line2);border-radius:14px;font-size:18px;background:var(--glass3);color:var(--ink)}
+.join .box{position:relative;width:min(430px,100%);text-align:center;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.join h1{margin:16px 0 0;font-family:var(--display);letter-spacing:-.03em;line-height:1.14;text-wrap:balance}
+.join h1 .j1{display:block;font-size:clamp(19px,2.6vw,24px);font-weight:700;color:var(--sub)}
+.join h1 .j2{display:block;margin-top:4px;font-size:clamp(40px,7vw,58px);font-weight:800;background:linear-gradient(100deg,var(--pri),var(--pri2) 55%,#FF8A4C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.jph{margin:14px 0 0;display:flex;justify-content:center;align-items:center;gap:8px;font-family:var(--display);font-size:13.5px;font-weight:800;color:var(--mute);letter-spacing:.02em}
+.jph i{font-style:normal;opacity:.5}
+.join .jsub{color:var(--sub);margin:2px 0 14px;font-size:15.5px}
+.join label{display:block;text-align:left;font-weight:700;font-size:13.5px;margin:12px 4px 5px;color:var(--sub)}
+.join input{width:100%;padding:13px 16px;border:1px solid var(--line2);border-radius:14px;font-size:17px;background:var(--glass3);color:var(--ink)}
 .join input::placeholder{color:var(--mute)}
-.join input:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 4px rgba(110,107,255,.25)}
-.join .code{font-family:var(--display);font-size:32px;letter-spacing:.34em;text-align:center;font-weight:800}
+.join input:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 4px rgba(110,107,255,.2)}
+.join .code{font-family:var(--display);font-size:34px;letter-spacing:.34em;text-indent:.34em;text-align:center;font-weight:800;padding:12px 10px;border-radius:18px;border-width:1.5px;box-shadow:var(--sh2)}
+.join .err{text-align:center}
+.join.leaving{position:fixed;inset:0;z-index:200;overflow:auto;transition:opacity .5s ease,transform .5s ease}
+.join.out{opacity:0;transform:scale(1.04);pointer-events:none}
+/* 자물쇠: 등각 선 그림. 고리(#lkS)는 스크립트가 들어 올리고 돌림 */
+.lock{--lkc:var(--pri);display:block;width:min(250px,58vw);height:auto;margin:8px auto 0;overflow:visible}
+.lock.open{--lkc:var(--build)}
+.lock.bad{--lkc:var(--help);animation:lkshake .45s cubic-bezier(.3,.7,.4,1)}
+.lock .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.lock .f1,.lock .f2,.lock .f3{stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;transition:fill .35s}
+.lock .f1{fill:#fff}
+.lock .f2{fill:color-mix(in srgb,var(--lkc) 16%,#fff)}
+.lock .f3{fill:color-mix(in srgb,var(--lkc) 34%,#fff)}
+.lock .hole{fill:var(--ink)}
+.lock .key{fill:var(--lkc);stroke:var(--ink);stroke-width:1.4;vector-effect:non-scaling-stroke;transition:fill .35s}
+.lock .so{fill:none;stroke:var(--ink);stroke-width:10;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.lock .si{fill:none;stroke:#fff;stroke-width:6.8;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.lock .sh{fill:rgba(40,44,110,.13);filter:blur(5px)}
+@keyframes lkshake{0%,100%{transform:none}20%{transform:translateX(-9px) rotate(-2deg)}40%{transform:translateX(8px) rotate(2deg)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){.lock.bad{animation:none}.join.leaving{transition:none}}
 .btn-main{width:100%;margin-top:24px;padding:16px;border-radius:16px;font-weight:800;font-size:18px}
 .btn-ghost{width:100%;margin-top:8px;padding:12px;border-radius:14px;color:var(--sub);font-size:15px;font-weight:600}
 .btn-ghost:hover{background:var(--soft);color:var(--ink)}
@@ -159,10 +161,9 @@ h1,h2,h3,p{margin:0}
 .chip.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--build);box-shadow:0 0 0 0 var(--build);animation:ping 2.4s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(15,166,116,.55)}70%,100%{box-shadow:0 0 0 7px rgba(15,166,116,0)}}
 .chip.code{font-family:var(--display);letter-spacing:.16em;font-weight:800}
-.tocbtn,.themebtn{display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap;padding:8px 13px;border-radius:12px;background:var(--glass3);border:1px solid var(--line);font-size:14px;font-weight:700;transition:background .15s}
-.tocbtn:hover,.themebtn:hover{background:var(--glass)}
+.tocbtn{display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap;padding:8px 13px;border-radius:12px;background:var(--glass3);border:1px solid var(--line);font-size:14px;font-weight:700;transition:background .15s}
+.tocbtn:hover{background:var(--glass)}
 .tocbtn[aria-expanded=true]{background:var(--solid);border-color:var(--solid);color:var(--on-solid)}
-.themebtn{width:40px;justify-content:center;padding:8px 0;font-size:16px}
 .backbar{position:sticky;top:60px;z-index:5;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:10px 16px;background:var(--hl);color:#3A2C00;font-weight:700;font-size:15px;box-shadow:0 8px 20px -12px rgba(160,120,0,.5)}
 .backbar button{background:#1A1400;color:#fff;padding:8px 14px;border-radius:10px;font-weight:800;font-size:14px}
 
@@ -236,9 +237,41 @@ body.teacher .lead{font-size:21px}
 .know ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
 .know li{font-size:18px;font-weight:700;line-height:1.5;border-radius:8px}
 body.teacher .know li{font-size:19.5px}
+/* 12-14 다시 디자인: 반짝이·동전 없이 짙은 판 + 색 띠 + 큰 번호 */
+.know{padding:20px 26px 22px 30px;border:0;border-radius:18px;box-shadow:none;overflow:hidden}
+.know::after{display:none}
+.know::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--know-acc)}
+.know .kstar{display:none}
+.know .klab{font-size:12.5px;letter-spacing:.16em;color:var(--know-acc);opacity:1;margin-bottom:6px}
+.know .kt{font-size:28px;margin-bottom:6px}
+.know.kn{padding-right:104px}
+.know.kn p{color:color-mix(in srgb,var(--know-ink) 76%,transparent)}
+.know.kn p b{color:var(--know-ink)}
+.know .knum{position:absolute;right:22px;top:14px;font-family:var(--display);font-weight:800;font-size:54px;line-height:1;letter-spacing:-.03em;color:var(--know-acc)}
+.know li{font-weight:600}
+.know li b{color:var(--know-acc)}
 
 /* 참고 사이트 */
 .refs{margin-top:28px}
+/* 웹 서약서 흐름 */
+.trs,.trg ol{list-style:none;margin:0;padding:0;display:flex;gap:12px;align-items:flex-start}
+.trs{margin-top:8px;padding:46px 0 6px}
+@media(max-width:900px){.trs{overflow-x:auto}}
+.tr{flex:1 1 0;min-width:112px;display:grid;gap:3px;justify-items:center;text-align:center}
+.trg{flex:var(--n,4) 1 0;position:relative;padding:30px 10px 12px;margin-top:-30px;border:2px dashed var(--line2);border-radius:20px}
+.trgl{position:absolute;left:50%;top:-13px;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:800;padding:3px 12px;border-radius:999px;background:var(--pri);color:#fff}
+.trs>.tr{margin-top:0}
+.trv{width:100%;aspect-ratio:9/15;border-radius:14px;overflow:hidden;background:var(--soft);border:1px solid var(--line2);box-shadow:var(--sh2);display:grid;place-items:center;margin-bottom:6px}
+.trv img{width:100%;height:100%;object-fit:cover;object-position:top}
+.trv img.fit{object-fit:contain;padding:12%}
+.trm{display:grid;gap:8px;width:82%}
+.trm span{display:flex;align-items:center;gap:6px;padding:8px 8px;border-radius:10px;background:var(--glass3);border:1px solid var(--line);font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden}
+.trm i{font-style:normal;flex:none;width:18px;height:18px;border-radius:50%;background:var(--build);color:#fff;font-size:11px;display:grid;place-items:center}
+.tr b{font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:-.02em}
+.tr small{font-size:13.5px;color:var(--sub);line-height:1.35;text-wrap:balance}
+.tr em,.trk em{font-style:normal;font-family:var(--display);font-size:12.5px;font-weight:800;color:var(--pri);border:1.5px solid var(--pri);border-radius:999px;padding:1px 9px;margin-top:4px}
+.trk{margin-top:18px;font-size:14px;color:var(--mute)}
+.trk em{margin-right:4px}
 /* 따라 하기 */
 .gd{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:18px}
 .todo .gd{margin-top:12px}
@@ -297,7 +330,6 @@ body.teacher .know li{font-size:19.5px}
 .lvp::before{content:"↓";font-family:var(--font);font-weight:900;font-size:16px}
 .lvp:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--c) 18%,transparent)}
 .lv-e{--c:#E0742A}.lv-m{--c:var(--build)}.lv-h{--c:var(--git)}
-html[data-theme=dark] .lv-e{--c:#FF9E66}
 /* 순서대로 나타내기 */
 .later{display:none!important}
 .pop{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
@@ -309,6 +341,9 @@ html[data-theme=dark] .lv-e{--c:#FF9E66}
 .say b:not(.sayh),.tipc b:not(.sayh){color:var(--ink)}
 .saych{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .saych span{padding:5px 12px;border-radius:999px;font-weight:700;font-size:14.5px;background:var(--soft);border:1px solid var(--line2)}
+.say{margin-top:8px!important;padding:2px 0 2px 16px!important;border:0!important;border-left:3px solid var(--line2)!important;border-radius:0!important;background:none!important;gap:4px!important}
+.say .sayh{font-size:19px}
+.say p{color:var(--sub);font-size:16.5px}
 .tipc{position:relative;padding:16px 18px 16px 66px;border-radius:18px;background:rgba(255,213,74,.12);border:1.5px solid rgba(230,175,20,.45);display:grid;gap:6px;font-size:17px;line-height:1.65}
 .tipl{position:absolute;left:16px;top:14px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:#7A5200;background:#FFD54A;box-shadow:0 0 0 5px rgba(255,213,74,.25)}
 .tipl svg{width:21px;height:21px}
@@ -318,6 +353,13 @@ html[data-theme=dark] .lv-e{--c:#FF9E66}
 .panel.mkrow h3{margin:0}
 .panel.mkrow .markbtn{width:auto;padding:8px 14px;margin:0}
 .pnote{border-color:color-mix(in srgb,var(--hl) 60%,var(--line))}
+.pnh{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;cursor:pointer;border-radius:8px}
+.pnh h3{margin:0}
+.pnh:focus-visible{outline:2px solid var(--pri);outline-offset:3px}
+.pnh i{width:9px;height:9px;margin-right:4px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-135deg) translate(-2px,-2px);transition:transform .2s}
+.pnote.shut .pnh i{transform:rotate(45deg) translate(-2px,-2px)}
+.pnote .pnnext{margin-top:10px}
+.pnote.shut .pnl{display:none}
 .pnnext{margin:0 0 8px;font-size:13.5px;color:var(--sub)}
 .pnnext b{color:var(--ink)}
 .pnnext span{margin-left:6px;font-variant-numeric:tabular-nums;font-weight:800;color:var(--pri)}
@@ -338,6 +380,12 @@ html[data-theme=dark] .lv-e{--c:#FF9E66}
 .pbox .ph::before{content:"";width:46px;height:10px;flex:none;background:radial-gradient(circle 5px at 5px 5px,#FF6B6B 98%,transparent),radial-gradient(circle 5px at 23px 5px,#FFC94D 98%,transparent),radial-gradient(circle 5px at 41px 5px,#3DDC97 98%,transparent);opacity:.85}
 .pbox .ph .sp{flex:1}
 .pbox .ph .lg b{color:var(--blank);font-weight:700}
+.padd{padding:12px 18px 16px;border-top:1px dashed rgba(255,255,255,.14);display:grid;gap:7px}
+.padd label{font-size:13.5px;font-weight:800;color:var(--blank)}
+.paddt{display:block;width:100%;min-height:44px;resize:none;overflow:hidden;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#E8ECF6;font:15.5px/1.6 var(--font)}
+.paddt::placeholder{color:#7F8AA0}
+.paddt:focus{outline:none;border-color:var(--blank);background:rgba(123,224,195,.08)}
+body.teacher .paddt{font-size:16.5px}
 .copy{padding:9px 18px;font-size:15px;font-weight:800;border-radius:12px}
 .copy.done{background:var(--build);box-shadow:0 3px 0 var(--build-d)}
 .pbox pre{margin:0;color:#E8ECF6;padding:18px 20px 20px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font:15.5px/1.8 var(--font)}
@@ -695,50 +743,26 @@ body.wide .side{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);background:var(--solid);color:var(--on-solid);padding:12px 20px;border-radius:14px;font-size:15px;font-weight:700;z-index:40;opacity:0;transition:opacity .25s,transform .25s cubic-bezier(.2,.8,.2,1);pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 16px 40px -14px rgba(0,0,20,.5)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-/* 다크(먹색+주황): 그라데이션·빛 번짐 없이 평평하게 */
-html[data-theme=dark] :is(.btn-main,.copy,.st.done,.tnav .nx,.gbtn:not(.ghost),.bedit,.eacts button[data-a=add],.fbox .fb button[type=submit]){background:var(--pri);color:var(--on-pri);box-shadow:none}
-html[data-theme=dark] :is(.btn-main,.copy,.st,.tnav button,.gbtn,.bedit):active{box-shadow:none}
-html[data-theme=dark] .phs i.on{color:#1A1410}
-html[data-theme=dark] .no{background:none;color:var(--pri);border:1.5px solid var(--pri);box-shadow:none;transform:none;padding:3px 11px 2px}
-html[data-theme=dark] .ti.on{background:rgba(255,138,76,.14);color:var(--ink);box-shadow:inset 3px 0 0 var(--pri)}
-html[data-theme=dark] .ti.on .tn{color:var(--pri);opacity:1}
-html[data-theme=dark] .top .prog i{background:var(--pri)}
-html[data-theme=dark] .dl-ic{background:var(--soft);color:var(--pri);border:1px solid var(--line2);box-shadow:none}
-html[data-theme=dark] .fin{background:var(--glass3);color:var(--ink);border:1px solid rgba(255,138,76,.4);box-shadow:none}
-html[data-theme=dark] .warr{background:var(--pri);color:var(--on-pri);box-shadow:none}
-html[data-theme=dark] .bhead{background:#211C18;color:var(--ink);border:1px solid rgba(255,138,76,.35);box-shadow:none}
-html[data-theme=dark] .bhead::before{background-color:var(--pri);border-color:transparent}
-html[data-theme=dark] .bhead::after{display:none}
-html[data-theme=dark] .k-why h2 em{background:none;color:var(--pri)}
-html[data-theme=dark] .wb.after{background:rgba(255,138,76,.08);border-color:rgba(255,138,76,.4);box-shadow:none}
-html[data-theme=dark] .k-cover .big{background:none;color:var(--c);filter:none}
-html[data-theme=dark] body::before,html[data-theme=dark] .join::before{display:none}
-html[data-theme=dark] .stage[data-theme=dark]{background:#191613;border-color:var(--line2);box-shadow:var(--sh)}
-html[data-theme=dark] .stage[data-theme=dark]::after{display:none}
-html[data-theme=dark] .bcard{--c:var(--pri)!important}
-html[data-theme=dark] .bcard::before{display:none}
-html[data-theme=dark] .bcard .bn{background:none;color:var(--pri);border:1.5px solid var(--pri);box-shadow:none}
-html[data-theme=dark] .mkn{background:none;color:var(--c);border:1.5px solid var(--c);box-shadow:none}
-html[data-theme=dark] .join input:focus{box-shadow:0 0 0 4px rgba(255,138,76,.22)}
 </style>
 </head>
 <body>
 
-<section class="join" id="join" data-theme="dark">
+<section class="join" id="join">
   <div class="box">
     <div class="eyebrow" id="jEye">연수 진행 페이지</div>
     <h1 id="jTitle">웹서약서 만들기 연수</h1>
+    <p class="jph" id="jPh" aria-hidden="true"></p>
+    <svg class="lock" id="lock" viewBox="-52 -112 170 176" role="img" aria-label="자물쇠"></svg>
     <p class="jsub" id="jSub">강사가 알려 준 입장 코드를 넣어 주세요.</p>
     <div class="demo hide" id="demoNote">체험 모드: 아직 Firebase가 연결되지 않아, 같은 브라우저의 탭끼리만 화면이 맞춰집니다.</div>
-    <label for="code">입장 코드</label>
-    <input id="code" class="code" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="0000">
-    <div id="nameRow"><label for="name">이름 (도움이 필요할 때 강사에게 보입니다)</label>
-    <input id="name" maxlength="12" placeholder="예: 3모둠 김선생"></div>
+    <input id="code" class="code" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="0000" aria-label="입장 코드">
+    <div id="nameRow"><label for="name">이름</label>
+    <input id="name" maxlength="12" placeholder="예: 김하늘"></div>
     <div id="pwRow" class="hide"><label for="pw">강사 비밀번호</label>
     <input id="pw" type="password" maxlength="40" placeholder="처음 입장할 때 정한 비밀번호"></div>
     <button class="btn-main" id="go">입장하기</button>
     <button class="btn-ghost" id="solo">코드 없이 혼자 보기</button>
-    <div class="err" id="err"></div>
+    <div class="err" id="err" role="alert"></div>
   </div>
 </section>
 
@@ -757,7 +781,6 @@ html[data-theme=dark] .join input:focus{box-shadow:0 0 0 4px rgba(255,138,76,.22
       <span class="prog"><i id="prog"></i></span>
       <span class="sp"></span>
       <span class="tnav hide" id="tnav"><button id="tPrev">← 이전</button><button class="nx" id="tNext">다음 →</button></span>
-      <button class="themebtn hide" id="themeBtn" title="다크/라이트 바꾸기" aria-label="다크/라이트 바꾸기"></button>
       <span class="chip live" id="live"></span>
       <span class="chip code hide" id="codeChip"></span>
     </header>
@@ -777,7 +800,7 @@ html[data-theme=dark] .join input:focus{box-shadow:0 0 0 4px rgba(255,138,76,.22
           <div class="names" id="helpNames"></div>
         </div>
         <div class="panel mkrow"><h3 title="프롬프트 줄이나 상자를 누르면 연수생 화면에도 표시됩니다">형광펜</h3><button class="markbtn" id="clearMarks">모두 지우기</button></div>
-        <div class="panel pnote" id="pnote" aria-label="발표자 노트"><h3>발표자 노트</h3><p class="pnnext" id="pnNext"></p><ul class="pnl" id="pnList"></ul></div>
+        <div class="panel pnote" id="pnote" aria-label="발표자 노트"><button class="pnh" id="pnTog" aria-expanded="true" title="접기/펴기 (N)"><h3>발표자 노트</h3><i aria-hidden="true"></i></button><p class="pnnext" id="pnNext"></p><ul class="pnl" id="pnList"></ul></div>
       </aside>
     </main>
 
@@ -849,6 +872,7 @@ function makeLocal(){
   return {
     uid: async () => uid,
     on: (p, f) => { (subs[p] = subs[p] || []).push(f); f(read(p)); },
+    get: async p => read(p),
     set: async (p, v) => put(p, v),
     presence: async (p, v) => { mine.push(p); put(p, v); },
     claim: async (code, pw) => { const cur = get('pw/' + code); if (cur && cur !== pw) throw new Error('pw'); put('pw/' + code, pw); },
@@ -861,6 +885,7 @@ function makeLive(){
   return {
     uid: () => ready,
     on: (p, f) => db.ref(p).on('value', s => f(s.val())),
+    get: p => db.ref(p).once('value').then(s => s.val()),
     set: (p, v) => db.ref(p).set(v),
     presence: (p, v) => { const r = db.ref(p); r.onDisconnect().remove(); return r.set(v); },
     claim: async (code, pw) => {
@@ -885,13 +910,12 @@ const inRoom = () => !IS_T && !st.solo;
 const canGo = i => IS_T || st.solo || i <= st.teach || STEPS[i].kind === 'help';   // 문제 해결 장은 언제든
 const blanks = h => h.replace(/〔[^〕]*〕/g, m => `<mark class="blank">${m}</mark>`);
 const narrow = () => matchMedia('(max-width:900px)').matches;
-/* 다크/라이트: 강사 화면에서만 바꿈(기본 다크, 이 브라우저에 기억). 연수생 화면은 늘 라이트 */
-function setTheme(t, save){
-  document.documentElement.dataset.theme = t;
-  const b = $('#themeBtn'); b.textContent = t === 'dark' ? '☀︎' : '☾'; b.title = t === 'dark' ? '라이트로 바꾸기' : '다크로 바꾸기';
-  if (save) try { localStorage.setItem('cs-theme', t); } catch(e){}
+try { localStorage.removeItem('cs-theme'); } catch(e){}
+/* 발표자 노트 접기·펴기(이 브라우저에 기억). 접어도 "다음 → ○○" 한 줄은 남음 */
+function setNote(open, save){
+  $('#pnote').classList.toggle('shut', !open); $('#pnTog').setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (save) try { localStorage.setItem('cs-note', open ? '1' : '0'); } catch(e){}
 }
-if (IS_T){ let t = 'dark'; try { t = localStorage.getItem('cs-theme') || 'dark'; } catch(e){} setTheme(t); }
 function setToc(open, save){
   document.body.classList.toggle('toc-open', open);
   $('#tocBtn').setAttribute('aria-expanded', open);
@@ -985,6 +1009,9 @@ function bindBoard(){
 
 /* ── 빈칸 채우기: 내 브라우저에만 저장(전송 없음). 같은 빈칸은 한 번 넣으면 모든 프롬프트에 들어감 ── */
 let fills = {}; try { fills = JSON.parse(localStorage.getItem('csfill')) || {}; } catch(e){}
+/* 내 요청 더하기: 프롬프트 끝에 붙일 말. 이 브라우저에만 저장하고 보내지 않음 */
+let adds = {}; try { adds = JSON.parse(localStorage.getItem('csadd')) || {}; } catch(e){}
+const withAdd = (sid, i, txt) => { const a = (adds[sid + ':' + i] || '').trim(); return a ? txt + '\n\n' + a : txt; };
 // 한 줄을 [글, 열쇠] 조각으로 나눔. 한 줄에 같은 빈칸이 여러 번 나오면(〔아이템〕 등) 자리마다 열쇠가 다름
 function parts(sid, ln){
   const ps = ln.split(/(〔[^〕]*〕)/), cnt = {}, seen = {};
@@ -1078,6 +1105,18 @@ function guideHtml(s){
   return `<div class="kick">${phHtml(s.ph)}<span class="stg">${sessName(s.session)}</span></div><h2>${esc(s.title)}</h2>${s.big ? `<p class="bigl" data-mk="big">${inline(s.big)}</p>` : ''}${s.lead ? `<p class="lead">${esc(s.lead)}</p>` : ''}
     ${s.link ? `<p class="gdlink">${inline(s.link)}</p>` : ''}${guideList(s.guide || [], 0)}${helpInline(s)}${refsHtml(s)}`;
 }
+/* 웹 서약서 흐름: 화면 여섯 칸. loop 칸은 '가치 5개마다 반복' 묶음 안에 */
+function tourHtml(s){
+  const card = (x, i) => `<li class="tr bu" data-u="${i + 1}" data-bl="${esc(x.t)}"><div class="trv" data-mk="tr${i}">${x.img ? `<img class="zm${x.fit ? ' fit' : ''}" src="${esc(x.img)}" data-z="${esc(x.img)}" alt="${esc(x.t)}">` : `<div class="trm">${(x.mock || []).map(m => `<span><i>✓</i>${esc(m)}</span>`).join('')}</div>`}</div><b>${esc(x.t)}</b><small>${esc(x.d || '')}</small>${x.by ? `<em>${esc(x.by)}</em>` : ''}</li>`;
+  const L = s.stops || []; let h = '', i = 0;
+  while (i < L.length){
+    if (L[i].loop){ let j = i, in_ = ''; while (j < L.length && L[j].loop){ in_ += card(L[j], j); j++; }
+      h += `<li class="trg bu" data-u="${i + 1}" style="--n:${j - i}"><span class="trgl">${esc(s.loop || '가치마다 반복')}</span><ol>${in_}</ol></li>`; i = j; }
+    else { h += card(L[i], i); i++; }
+  }
+  return `<span class="eyebrow">초등 예시</span><h2>${esc(s.title)}</h2>${s.big ? `<p class="bigl" data-mk="big">${inline(s.big)}</p>` : ''}${s.lead ? `<p class="lead">${esc(s.lead)}</p>` : ''}
+    <ol class="trs">${h}</ol><p class="trk"><em>P1</em> 처럼 적힌 번호는 그 화면을 만드는 단계입니다</p>`;
+}
 function talkHtml(s){
   const files = filesOf(s);
   return `<div class="kick"><span class="stg">${sessName(s.session)}</span></div><h2>${esc(s.title)}</h2>${s.lead ? `<p class="lead">${esc(s.lead)}</p>` : ''}${knowHtml(s)}${s.points ? ptsHtml(s.points) : ''}${refsHtml(s)}${optHtml(files)}`;
@@ -1105,10 +1144,10 @@ function whyHtml(s){
     <div class="wvs">${box(s.before, 'before', '<div class="papers" aria-hidden="true"><i></i><i></i><i></i></div>')}<span class="warr" aria-hidden="true">→</span>${box(s.after, 'after', `<div class="screen" aria-hidden="true">${(s.values || []).map((v, j) => `<span class="bd" style="--bc:${cols[j % 5]};--j:${j}"><i>✓</i>${esc(v)}</span>`).join('')}</div>`)}</div>
     <div class="wsrc" data-mk="ws"><span class="wsl"><small>${esc(s.srcLead || '')}</small><b>${esc(s.src || '')}</b></span></div>`;
 }
-const pbox = (t, txt, i, sid) => `<div class="pbox"><div class="ph"><span>${esc(t)}</span>${txt.includes('〔') ? `<span class="lg"><b>〔 〕</b>를 누르면 내 학교에 맞게 바꿔 넣을 수 있어요</span>` : ''}<span class="sp"></span><button class="copy" data-i="${i}">복사하기</button></div><pre>${txt.split('\n').map((ln, j) => `<span class="ln" data-mk="p${i}-l${j}">${lineHtml(sid, ln)}</span>`).join('')}</pre></div>`;
+const pbox = (t, txt, i, sid) => `<div class="pbox"><div class="ph"><span>${esc(t)}</span>${txt.includes('〔') ? `<span class="lg"><b>〔 〕</b>를 누르면 내 학교에 맞게 바꿔 넣을 수 있어요</span>` : ''}<span class="sp"></span><button class="copy" data-i="${i}">복사하기</button></div><pre>${txt.split('\n').map((ln, j) => `<span class="ln" data-mk="p${i}-l${j}">${lineHtml(sid, ln)}</span>`).join('')}</pre><div class="padd"><label for="add-${sid}-${i}">＋ 내 요청 더하기</label><textarea class="paddt" id="add-${sid}-${i}" data-k="${sid}:${i}" rows="1" maxlength="600" placeholder="여기에 쓴 말은 프롬프트 맨 끝에 붙어 함께 복사됩니다">${esc(adds[sid + ':' + i] || '')}</textarea></div></div>`;
 /* 설명 칸(say)과 팁 칸(tip): { h 제목, b 줄(문자열 또는 배열, **굵게**), chips [..] } */
 const sayHtml = (x, cls, label) => { if (!x) return ''; const b = [].concat(x.b || []);
-  if (x.kn) return `<aside class="know kn" data-mk="kn${label}"><span class="kstar" aria-hidden="true">★</span><span class="klab">핵심 노하우 ${KNO[x.kn - 1] || x.kn}</span>${x.h ? `<b class="kt">${inline(x.h)}</b>` : ''}${b.map(t => `<p>${inline(t)}</p>`).join('')}</aside>`;
+  if (x.kn) return `<aside class="know kn" data-mk="kn${label}"><span class="knum" aria-hidden="true">${String(x.kn).padStart(2, '0')}</span><span class="klab">핵심 노하우</span>${x.h ? `<b class="kt">${inline(x.h)}</b>` : ''}${b.map(t => `<p>${inline(t)}</p>`).join('')}</aside>`;
   return `<div class="${cls}" data-mk="${cls}${label}">${cls === 'tipc' ? '<span class="tipl" aria-label="팁"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2Zm-2.5 18h5a.5.5 0 0 1 .5.5 1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 20.5a.5.5 0 0 1 .5-.5Z"/></svg></span>' : ''}${x.h ? `<b class="sayh">${inline(x.h)}</b>` : ''}${b.map(t => `<p>${inline(t)}</p>`).join('')}${x.chips ? `<span class="saych">${x.chips.map(c => `<span>${esc(c)}</span>`).join('')}</span>` : ''}</div>`; };
 /* 실습 장은 PPT처럼 한 덩어리씩: data-u 번호가 지금 순서(st.b)보다 크면 숨김. bl은 강사 노트에 보일 이름 */
 function stepHtml(s){
@@ -1132,9 +1171,11 @@ function stepHtml(s){
   let b = 0;
   h += todos.map((t, k) => {
     let in1 = `<h3 data-mk="t${k}">${t[0]}</h3>`, parts = '';
-    if (t[1]) { in1 += sayHtml(t[1], 'say', k); }
-    const u1 = ++b, l1 = t[1] ? `${t[4]} · 설명` : t[4];
-    if (t[2]) parts += `<div class="bu" data-u="${++b}" data-bl="${t[2].kn ? '핵심 노하우 ' + (KNO[t[2].kn - 1] || '') : esc(t[4]) + ' · 팁'}">${sayHtml(t[2], 'tipc', k)}</div>`;
+    const tipFirst = t[2] && (t[2].first || !t[1]);   // 설명 칸이 없으면 팁이 제목과 함께 나옴
+    if (tipFirst) in1 += sayHtml(t[2], 'tipc', k); else if (t[1]) in1 += sayHtml(t[1], 'say', k);
+    const u1 = ++b, l1 = tipFirst ? (t[2].kn ? '핵심 노하우 ' + (KNO[t[2].kn - 1] || '') : `${t[4]} · 팁`) : t[1] ? `${t[4]} · 설명` : t[4];
+    if (tipFirst && t[1]) parts += `<div class="bu" data-u="${++b}" data-bl="${esc(t[4])} · 설명">${sayHtml(t[1], 'say', k)}</div>`;
+    if (t[2] && !tipFirst) parts += `<div class="bu" data-u="${++b}" data-bl="${t[2].kn ? '핵심 노하우 ' + (KNO[t[2].kn - 1] || '') : esc(t[4]) + ' · 팁'}">${sayHtml(t[2], 'tipc', k)}</div>`;
     if (t[5]) { parts += guideList(t[5], b); b += t[5].length; }
     else if (t[1] || t[2]) parts += `<div class="bu" data-u="${++b}" data-bl="${esc(t[4])}"><div class="tb">${t[3]}</div></div>`;
     else in1 += `<div class="tb">${t[3]}</div>`;
@@ -1263,16 +1304,19 @@ function onSpot(){
   drawGallery();
 }
 
-const VIEW = { make: makeHtml, why: whyHtml, gallery: galleryHtml, board: boardHtml, guide: guideHtml, help: helpHtml, map: mapHtml, outs: outsHtml, cover: coverHtml, talk: talkHtml, step: stepHtml };
+const VIEW = { make: makeHtml, why: whyHtml, gallery: galleryHtml, board: boardHtml, tour: tourHtml, guide: guideHtml, help: helpHtml, map: mapHtml, outs: outsHtml, cover: coverHtml, talk: talkHtml, step: stepHtml };
 
 function render(){
   const s = STEPS[st.cur], el = $('#stage');
   el.className = `stage k-${s.kind} s${s.session}`;
-  document.body.classList.toggle('wide', s.kind === 'map' || s.kind === 'outs');
+  document.body.classList.toggle('wide', ['map', 'outs', 'tour'].includes(s.kind));
   if (s.kind === 'cover' || s.kind === 'why') el.dataset.theme = 'dark'; else delete el.dataset.theme;   // 표지는 늘 남색
   el.innerHTML = (VIEW[s.kind] || talkHtml)(s);
   [...el.children].forEach((c, i) => c.style.setProperty('--i', i));   // 위에서부터 차례로 떠오름
-  el.querySelectorAll('.copy').forEach(b => b.onclick = () => copy(filled(s.id, b.dataset.i === '0' ? s.prompt : s.extra), b));
+  el.querySelectorAll('.copy').forEach(b => b.onclick = () => copy(withAdd(s.id, b.dataset.i, filled(s.id, b.dataset.i === '0' ? s.prompt : s.extra)), b));
+  el.querySelectorAll('.paddt').forEach(t => { const fit = () => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };
+    t.oninput = () => { const v = t.value; if (v.trim()) adds[t.dataset.k] = v; else delete adds[t.dataset.k]; try { localStorage.setItem('csadd', JSON.stringify(adds)); } catch(e){} fit(); };
+    if (t.value) requestAnimationFrame(fit); });
   el.querySelectorAll('.blank.edit').forEach(m => {
     m.onclick = e => { e.stopPropagation(); openFill(m); };
     m.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); e.stopPropagation(); openFill(m); } };
@@ -1412,18 +1456,59 @@ async function mark(kind){
 }
 
 /* ── 시작 ── */
+/* 입장 화면 자물쇠. 몸통은 등각 상자(가로 70, 깊이 34, 높이 56), 고리는 긴 다리를 축으로 돎.
+   화면 좌표 = ((x - y) × 0.866, (x + y) × 0.5 - z). 고리 묶음에 matrix를 걸어 들어 올리고(lift) 돌림(th) */
+const LK = { lift: 0, th: 0, vl: 0, vt: 0, tl: 0, tt: 0, raf: 0, t0: 0, open: false };
+const lkCalm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+function lockBuild(){
+  $('#lock').innerHTML = `<defs><clipPath id="lkc"><path clip-rule="evenodd" d="M-200 -300H300V300H-200ZM-7.5 -39.5H5.8V40H-7.5Z"/></clipPath></defs>
+    <ellipse class="sh" cx="17" cy="44" rx="56" ry="13"/>
+    <path class="f2" d="M-29.44 -39 31.18 -4V52L-29.44 17Z"/>
+    <path class="f3" d="M31.18 -4 60.62 -21V35L31.18 52Z"/>
+    <path class="f1" d="M0 -56 60.62 -21 31.18 -4 -29.44 -39Z"/>
+    <g transform="matrix(.866 .5 0 1 -29.44 -39)"><path class="ln" d="M0 9H70"/><circle class="key" cx="35" cy="29" r="5.4"/><path class="key" d="M32.6 32.5h4.8l1.6 11.5h-8z"/></g>
+    <g transform="matrix(.866 -.5 0 1 31.18 -4)"><path class="ln" d="M0 9H34"/></g>
+    <ellipse class="hole" cx="-.87" cy="-39.5" rx="6.6" ry="3.8"/><ellipse class="hole" cx="32.04" cy="-20.5" rx="6.6" ry="3.8"/>
+    <g clip-path="url(#lkc)"><g id="lkS"><path class="so" d="M0 34V-16A19 19 0 0 1 38 -16V0"/><path class="si" d="M0 34V-16A19 19 0 0 1 38 -16V0"/></g></g>`;
+  lockDraw();
+}
+function lockDraw(){ const c = Math.cos(LK.th), n = Math.sin(LK.th);
+  $('#lkS').setAttribute('transform', `matrix(${(.866 * (c - n)).toFixed(4)} ${(.5 * (c + n)).toFixed(4)} 0 1 -.87 ${(-39.5 - LK.lift).toFixed(2)})`); }
+function lockRun(){ if (LK.raf) return; LK.t0 = 0;
+  const step = t => { const dt = Math.min(.032, LK.t0 ? (t - LK.t0) / 1000 : .016); LK.t0 = t;
+    LK.vl += ((LK.tl - LK.lift) * 190 - LK.vl * 13) * dt; LK.lift += LK.vl * dt;
+    LK.vt += ((LK.tt - LK.th) * 110 - LK.vt * 9.5) * dt; LK.th += LK.vt * dt; lockDraw();
+    const still = Math.abs(LK.tl - LK.lift) < .02 && Math.abs(LK.vl) < .02 && Math.abs(LK.tt - LK.th) < .002 && Math.abs(LK.vt) < .002;
+    LK.raf = still ? 0 : requestAnimationFrame(step); };
+  LK.raf = requestAnimationFrame(step); }
+function lockOpen(){ LK.open = true; $('#lock').classList.remove('bad'); $('#lock').classList.add('open'); $('#lock').setAttribute('aria-label', '자물쇠가 열렸어요');
+  if (lkCalm){ LK.lift = LK.tl = 15; LK.th = LK.tt = -1.08; lockDraw(); return new Promise(r => setTimeout(r, 250)); }
+  LK.tl = 15; lockRun(); setTimeout(() => { LK.tt = -1.08; lockRun(); }, 170);
+  return new Promise(r => setTimeout(r, 950)); }
+function lockBad(){ const l = $('#lock'); l.classList.remove('bad'); void l.getBoundingClientRect(); l.classList.add('bad'); setTimeout(() => l.classList.remove('bad'), 900); }
+const jErr = m => { $('#err').textContent = m; lockBad(); };
+/* 코드가 맞으면: 자물쇠가 열리고 → 입장 화면이 걷히며 본문이 나타남 */
+function leaveJoin(){ const j = $('#join'); if (j.classList.contains('leaving')) return; j.classList.add('leaving'); $('#go').disabled = true;
+  lockOpen().then(() => { j.classList.add('out'); setTimeout(() => j.classList.add('hide'), lkCalm ? 0 : 520); }); }
 function enter(){
-  $('#join').classList.add('hide'); $('#app').classList.remove('hide');
+  $('#app').classList.remove('hide'); leaveJoin();
   $('#tocTitle').textContent = COURSE.title; $('#tocSub').textContent = COURSE.sub;
   if (st.code){ $('#codeChip').textContent = st.code; $('#codeChip').classList.remove('hide'); }
   $('#live').textContent = IS_T ? '강사 화면' : st.solo ? '혼자 보기' : '강사 화면과 연결됨';
-  if (IS_T){ document.body.classList.add('teacher'); $('#side').classList.remove('hide'); $('#tnav').classList.remove('hide'); $('#themeBtn').classList.remove('hide'); }
+  if (IS_T){ document.body.classList.add('teacher'); $('#side').classList.remove('hide'); $('#tnav').classList.remove('hide'); }
   let keep = false; try { keep = localStorage.getItem('cs-toc') === '1'; } catch(e){}
   setToc(keep && !narrow());   // 기본은 접힘. 넓은 화면에서 펼쳐 두었으면 다음에도 펼침
   render();
 }
 
-$('#jTitle').textContent = COURSE.title; document.title = COURSE.title;
+document.title = COURSE.title;
+$('#jTitle').innerHTML = COURSE.head ? `<span class="j1">${esc(COURSE.head[0])}</span><span class="j2">${esc(COURSE.head[1])}</span>` : `<span class="j2">${esc(COURSE.title)}</span>`;
+if (typeof PHASES !== 'undefined') $('#jPh').innerHTML = PHASES.map(x => esc(x.n)).join('<i>→</i>');
+lockBuild();
+/* 마우스가 가까이 오면 고리가 살짝 들썩임(열리지는 않음) */
+if (!lkCalm) $('#join').addEventListener('pointermove', e => { if (LK.open) return; const r = $('#lock').getBoundingClientRect();
+  const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+  LK.tl = 6 * Math.max(0, Math.min(1, 1 - (d - 70) / 240)); lockRun(); });
 $('#jSub').textContent = IS_T ? '입장 코드와 비밀번호를 정해 주세요. 처음 쓰는 코드면 지금 넣은 비밀번호로 정해집니다.' : '강사가 알려 준 입장 코드를 넣어 주세요.';
 if (IS_T) $('#jEye').textContent = '강사 화면';
 if (!LIVE){ const n = $('#demoNote'); if (typeof FIREBASE_CONFIG !== 'undefined' && FIREBASE_CONFIG) n.textContent = '연결 도구를 불러오지 못했어요. 인터넷을 확인하거나 "코드 없이 혼자 보기"를 써 주세요.'; n.classList.remove('hide'); }
@@ -1432,14 +1517,17 @@ try { $('#name').value = localStorage.getItem('cs-name') || ''; } catch(e){}
 
 $('#go').onclick = async () => {
   const code = $('#code').value.trim(); $('#err').textContent = '';
-  if (!/^\d{4,6}$/.test(code)){ $('#err').textContent = '숫자 4~6자리 코드를 넣어 주세요.'; return; }
+  if (!/^\d{4,6}$/.test(code)){ jErr('숫자 4~6자리 코드를 넣어 주세요.'); return; }
   st.code = code; st.name = $('#name').value.trim();
   try { localStorage.setItem('cs-name', st.name); } catch(e){}
   try {
     st.uid = await S.uid();
-    if (IS_T){ const pw = $('#pw').value; if (pw.length < 4){ $('#err').textContent = '비밀번호는 4자 이상으로 정해 주세요.'; return; } await S.claim(code, pw); }
-    else await S.presence(`rooms/${code}/people/${st.uid}`, { n: st.name, at: Date.now() });
-  } catch(e){ $('#err').textContent = e.message === 'pw' ? '비밀번호가 맞지 않아요.' : '연결하지 못했어요. 인터넷을 확인하거나 "코드 없이 혼자 보기"를 써 주세요.'; return; }
+    if (IS_T){ const pw = $('#pw').value; if (pw.length < 4){ jErr('비밀번호는 4자 이상으로 정해 주세요.'); return; } await S.claim(code, pw); }
+    else {   // 강사가 한 번이라도 연 코드만 들어갈 수 있음(강사가 들어오면 rooms/코드/state가 생김)
+      if (!(await S.get(`rooms/${code}/state`))){ st.code = null; jErr('코드가 맞지 않아요. 강사가 알려 준 코드를 다시 확인해 주세요.'); return; }
+      await S.presence(`rooms/${code}/people/${st.uid}`, { n: st.name, at: Date.now() });
+    }
+  } catch(e){ jErr(e.message === 'pw' ? '비밀번호가 맞지 않아요.' : '연결하지 못했어요. 인터넷을 확인하거나 "코드 없이 혼자 보기"를 써 주세요.'); return; }
   let entered = false, first = true;
   S.on(`rooms/${code}/state`, v => { const i = v && v.step ? idx(v.step) : 0, was = st.teach, nb = (v && +v.b) || 0; st.teach = i; st.teachB = nb;
     if (first){ first = false; st.cur = i; st.b = nb; if (entered){ IS_T ? go(i) : render(); } return; }   // 다시 들어와도 하던 장에서 이어감
@@ -1477,7 +1565,6 @@ $('#clearMarks').onclick = () => { st.marks = { step: STEPS[st.cur].id, keys: {}
 $('#bDone').onclick = () => mark('done'); $('#bHelp').onclick = () => mark('help');
 $('#tocBtn').onclick = () => setToc(!document.body.classList.contains('toc-open'), true);
 $('#tocX').onclick = () => setToc(false, true);
-$('#themeBtn').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true);
 $('#vX').onclick = closeViewer;
 $('#zoom').onclick = zoomOff;
 $('#vSpot').onclick = () => { if (!viewing) return; viewing.together ? setSpot(null) : setSpot(viewing.u); };
@@ -1490,14 +1577,17 @@ $('#fV').onkeydown = e => {
   if (e.key === 'Escape') closeFill();
   else if (e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); closeFill(e.target.value.trim()); }
 };
+$('#pnTog').onclick = () => setNote($('#pnote').classList.contains('shut'), true);
+{ let o = '1'; try { o = localStorage.getItem('cs-note') || '1'; } catch(e){} setNote(o !== '0'); }
 addEventListener('keydown', e => {
   if (viewing){ if (e.key === 'Escape') closeViewer(); return; }
   if (!$('#zoom').hidden){ if (e.key === 'Escape') zoomOff(); return; }
   if (e.key === 'Escape' && narrow() && document.body.classList.contains('toc-open')){ setToc(false); return; }
-  if ($('#app').classList.contains('hide') || !$('#fill').hidden || /input|textarea/i.test(e.target.tagName)) return;
+  if ($('#app').classList.contains('hide') || !$('#join').classList.contains('hide') || !$('#fill').hidden || /input|textarea/i.test(e.target.tagName)) return;
   if (!IS_T && !st.solo) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown' || (IS_T && e.key === ' ')){ e.preventDefault(); IS_T ? next() : go(st.cur + 1); }
   if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ IS_T ? prev() : go(st.cur - 1); }
+  if (IS_T && (e.key === 'n' || e.key === 'N' || e.key === 'ㅜ') && !e.metaKey && !e.ctrlKey && !e.altKey) setNote($('#pnote').classList.contains('shut'), true);
 });
 }
 </script>
