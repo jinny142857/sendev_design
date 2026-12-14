@@ -41,6 +41,7 @@ const FILES = {
   e: { grp: '가이드라인 발췌본', lv: '초등', name: '가이드라인 발췌본 (초등)', href: 'files/가이드라인_발췌본_초등.md' },
   m: { grp: '가이드라인 발췌본', lv: '중등', name: '가이드라인 발췌본 (중등)', href: 'files/가이드라인_발췌본_중등.md' },
   h: { grp: '가이드라인 발췌본', lv: '고등', name: '가이드라인 발췌본 (고등)', href: 'files/가이드라인_발췌본_고등.md' },
+  src: { name: '가이드라인 원문', d: 'PDF · 84쪽', href: 'files/가이드라인_원문.pdf', view: true },   // view: 새 창에서 열기 + 내려받기
   cut: { name: '배지 자르기 도구', href: 'files/배지자르기도구.html', opt: true },
   merge: { name: '그림 합치기 도구', href: 'files/그림합치기도구.html', opt: true },
 };
@@ -213,7 +214,7 @@ const STEPS = [
 
   { id: 'a', session: 1, kind: 'step', ph: '분석', title: '가이드라인 분석하기',
     big: '다섯 가치, 다섯 배지',
-    files: ['e', 'm', 'h'], filesHint: '내 학교급 하나만',
+    files: ['e', 'm', 'h', 'src'], filesHint: '발췌본은 내 학교급 하나만',
     say: {
       files: { h: '가이드라인 발췌본',
         b: ['교육청 가이드라인의 **5대 핵심 가치** + 학교급별 **스스로 확인하기**', 'AI가 약속을 **지어내지 않고** 원문을 근거로 쓰게'],
@@ -228,6 +229,7 @@ const STEPS = [
       '**스스로 확인하기** = 학생이 쓰기 전·중·후에 스스로 점검하는 문장 → 우리 약속의 출처',
       '발췌본은 원문을 **요약·수정 없이** 옮긴 것. 공통 15쪽, 초 40~41 · 중 47~48 · 고 54~55',
       '학교급마다 내용이 달라 **내 학교급 하나만**',
+      '원문 PDF(84쪽)는 **읽어 보는 용**. AI Studio에는 발췌본을 첨부. PDF 쪽수와 인쇄된 쪽수가 같아 초등은 40쪽으로 가면 발췌본의 원래 모습이 보임',
       'MD(마크다운, .md): 제목·목록·표만 남긴 글 파일. 메모장으로도 열림',
       '왜 PDF가 아닌가: PDF는 인쇄용이라 쪽 번호·단·머리말이 섞여 AI가 표나 순서를 틀리기 쉬움. MD는 정확하고 가벼움',
       'MarkItDown: 마이크로소프트가 공개한 무료 도구. 명령어로 설치해 쓰므로 오늘은 소개만(아래 참고 사이트)',
@@ -353,6 +355,7 @@ const STEPS = [
     /* styles: 그림체 예시 칸. img 그림(img/ref), ko·en 이름, kw 그림을 설명하는 말, q 핀터레스트 검색어(복사 + 바로 가기)
        그림은 강사가 모은 참고용 캡처(shots/badge)를 작게 줄인 것 */
     stylesTitle: '레퍼런스에서 그림체 고르기',
+    stylesSrc: { t: '핀터레스트', u: 'https://www.pinterest.com' },
     stylesHow: '마음에 드는 그림 **한 장을 캡처**합니다 · 윈도우 **윈도우 키 + Shift + S** · 맥 **Shift + Command + 4**',
     styles: [
       { img: 'img/ref/flat.webp', en: 'Flat Vector', ko: '플랫 벡터', kw: ['납작한 색면', '그림자 없음', '단순한 도형'], q: ['flat vector badge set', 'achievement badge illustration'] },
@@ -362,7 +365,6 @@ const STEPS = [
       { img: 'img/ref/enamel.webp', en: 'Enamel Pin', ko: '에나멜 핀', kw: ['금색 금속 테두리', '색이 번지는 면', '반짝임'], q: ['enamel pin set', 'gold enamel pin badge'] },
       { img: 'img/ref/metal.webp', en: 'Metallic Emblem', ko: '금속 엠블럼', kw: ['어두운 바탕', '금속 테두리', '게임 등급 배지'], q: ['game level badge', 'metallic emblem badge'] },
       { img: 'img/ref/soft3d.webp', en: 'Soft 3D', ko: '말랑한 3D', kw: ['둥글둥글한 입체', '매끈한 빛', '장난감 느낌'], q: ['soft 3D badge icon', '3D clay icon set'] },
-      { img: 'img/ref/obj3d.webp', en: '3D Object', ko: '3D 사물', kw: ['진짜 같은 입체 사물', '검은 바탕', '사물 하나가 주인공'], q: ['3D sticker pack', '3D icon illustration'] },
       { img: 'img/ref/item3d.webp', en: '3D Collectible', ko: '3D 수집 아이템', kw: ['실물 같은 재질', '스티커 잔뜩', '모으고 싶은 물건'], q: ['3D collectible icon', '3D object render sticker'] },
     ],
     promptTitle: '캡처한 그림을 첨부하고, 프롬프트를 {w}에 붙여 넣기',

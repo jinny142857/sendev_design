@@ -341,6 +341,10 @@ body.teacher .know li{font-size:19.5px}
 .dlg-h i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--ink);font-size:13px}
 .dlp{display:flex;flex-wrap:wrap;gap:10px}
 .lvp{--c:var(--chat);display:inline-flex;align-items:center;gap:8px;padding:11px 26px 11px 20px;border-radius:999px;font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.01em;text-decoration:none;color:var(--c);background:color-mix(in srgb,var(--c) 11%,transparent);border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);transition:transform .15s,background .15s}
+.dlrow{display:flex;flex-wrap:wrap;gap:14px}
+.dlrow>.dlg{flex:1 1 300px;margin-top:0}
+.dlv .dlg-h small{margin-left:8px;font-size:13.5px;font-weight:600;letter-spacing:0;color:var(--mute)}
+.dlv .lvp:not(.ln2)::before{content:"↗"}
 .lvp::before{content:"↓";font-family:var(--font);font-weight:900;font-size:16px}
 .lvp:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--c) 18%,transparent)}
 .lv-e{--c:#E0742A}.lv-m{--c:var(--build)}.lv-h{--c:var(--git)}
@@ -1210,8 +1214,10 @@ const LVC = { 초등: 'e', 중등: 'm', 고등: 'h' };
 function dlsHtml(list){
   const groups = {}, singles = [];
   list.forEach(x => x.f.grp ? (groups[x.f.grp] = groups[x.f.grp] || []).push(x) : singles.push(x));
-  return Object.entries(groups).map(([n, g]) => `<div class="dlg"><span class="dlg-h"><i>↓</i>${esc(n)} 내려받기</span><div class="dlp">${g.map(x => `<a class="lvp lv-${LVC[x.f.lv] || 'x'}" href="${esc(x.f.href)}" download data-mk="f${x.i}">${esc(x.f.lv || x.f.name)}</a>`).join('')}</div></div>`).join('')
-    + (singles.length ? `<div class="dls">${singles.map(dlHtml).join('')}</div>` : '');
+  const view = singles.filter(x => x.f.view), plain = singles.filter(x => !x.f.view);
+  const vw = view.map(x => `<div class="dlg dlv" data-mk="f${x.i}"><span class="dlg-h">${esc(x.f.name)}<small>${esc(x.f.d || '')}</small></span><div class="dlp"><a class="lvp" href="${esc(x.f.href)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">열기</a><a class="lvp ln2" href="${esc(x.f.href)}" download onclick="event.stopPropagation()">내려받기</a></div></div>`).join('');
+  const gr = Object.entries(groups).map(([n, g]) => `<div class="dlg"><span class="dlg-h"><i>↓</i>${esc(n)} 내려받기</span><div class="dlp">${g.map(x => `<a class="lvp lv-${LVC[x.f.lv] || 'x'}" href="${esc(x.f.href)}" download data-mk="f${x.i}">${esc(x.f.lv || x.f.name)}</a>`).join('')}</div></div>`).join('');
+  return (vw ? `<div class="dlrow">${gr}${vw}</div>` : gr) + (plain.length ? `<div class="dls">${plain.map(dlHtml).join('')}</div>` : '');
 }
 const optHtml = opt => opt.length ? `<div class="opt"><p class="opt-h">막힐 때만 쓰는 예비 도구</p><div class="dls">${opt.map(dlHtml).join('')}</div></div>` : '';
 const filesOf = s => (s.files || []).map((k, i) => ({ f: FILES[k], i })).filter(x => x.f);
