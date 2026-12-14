@@ -159,7 +159,11 @@ h1,h2,h3,p{margin:0}
 @media (max-width:620px){.sen .sen-f{display:none}.sen .sen-m{display:block;height:28px}}
 .toc-sen{padding:0 8px 14px}
 .toc-sen img{display:block;height:24px;width:auto}
-.join-sen{position:absolute;left:max(18px,2.4vw);top:18px;height:30px;width:auto;z-index:2}
+.join-sen{position:absolute;left:max(18px,2.4vw);top:18px;z-index:2}
+.join-sen img{display:block;height:30px;width:auto}
+.senl{cursor:pointer;border-radius:8px;transition:opacity .2s}
+.toc-sen .senl{display:inline-block}
+.senl:hover{opacity:.65}
 /* 목차가 왼쪽에 붙어 펼쳐져 있으면 로고는 목차 맨 위에만 */
 @media (min-width:901px){body.toc-open .top .sen{display:none}}
 .top .pos{font-family:var(--display);font-weight:700;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -874,7 +878,7 @@ body.wide .side{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
 <body>
 
 <section class="join" id="join">
-  <img class="join-sen" src="img/sen.png" alt="서울특별시교육청">
+  <a class="join-sen senl" href="img/sen.png" download="서울특별시교육청_로고.png" title="누르면 로고 내려받기" aria-label="서울특별시교육청 로고 내려받기"><img src="img/sen.png" alt="서울특별시교육청"></a>
   <div class="box">
     <div class="eyebrow" id="jEye">연수 진행 페이지</div>
     <h1 id="jTitle">웹서약서 만들기 연수</h1>
@@ -895,7 +899,7 @@ body.wide .side{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
 
 <div class="app hide" id="app">
   <aside class="toc" id="toc" aria-label="목차">
-    <div class="toc-sen"><img src="img/sen.png" alt="서울특별시교육청"></div>
+    <div class="toc-sen"><a class="senl" href="img/sen.png" download="서울특별시교육청_로고.png" title="누르면 로고 내려받기" aria-label="서울특별시교육청 로고 내려받기"><img src="img/sen.png" alt="서울특별시교육청"></a></div>
     <div class="toc-head"><div><b id="tocTitle"></b><span id="tocSub"></span></div><button class="tocx" id="tocX" title="목차 접기" aria-label="목차 접기">«</button></div>
     <nav id="tocList"></nav>
   </aside>
@@ -903,7 +907,7 @@ body.wide .side{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
 
   <div class="col">
     <header class="top">
-      <span class="sen" title="서울특별시교육청"><img class="sen-f" src="img/sen.png" alt="서울특별시교육청"><img class="sen-m" src="img/sen-mark.png" alt="서울특별시교육청"></span>
+      <a class="sen senl" href="img/sen.png" download="서울특별시교육청_로고.png" title="누르면 로고 내려받기" aria-label="서울특별시교육청 로고 내려받기"><img class="sen-f" src="img/sen.png" alt="서울특별시교육청"><img class="sen-m" src="img/sen-mark.png" alt="서울특별시교육청"></a>
       <button class="tocbtn" id="tocBtn" aria-expanded="false" aria-controls="toc">☰ 목차</button>
       <span class="pos" id="pos"></span>
       <span class="cnt" id="cnt"></span>
