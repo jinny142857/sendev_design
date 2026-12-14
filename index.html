@@ -118,6 +118,8 @@ h1,h2,h3,p{margin:0}
 @media(prefers-reduced-motion:reduce){.lock.bad{animation:none}.join.leaving{transition:none}}
 .btn-main{width:100%;margin-top:24px;padding:16px;border-radius:16px;font-weight:800;font-size:18px}
 .btn-ghost{width:100%;margin-top:8px;padding:12px;border-radius:14px;color:var(--sub);font-size:15px;font-weight:600}
+.btn-after{display:block;margin:20px auto 0;padding:6px 10px;border-radius:8px;color:var(--mute);font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line2)}
+.btn-after:hover{color:var(--ink)}
 .btn-ghost:hover{background:var(--soft);color:var(--ink)}
 .err{color:var(--help);font-size:15px;min-height:1.4em;margin-top:8px}
 .demo{background:var(--hl-l);border:1px solid rgba(255,216,77,.4);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--ink);margin-bottom:6px}
@@ -893,7 +895,7 @@ body.wide .side{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
     <div id="pwRow" class="hide"><label for="pw">강사 비밀번호</label>
     <input id="pw" type="password" maxlength="40" placeholder="처음 입장할 때 정한 비밀번호"></div>
     <button class="btn-main" id="go">입장하기</button>
-    <button class="btn-ghost" id="solo">코드 없이 혼자 보기</button>
+    <button class="btn-after" id="solo">전체 자료 보기</button>
     <div class="err" id="err" role="alert"></div>
   </div>
 </section>
@@ -1720,7 +1722,7 @@ if (!lkCalm) $('#join').addEventListener('pointermove', e => { if (LK.open) retu
   LK.tl = 6 * Math.max(0, Math.min(1, 1 - (d - 70) / 240)); lockRun(); });
 $('#jSub').textContent = IS_T ? '입장 코드와 비밀번호를 정해 주세요. 처음 쓰는 코드면 지금 넣은 비밀번호로 정해집니다.' : '강사가 알려 준 입장 코드를 넣어 주세요.';
 if (IS_T) $('#jEye').textContent = '강사 화면';
-if (!LIVE){ const n = $('#demoNote'); if (typeof FIREBASE_CONFIG !== 'undefined' && FIREBASE_CONFIG) n.textContent = '연결 도구를 불러오지 못했어요. 인터넷을 확인하거나 "코드 없이 혼자 보기"를 써 주세요.'; n.classList.remove('hide'); }
+if (!LIVE){ const n = $('#demoNote'); if (typeof FIREBASE_CONFIG !== 'undefined' && FIREBASE_CONFIG) n.textContent = '연결 도구를 불러오지 못했어요. 인터넷을 확인하거나 "전체 자료 보기"를 써 주세요.'; n.classList.remove('hide'); }
 if (IS_T){ $('#pwRow').classList.remove('hide'); $('#nameRow').classList.add('hide'); $('#solo').classList.add('hide'); }
 try { $('#name').value = localStorage.getItem('cs-name') || ''; } catch(e){}
 
@@ -1736,7 +1738,7 @@ $('#go').onclick = async () => {
       if (!(await S.get(`rooms/${code}/state`))){ st.code = null; jErr('코드가 맞지 않아요. 강사가 알려 준 코드를 다시 확인해 주세요.'); return; }
       await S.presence(`rooms/${code}/people/${st.uid}`, { n: st.name, at: Date.now() });
     }
-  } catch(e){ jErr(e.message === 'pw' ? '비밀번호가 맞지 않아요.' : '연결하지 못했어요. 인터넷을 확인하거나 "코드 없이 혼자 보기"를 써 주세요.'); return; }
+  } catch(e){ jErr(e.message === 'pw' ? '비밀번호가 맞지 않아요.' : '연결하지 못했어요. 인터넷을 확인하거나 "전체 자료 보기"를 써 주세요.'); return; }
   let entered = false, first = true;
   S.on(`rooms/${code}/state`, v => { const i = v && v.step ? idx(v.step) : 0, was = st.teach, nb = (v && +v.b) || 0; st.teach = i; st.teachB = nb;
     if (first){ first = false; st.cur = i; st.b = nb; if (entered){ IS_T ? go(i) : render(); } return; }   // 다시 들어와도 하던 장에서 이어감
