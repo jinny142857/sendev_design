@@ -418,6 +418,10 @@ body.teacher .pbox pre{font-size:17px}
 .blank{background:rgba(123,224,195,.14);color:var(--blank);border-radius:5px;padding:1px 1px;font-weight:600}
 .stys{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:14px}
 .stys+.stys{margin-top:14px}
+.stsrc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px;border-radius:16px;border:1.5px dashed var(--line2);text-align:center;color:var(--mute);font-size:13px;font-weight:600}
+.stsrc a{font-family:var(--display);font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--sub);text-decoration:none}
+.stsrc a:hover{color:var(--pri)}
+.stsrc small{font-size:12px}
 .sty{display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:var(--glass3);border:1px solid var(--line)}
 .sty>img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in;border-bottom:1px solid var(--line)}
 .styb{display:grid;gap:7px;padding:12px 14px 13px}
@@ -1220,7 +1224,7 @@ const styleCard = (s, x, i) => `<article class="sty" data-mk="st${i}">
   <p class="stkw">${x.kw.map(k => `<i>${esc(k)}</i>`).join('')}</p>
   <ul class="stq">${x.q.map(q => `<li><code>${esc(q)}</code><button class="qcp" data-q="${esc(q)}" title="검색어 복사">복사</button><a href="${PIN(q)}" target="_blank" rel="noopener" title="핀터레스트에서 찾기">찾기 ↗</a></li>`).join('')}</ul>${x.p && s.stylesFill ? `<button class="spick" data-p="${esc(x.p)}" data-f="${esc(s.stylesFill)}">이 그림체로</button>` : ''}</div></article>`;
 /* 그림 있는 칸과 없는 칸은 줄을 나눔(높이가 달라 빈자리가 생기지 않게) */
-const stylesHtml = s => [true, false].map(has => { const c = s.styles.map((x, i) => !!x.img === has ? styleCard(s, x, i) : '').join(''); return c ? `<div class="stys">${c}</div>` : ''; }).join('') + `
+const stylesHtml = s => [true, false].map(has => { const c = s.styles.map((x, i) => !!x.img === has ? styleCard(s, x, i) : '').join('') + (has && s.stylesSrc ? `<aside class="stsrc"><span>이미지 출처</span><a href="${esc(s.stylesSrc.u)}" target="_blank" rel="noopener">${esc(s.stylesSrc.t)} ↗</a>${s.stylesSrc.s ? `<small>${esc(s.stylesSrc.s)}</small>` : ''}</aside>` : ''); return c ? `<div class="stys">${c}</div>` : ''; }).join('') + `
   <p class="styn">${esc(s.stylesNote || '참고용 예시 · 그림의 저작권은 각 원작자에게 있습니다')}</p>${s.stylesHow ? `<p class="styh" data-mk="sth">${inline(s.stylesHow)}</p>` : ''}`;
 /* 실습 장은 PPT처럼 한 덩어리씩: data-u 번호가 지금 순서(st.b)보다 크면 숨김. bl은 강사 노트에 보일 이름 */
 function stepHtml(s){

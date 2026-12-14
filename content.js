@@ -247,7 +247,7 @@ const STEPS = [
     big: 'AI가 묻고, 내가 정한다',
     say: {
       prompt: { h: '웹 서약서의 큰 틀을 정합니다', b: ['발췌본을 **첨부(+)**하고 붙여 넣기 → 질문에 답하면 **화면 흐름표 + 디자인 기준**이 나옵니다'] },
-      promptTip: { kn: 2, first: true, h: 'AI가 **묻게** 하라', b: ['"하나씩 물어봐 줘" → 빠뜨림 없이, **추천 답**까지'] },
+      promptTip: { kn: 2, first: true, h: 'AI와 **인터뷰**하기', b: ['"하나씩 물어봐 줘" → 빠뜨림 없이, **추천 답**까지'] },
     },
     notes: [
       '이 프롬프트 = 웹 서약서의 **큰 틀**(어떤 화면이 어떤 순서로, 어떤 분위기로)을 정하는 것',
@@ -406,6 +406,7 @@ const STEPS = [
     /* styles의 p: "이 그림체로" 단추를 누르면 프롬프트의 그림체 빈칸(stylesFill과 같은 글자)에 들어가는 말.
        회사·작가 이름은 쓰지 않고 특징으로만 적음. img가 없으면 그림 없이 나옴(shots/comic에 새 그림이 오면 img/ref에 넣고 연결) */
     stylesTitle: '만화 그림체 고르기',
+    stylesSrc: { t: '핀터레스트', u: 'https://www.pinterest.com', s: '실사 영화 그림은 강사 제작' },   // 카드 끝 빈자리의 출처 칸
     stylesFill: '3D 애니메이션 영화풍: 둥근 얼굴, 크고 또렷한 눈, 따뜻하고 부드러운 빛',
     stylesNote: '"이 그림체로"를 누르면 아래 프롬프트의 초록 칸에 들어갑니다 · 참고용 예시이며 그림의 저작권은 각 원작자에게 있습니다',
     styles: [
@@ -423,6 +424,8 @@ const STEPS = [
         p: '90년대 TV 만화풍 (1990s cel animation look, bold outlines, slightly faded colors, light film grain)' },
       { img: 'img/ref/c-doodle.webp', en: 'Doodle Comic', ko: '낙서풍 일상툰', kw: ['삐뚤빼뚤한 선', '점 눈', '색은 조금만'], q: ['cute doodle comic', 'simple daily life comic character'],
         p: '낙서풍 일상툰 (simple hand-drawn doodle comic, wobbly black lines, dot eyes, white background with one or two accent colors)' },
+      { img: 'img/ref/c-pixel.webp', en: 'Pixel Art', ko: '픽셀 아트', kw: ['네모난 점', '옛날 게임 느낌', '정해진 색 몇 개'], q: ['pixel art character', 'cozy pixel art room'],
+        p: '픽셀 아트풍 (cozy 16-bit pixel art, crisp square pixels, limited warm color palette, dark outlines, cute big-headed characters)' },
     ],
     say: { stylesTip: { h: '"○○ 스타일" 대신 **특징**으로', b: ['회사·작가 이름 없이 **선 · 색 · 빛 · 얼굴**을 말하면 됩니다'] } },
     notes: ['그림체 카드에서 하나 고르고 **"이 그림체로"** → 아래 프롬프트 초록 칸에 저절로 들어감. 칸을 눌러 말을 더 고쳐도 됨',
@@ -599,7 +602,7 @@ const STEPS = [
 
   { id: 'end', session: 3, kind: 'talk', title: '오늘 남은 것',
     knowT: '핵심 노하우 5가지',
-    know: ['① **PDF 말고 MD**: AI가 읽기 좋은 파일로', '② **AI가 묻게 하라**: 한 번에 다 설명하지 않기', '③ **레퍼런스부터 찾는다**: 그림체는 그림 한 장으로', '④ **하나를 제대로, 나머지는 스킬로**', '⑤ **과정을 스킬로 남겨라**'],
+    know: ['① **PDF 말고 MD**: AI가 읽기 좋은 파일로', '② **AI와 인터뷰하기**: 한 번에 다 설명하지 않기', '③ **레퍼런스부터 찾는다**: 그림체는 그림 한 장으로', '④ **하나를 제대로, 나머지는 스킬로**', '⑤ **과정을 스킬로 남겨라**'],
     points: [
       '깃헙 주소로 열리는 우리 학교 웹서약서',
       '다짐서 예시와 스티커 2종',
