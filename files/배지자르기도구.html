@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배지 자르기 도구</title>
+<style>
+  :root{--bg:#F7F5F0;--card:#fff;--ink:#22201C;--sub:#6B665D;--line:#E4DFD5;--accent:#2E7D5B;--accent-ink:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  main{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:26px;margin:0 0 6px}
+  .lead{color:var(--sub);margin:0 0 24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+  .step{font-weight:700;margin:0 0 10px}
+  .drop{border:2px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--sub);cursor:pointer}
+  .drop.over{border-color:var(--accent);background:#EEF6F1}
+  .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+  label{display:flex;align-items:center;gap:8px}
+  input[type=number]{width:64px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-size:16px}
+  button{font:inherit;border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
+  .main{background:var(--accent);color:var(--accent-ink);font-weight:700}
+  .sub{background:#EFECE6;color:var(--ink)}
+  #preview{max-width:100%;border-radius:8px;display:block;margin-top:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:12px}
+  .item{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:
+    repeating-conic-gradient(#f2f2f2 0% 25%,#fff 0% 50%) 50%/16px 16px}
+  .item img{max-width:100%;height:110px;object-fit:contain;display:block;margin:0 auto 8px}
+  .item .name{font-size:14px;font-weight:700;background:#fff;border-radius:6px;padding:2px 0;margin-bottom:6px}
+  .msg{color:var(--sub);margin:10px 0 0}
+  .warn{color:#B4471F}
+</style>
+</head>
+<body>
+<main>
+  <h1>배지 자르기 도구</h1>
+  <p class="lead">배지 여러 개가 한 장에 그려진 그림을 올리면 하나씩 잘라 <code>badge-1.png</code>, <code>badge-2.png</code> … 로 내려받게 해 줍니다. 그림은 이 컴퓨터 안에서만 처리되고 어디에도 보내지 않습니다.</p>
+
+  <section class="card">
+    <p class="step">1. 배지 시트 올리기</p>
+    <div class="drop" id="drop">여기를 눌러 그림을 고르거나, 그림 파일을 끌어다 놓으세요.</div>
+    <input type="file" id="file" accept="image/*" hidden>
+    <img id="preview" alt="" hidden>
+  </section>
+
+  <section class="card">
+    <p class="step">2. 자르기</p>
+    <div class="row">
+      <label>배지 개수 <input type="number" id="count" value="5" min="1" max="20"></label>
+      <label><input type="checkbox" id="clear" checked> 바깥 흰 배경 지우기</label>
+      <label>파일 이름 앞부분 <input type="text" id="prefix" value="badge-" style="width:110px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-size:16px"></label>
+      <button class="main" id="cut" disabled>자르기</button>
+    </div>
+    <p class="msg" id="msg">그림을 먼저 올려 주세요.</p>
+  </section>
+
+  <section class="card" id="resultCard" hidden>
+    <p class="step">3. 확인하고 내려받기</p>
+    <p class="msg" style="margin-top:0">왼쪽 위부터 오른쪽으로 번호가 붙습니다. 순서가 가치 순서(주도성 → 합목적성 → 포용성 → 안전성 → 투명성)와 같은지 확인하세요.</p>
+    <div class="grid" id="grid"></div>
+    <div class="row" style="margin-top:14px"><button class="main" id="all">모두 내려받기</button></div>
+  </section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+let srcImg = null, results = [];
+
+const drop = $('#drop'), file = $('#file');
+drop.onclick = () => file.click();
+drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+drop.ondragleave = () => drop.classList.remove('over');
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]); };
+file.onchange = () => file.files[0] && load(file.files[0]);
+
+function load(f){
+  const url = URL.createObjectURL(f);
+  const img = new Image();
+  img.onload = () => { srcImg = img; $('#preview').src = url; $('#preview').hidden = false; $('#cut').disabled = false; setMsg('자르기를 눌러 주세요.'); };
+  img.onerror = () => setMsg('그림을 읽지 못했어요. PNG나 JPG 파일인지 확인해 주세요.', true);
+  img.src = url;
+}
+function setMsg(t, warn){ const m = $('#msg'); m.textContent = t; m.className = 'msg' + (warn ? ' warn' : ''); }
+
+/* 바탕색: 네 모서리 평균 */
+function bgColor(d, w, h){
+  const pts = [[0,0],[w-1,0],[0,h-1],[w-1,h-1],[w>>1,0],[w>>1,h-1],[0,h>>1],[w-1,h>>1]];
+  let r=0,g=0,b=0; pts.forEach(([x,y]) => { const i=(y*w+x)*4; r+=d[i]; g+=d[i+1]; b+=d[i+2]; });
+  return [r/pts.length, g/pts.length, b/pts.length];
+}
+const dist = (d,i,c) => Math.max(Math.abs(d[i]-c[0]), Math.abs(d[i+1]-c[1]), Math.abs(d[i+2]-c[2]));
+
+$('#cut').onclick = () => {
+  if (!srcImg) return;
+  const want = Math.max(1, parseInt($('#count').value) || 5);
+  const W = srcImg.naturalWidth, H = srcImg.naturalHeight;
+
+  // 작게 줄여서 배지 위치 찾기
+  const scale = Math.min(1, 480 / Math.max(W, H));
+  const w = Math.max(1, Math.round(W*scale)), h = Math.max(1, Math.round(H*scale));
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d'); x.drawImage(srcImg, 0, 0, w, h);
+  const d = x.getImageData(0, 0, w, h).data;
+  const bg = bgColor(d, w, h);
+
+  let mask = new Uint8Array(w*h);
+  for (let p=0; p<w*h; p++) mask[p] = dist(d, p*4, bg) > 28 ? 1 : 0;
+
+  // 가까운 조각을 하나로 묶기 (팽창)
+  const R = Math.max(2, Math.round(Math.min(w,h) * 0.012));
+  const dil = new Uint8Array(w*h);
+  for (let y=0; y<h; y++) for (let xx=0; xx<w; xx++){
+    if (!mask[y*w+xx]) continue;
+    for (let dy=-R; dy<=R; dy++){ const yy=y+dy; if (yy<0||yy>=h) continue;
+      for (let dx=-R; dx<=R; dx++){ const xz=xx+dx; if (xz<0||xz>=w) continue; dil[yy*w+xz]=1; } }
+  }
+
+  // 덩어리 찾기
+  const seen = new Uint8Array(w*h), boxes = [];
+  for (let p=0; p<w*h; p++){
+    if (!dil[p] || seen[p]) continue;
+    let minX=w,minY=h,maxX=0,maxY=0,area=0; const st=[p]; seen[p]=1;
+    while (st.length){
+      const q = st.pop(), qx = q % w, qy = (q - qx) / w; area++;
+      if (qx<minX)minX=qx; if (qx>maxX)maxX=qx; if (qy<minY)minY=qy; if (qy>maxY)maxY=qy;
+      const nb = [q-1,q+1,q-w,q+w];
+      for (const n of nb){ if (n<0||n>=w*h) continue; if ((n===q-1&&qx===0)||(n===q+1&&qx===w-1)) continue; if (dil[n]&&!seen[n]){ seen[n]=1; st.push(n); } }
+    }
+    boxes.push({minX,minY,maxX,maxY,area});
+  }
+  let big = boxes.filter(b => b.area > w*h*0.004).sort((a,b) => b.area - a.area);
+  if (big.length === 0){ setMsg('배지를 찾지 못했어요. 배경이 한 가지 색인 그림인지 확인해 주세요.', true); return; }
+  if (big.length > want) big = big.slice(0, want);
+
+  // 줄 단위로 정렬: 위→아래, 왼→오른
+  big.sort((a,b) => (a.minY+a.maxY) - (b.minY+b.maxY));
+  const rows = [];
+  big.forEach(b => {
+    const cy = (b.minY+b.maxY)/2, hgt = b.maxY-b.minY;
+    const row = rows.find(r => Math.abs(r.cy - cy) < Math.max(r.h, hgt) * 0.5);
+    if (row) row.items.push(b); else rows.push({cy, h:hgt, items:[b]});
+  });
+  const ordered = rows.sort((a,b)=>a.cy-b.cy).flatMap(r => r.items.sort((a,b)=>a.minX-b.minX));
+
+  // 원본 크기로 잘라내기
+  results = ordered.map((b, i) => {
+    const pad = Math.round(R/scale);
+    let sx = Math.max(0, Math.floor((b.minX)/scale) - pad), sy = Math.max(0, Math.floor((b.minY)/scale) - pad);
+    let ex = Math.min(W, Math.ceil((b.maxX+1)/scale) + pad), ey = Math.min(H, Math.ceil((b.maxY+1)/scale) + pad);
+    // 정사각형으로 맞추기
+    const side = Math.max(ex-sx, ey-sy), cx = (sx+ex)/2, cy = (sy+ey)/2;
+    const out = document.createElement('canvas'); out.width = side; out.height = side;
+    const o = out.getContext('2d');
+    o.drawImage(srcImg, sx, sy, ex-sx, ey-sy, Math.round(side/2-(cx-sx)), Math.round(side/2-(cy-sy)), ex-sx, ey-sy);
+    if ($('#clear').checked) clearOutside(o, side, bg);
+    return out;
+  });
+
+  const grid = $('#grid'); grid.innerHTML = '';
+  const prefix = $('#prefix').value.trim() || 'badge-';
+  results.forEach((cv, i) => {
+    const name = `${prefix}${i+1}.png`;
+    const div = document.createElement('div'); div.className = 'item';
+    div.innerHTML = `<img alt="${name}"><div class="name">${name}</div><button class="sub">내려받기</button>`;
+    div.querySelector('img').src = cv.toDataURL('image/png');
+    div.querySelector('button').onclick = () => save(cv, name);
+    grid.appendChild(div);
+  });
+  $('#resultCard').hidden = false;
+  setMsg(results.length === want ? `배지 ${results.length}개를 찾았어요.` :
+    `배지를 ${results.length}개만 찾았어요. 배지끼리 붙어 있으면 하나로 보일 수 있어요. 간격을 넓혀 다시 그리거나 개수를 확인해 주세요.`, results.length !== want);
+};
+
+/* 가장자리에서 이어진 바탕색만 투명하게 (배지 안의 흰색은 그대로) */
+function clearOutside(ctx, s, bg){
+  const im = ctx.getImageData(0,0,s,s), d = im.data, vis = new Uint8Array(s*s), st = [];
+  const near = p => d[p*4+3] === 0 || dist(d, p*4, bg) < 40;
+  for (let i=0;i<s;i++){ [i, (s-1)*s+i, i*s, i*s+s-1].forEach(p => { if (!vis[p] && near(p)){ vis[p]=1; st.push(p); } }); }
+  while (st.length){
+    const p = st.pop(); d[p*4+3] = 0;
+    const px = p % s;
+    [px>0?p-1:-1, px<s-1?p+1:-1, p-s, p+s].forEach(n => { if (n>=0 && n<s*s && !vis[n] && near(n)){ vis[n]=1; st.push(n); } });
+  }
+  ctx.putImageData(im, 0, 0);
+}
+
+function save(cv, name){
+  cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000); }, 'image/png');
+}
+$('#all').onclick = () => {
+  const prefix = $('#prefix').value.trim() || 'badge-';
+  results.forEach((cv, i) => setTimeout(() => save(cv, `${prefix}${i+1}.png`), i * 400));
+};
+</script>
+</body>
+</html>

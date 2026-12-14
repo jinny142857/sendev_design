@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그림 합치기 도구</title>
+<style>
+  :root{--bg:#F7F5F0;--card:#fff;--ink:#22201C;--sub:#6B665D;--line:#E4DFD5;--accent:#2E7D5B;--ok:#2E7D5B;--warn:#B4471F}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  main{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:26px;margin:0 0 6px}
+  .lead{color:var(--sub);margin:0 0 24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+  .step{font-weight:700;margin:0 0 10px}
+  .drop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--sub);cursor:pointer}
+  .drop.over{border-color:var(--accent);background:#EEF6F1}
+  .drop b{color:var(--ink)}
+  .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px}
+  label{display:flex;align-items:center;gap:8px}
+  button{font:inherit;border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
+  .main{background:var(--accent);color:#fff;font-weight:700}
+  .main:disabled{opacity:.4;cursor:default}
+  .sub{background:#EFECE6;color:var(--ink)}
+  ul{margin:8px 0 0;padding-left:20px}
+  li{margin:2px 0}
+  .ok{color:var(--ok)} .warn{color:var(--warn)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 4px;font-size:14px;background:#fff}
+  .chip img{width:28px;height:28px;object-fit:contain;border-radius:50%;background:#f2f2f2}
+  .msg{color:var(--sub);margin:10px 0 0}
+  code{background:#F1EEE8;border-radius:4px;padding:0 4px}
+</style>
+</head>
+<body>
+<main>
+  <h1>그림 합치기 도구</h1>
+  <p class="lead">제미나이가 만든 <code>index.html</code>과 <code>img</code> 폴더의 그림을 올리면, 그림을 코드 안에 넣어 <b>파일 하나</b>로 만들어 줍니다. 이 파일은 폴더 없이 어디서 열어도 그림이 보입니다. 모든 처리는 이 컴퓨터 안에서만 하고 어디에도 보내지 않습니다.</p>
+
+  <section class="card">
+    <p class="step">1. 웹문서 파일 올리기</p>
+    <div class="drop" id="dropHtml">여기를 눌러 <b>index.html</b>을 고르거나 끌어다 놓으세요.</div>
+    <input type="file" id="fileHtml" accept=".html,.htm,text/html" hidden>
+    <p class="msg" id="htmlMsg"></p>
+  </section>
+
+  <section class="card">
+    <p class="step">2. 그림 올리기</p>
+    <div class="drop" id="dropImg">여기를 눌러 그림을 여러 개 고르거나, <b>img 폴더 안의 그림</b>을 한꺼번에 끌어다 놓으세요.</div>
+    <input type="file" id="fileImg" accept="image/*" multiple hidden>
+    <div class="row"><button class="sub" id="pickFolder">img 폴더째 고르기</button><button class="sub" id="clearImg">그림 모두 지우기</button></div>
+    <input type="file" id="fileFolder" webkitdirectory multiple hidden>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="card">
+    <p class="step">3. 합치기</p>
+    <label><input type="checkbox" id="shrink" checked> 그림 용량 줄이기 (긴 변 900px, 파일이 가벼워져요)</label>
+    <div class="row"><button class="main" id="merge" disabled>합쳐서 내려받기</button></div>
+    <div id="report"></div>
+  </section>
+</main>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+let htmlText = '', htmlName = 'index.html';
+const images = new Map(); // 파일 이름 → File
+
+function setupDrop(zone, input, onFiles){
+  zone.onclick = () => input.click();
+  zone.ondragover = e => { e.preventDefault(); zone.classList.add('over'); };
+  zone.ondragleave = () => zone.classList.remove('over');
+  zone.ondrop = e => { e.preventDefault(); zone.classList.remove('over'); onFiles([...e.dataTransfer.files]); };
+  input.onchange = () => { onFiles([...input.files]); input.value = ''; };
+}
+
+setupDrop($('#dropHtml'), $('#fileHtml'), files => {
+  const f = files.find(f => /\.html?$/i.test(f.name));
+  if (!f) { msg('#htmlMsg', 'html 파일이 아니에요. index.html을 올려 주세요.', true); return; }
+  const r = new FileReader();
+  r.onload = () => { htmlText = r.result; htmlName = f.name; showRefs(); refresh(); };
+  r.readAsText(f, 'utf-8');
+});
+setupDrop($('#dropImg'), $('#fileImg'), addImages);
+$('#pickFolder').onclick = () => $('#fileFolder').click();
+$('#fileFolder').onchange = () => { addImages([...$('#fileFolder').files]); $('#fileFolder').value=''; };
+$('#clearImg').onclick = () => { images.clear(); drawChips(); refresh(); };
+
+function addImages(files){
+  files.filter(f => /^image\//.test(f.type) || /\.(png|jpe?g|webp|gif|svg)$/i.test(f.name))
+       .forEach(f => images.set(f.name, f));
+  drawChips(); refresh();
+}
+function drawChips(){
+  const box = $('#chips'); box.innerHTML = '';
+  [...images.keys()].sort().forEach(name => {
+    const el = document.createElement('span'); el.className = 'chip';
+    const im = document.createElement('img'); im.src = URL.createObjectURL(images.get(name)); im.alt = '';
+    const t = document.createElement('span'); t.textContent = name;
+    el.append(im, t); box.appendChild(el);
+  });
+}
+function msg(sel, text, warn){ const m = $(sel); m.textContent = text; m.className = 'msg' + (warn ? ' warn' : ''); }
+
+/* 코드 안에서 그림 경로 찾기 */
+function findRefs(text){
+  const re = /["'(`]\s*((?:\.{0,2}\/)?(?:[\w가-힣\-. ]+\/)*([\w가-힣\-. ]+\.(?:png|jpe?g|webp|gif|svg)))\s*["')`]/gi;
+  const out = new Map(); let m;
+  while ((m = re.exec(text))) { if (!/^data:|^https?:/i.test(m[1])) out.set(m[1], m[2]); }
+  return out; // 전체 경로 → 파일 이름
+}
+function showRefs(){
+  const refs = findRefs(htmlText);
+  msg('#htmlMsg', `${htmlName}을 읽었어요. 코드에서 그림 경로 ${refs.size}개를 찾았어요.`);
+}
+function refresh(){ $('#merge').disabled = !(htmlText && images.size); }
+
+const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+async function toDataURL(file, shrink){
+  if (!shrink || /svg/i.test(file.type) || /\.svg$/i.test(file.name)) return readAsDataURL(file);
+  const url = URL.createObjectURL(file);
+  const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+  const max = 900, k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth*k); c.height = Math.round(img.naturalHeight*k);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  URL.revokeObjectURL(url);
+  let d = c.toDataURL('image/webp', 0.85);
+  if (!d.startsWith('data:image/webp')) d = c.toDataURL('image/png');
+  const orig = await readAsDataURL(file);
+  return d.length < orig.length ? d : orig;
+}
+function readAsDataURL(file){ return new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(file); }); }
+
+$('#merge').onclick = async () => {
+  const btn = $('#merge'); btn.disabled = true; btn.textContent = '합치는 중…';
+  try{
+    const refs = findRefs(htmlText);
+    let out = htmlText; const used = new Map(), missing = [];
+    for (const [full, name] of refs){
+      const f = images.get(name) || [...images.values()].find(v => v.name.toLowerCase() === name.toLowerCase());
+      if (!f) { missing.push(full); continue; }
+      if (!used.has(f.name)) used.set(f.name, await toDataURL(f, $('#shrink').checked));
+      out = out.replace(new RegExp(`(["'(\`]\\s*)${esc(full)}(\\s*["')\`])`, 'g'), `$1${used.get(f.name)}$2`);
+    }
+    const unused = [...images.keys()].filter(n => !used.has(n));
+    const base = htmlName.replace(/\.html?$/i, '');
+    const name = `${base}_한파일.html`;
+    const blob = new Blob([out], {type:'text/html;charset=utf-8'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+
+    const kb = Math.round(blob.size / 1024);
+    let h = `<p class="ok"><b>${name}</b>을 내려받았어요. (${kb.toLocaleString()}KB, 그림 ${used.size}개를 넣었어요)</p>`;
+    if (missing.length) h += `<p class="warn">코드에는 있지만 올리지 않은 그림 ${missing.length}개: 이 자리는 그대로 비어 보여요.</p><ul>${missing.map(m=>`<li>${m.replace(/</g,'&lt;')}</li>`).join('')}</ul>`;
+    if (unused.length) h += `<p class="warn">올렸지만 코드에서 쓰지 않는 그림 ${unused.length}개: 파일 이름이 코드의 경로와 같은지 확인해 주세요.</p><ul>${unused.map(m=>`<li>${m.replace(/</g,'&lt;')}</li>`).join('')}</ul>`;
+    if (!missing.length && !unused.length) h += `<p class="msg">빠진 그림 없이 모두 들어갔어요.</p>`;
+    h += `<p class="msg">이 파일은 그림이 들어가 무거워서 제미나이에 다시 붙여 넣어 고치기는 어려워요. 고칠 때는 원래 index.html을 고친 뒤 다시 합치세요.</p>`;
+    $('#report').innerHTML = h;
+  } catch(e){
+    $('#report').innerHTML = `<p class="warn">합치지 못했어요. 그림 파일이 깨지지 않았는지 확인해 주세요.</p>`;
+  } finally { btn.textContent = '합쳐서 내려받기'; refresh(); }
+};
+}
+</script>
+</body>
+</html>

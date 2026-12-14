@@ -1,0 +1,50 @@
+{
+  "rules": {
+    "pw": {
+      "$code": {
+        ".read": false,
+        ".write": "auth != null && !data.exists()",
+        ".validate": "newData.isString() && newData.val().length >= 4"
+      }
+    },
+    "teachers": {
+      "$code": {
+        "$uid": {
+          ".read": false,
+          ".write": "auth != null && auth.uid === $uid && newData.val() === root.child('pw').child($code).val()"
+        }
+      }
+    },
+    "rooms": {
+      "$code": {
+        ".read": "auth != null",
+        "state": {
+          ".write": "auth != null && root.child('teachers').child($code).child(auth.uid).exists()"
+        },
+        "marks": {
+          ".write": "auth != null && root.child('teachers').child($code).child(auth.uid).exists()"
+        },
+        "board": {
+          ".write": "auth != null && root.child('teachers').child($code).child(auth.uid).exists()"
+        },
+        "gallery": {
+          "$uid": {
+            ".write": "auth != null && (auth.uid === $uid || root.child('teachers').child($code).child(auth.uid).exists())",
+            ".validate": "newData.hasChildren(['url', 'n', 'lv', 'at']) && newData.child('url').isString() && newData.child('url').val().length <= 300 && newData.child('url').val().matches(/^https:\\/\\/[a-zA-Z0-9-]+\\.github\\.io(\\/[^\\s]*)?$/) && newData.child('n').isString() && newData.child('n').val().length <= 20 && newData.child('lv').val().matches(/^[emh]$/) && newData.child('at').isNumber()"
+          }
+        },
+        "spot": {
+          ".write": "auth != null && root.child('teachers').child($code).child(auth.uid).exists()"
+        },
+        "people": {
+          "$uid": { ".write": "auth != null && auth.uid === $uid" }
+        },
+        "status": {
+          "$step": {
+            "$uid": { ".write": "auth != null && auth.uid === $uid" }
+          }
+        }
+      }
+    }
+  }
+}
