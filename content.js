@@ -403,7 +403,32 @@ const STEPS = [
 
   { id: 'p6', session: 2, kind: 'step', ph: '제작', no: 'P6', title: '4컷 만화 1편 그리기', where: 'Build',
     big: '"아차!" 하는 장면을 4컷으로',
-    notes: ['완성된 서약서의 순서대로 만듦: **만화 → 설명 → 미션 → 약속 → 배지**. 그래서 만화부터', '먼저 한 편만. 주인공 외모와 그림체를 여기서 정해 두면 나머지 4편이 같은 얼굴로 나옴', 'AI가 준 ① 그림 프롬프트로 그림을 그리고, ② 대사는 다음 단계에서 씀'],
+    /* styles의 p: "이 그림체로" 단추를 누르면 프롬프트의 그림체 빈칸(stylesFill과 같은 글자)에 들어가는 말.
+       회사·작가 이름은 쓰지 않고 특징으로만 적음. img가 없으면 그림 없이 나옴(shots/comic에 새 그림이 오면 img/ref에 넣고 연결) */
+    stylesTitle: '만화 그림체 고르기',
+    stylesFill: '3D 애니메이션 영화풍: 둥근 얼굴, 크고 또렷한 눈, 따뜻하고 부드러운 빛',
+    stylesNote: '"이 그림체로"를 누르면 아래 프롬프트의 초록 칸에 들어갑니다 · 참고용 예시이며 그림의 저작권은 각 원작자에게 있습니다',
+    styles: [
+      { img: 'img/ref/c-3d.webp', en: '3D Animated Film', ko: '3D 애니메이션 영화풍', kw: ['둥근 얼굴', '크고 또렷한 눈', '따뜻한 빛'], q: ['3D animated movie character', 'stylized 3D kid character'],
+        p: '3D 애니메이션 영화풍 (stylized 3D animated feature film look, rounded faces, big expressive eyes, smooth textures, soft warm lighting)' },
+      { img: 'img/ref/c-webtoon.webp', en: 'Korean Webtoon', ko: '한국 웹툰', kw: ['깔끔한 선', '단순한 명암', '또렷한 표정'], q: ['korean webtoon style', 'webtoon school character'],
+        p: '한국 웹툰풍 (Korean webtoon style, clean thin line art, flat colors with simple cel shading, expressive faces)' },
+      { img: 'img/ref/c-live.webp', en: 'Cinematic Photo', ko: '실사 영화', kw: ['진짜 사진 같은', '얕은 초점', '영화 조명'], q: ['cinematic classroom photography', 'korean school film still'],
+        p: '실사 영화 장면 (photorealistic cinematic still, natural skin texture, shallow depth of field, soft window light, fictional person)' },
+      { img: 'img/ref/c-clay.webp', en: 'Clay Stop-motion', ko: '점토 인형극', kw: ['손자국 난 점토', '작은 세트장', '동글동글'], q: ['claymation character', 'clay stop motion classroom'],
+        p: '점토 스톱모션풍 (claymation stop-motion look, handmade clay characters with subtle fingerprints, miniature classroom set, soft studio light)' },
+      { img: 'img/ref/c-book.webp', en: 'Picture Book', ko: '그림책 수채화', by: 'Jane Massey', kw: ['번지는 물감', '종이 질감', '포근한 색'], q: ["children's book watercolor illustration", 'storybook illustration kids'],
+        p: '그림책 수채화풍 (children\'s picture book watercolor, soft paint bleeds, visible paper texture, cozy pastel colors)' },
+      { img: 'img/ref/c-retro.webp', en: 'Retro Cel Animation', ko: '추억의 TV 만화', kw: ['90년대 느낌', '진한 외곽선', '빛바랜 색'], q: ['90s anime aesthetic', 'retro cel animation classroom'],
+        p: '90년대 TV 만화풍 (1990s cel animation look, bold outlines, slightly faded colors, light film grain)' },
+      { img: 'img/ref/c-doodle.webp', en: 'Doodle Comic', ko: '낙서풍 일상툰', kw: ['삐뚤빼뚤한 선', '점 눈', '색은 조금만'], q: ['cute doodle comic', 'simple daily life comic character'],
+        p: '낙서풍 일상툰 (simple hand-drawn doodle comic, wobbly black lines, dot eyes, white background with one or two accent colors)' },
+    ],
+    say: { stylesTip: { h: '"○○ 스타일" 대신 **특징**으로', b: ['회사·작가 이름 없이 **선 · 색 · 빛 · 얼굴**을 말하면 됩니다'] } },
+    notes: ['그림체 카드에서 하나 고르고 **"이 그림체로"** → 아래 프롬프트 초록 칸에 저절로 들어감. 칸을 눌러 말을 더 고쳐도 됨',
+      '회사·작가 이름을 쓰면 그리기를 거절당하거나 저작권 문제가 생길 수 있음 → 특징을 말로. 더 닮게 하려면 캡처한 그림을 함께 첨부',
+      '실사를 고르면 **실제 학생 사진은 첨부하지 않기**. 가상의 인물로',
+      '완성된 서약서의 순서대로 만듦: **만화 → 설명 → 미션 → 약속 → 배지**. 그래서 만화부터', '먼저 한 편만. 주인공 외모와 그림체를 여기서 정해 두면 나머지 4편이 같은 얼굴로 나옴', 'AI가 준 ① 그림 프롬프트로 그림을 그리고, ② 대사는 다음 단계에서 씀'],
     prompt: `〔주도성〕을 설명하는 4컷 만화를, 그림 생성에 바로 붙여 넣을 프롬프트로 만들어 줘.
 
 [시나리오 조건]
@@ -416,7 +441,8 @@ const STEPS = [
    - 한 장의 이미지, 2×2 격자. 칸마다 그 컷의 장면
    - 4칸 모두 같은 주인공이 나오도록 외모를 칸마다 적기
    - 이미지 안에 글자·숫자·컷 번호·말풍선 없음, 칸 아래쪽에 대사가 들어갈 여백
-   - 그림체: 〔부드러운 3D 애니메이션 느낌〕
+   - 그림체: 〔3D 애니메이션 영화풍: 둥근 얼굴, 크고 또렷한 눈, 따뜻하고 부드러운 빛〕
+   - 첨부한 그림이 있으면 그 그림의 선·색·빛·얼굴 비율을 말로 풀어 그림체에 더하기(그 그림의 인물과 글자는 따라 그리지 않기)
    - 배경: 〔한국 초등학교 교실(원목 책걸상, 초록색 칠판, 사복·후드티 차림, 보호 케이스 씌운 태블릿)〕
 ② 컷별 대사(한국어): 1~4컷 한 줄씩, 말하는 사람 이름과 함께`,
     check: '4칸 모두 같은 아이인가요? 그림 속에 글자가 없나요?' },

@@ -136,9 +136,6 @@ h1,h2,h3,p{margin:0}
 .ti .tn{flex:none;width:44px;font-family:var(--display);font-size:12.5px;font-weight:700;color:var(--sub)}
 .ti .tn.w-chat{color:var(--chat)}.ti .tn.w-build{color:var(--build)}.ti .tn.w-git{color:var(--git)}
 .ti .tt{flex:1}
-.ti .tpi{flex:none;padding:1px 6px;border-radius:6px;border:1px solid currentColor;color:var(--mute);font-family:var(--display);font-size:9.5px;font-weight:800;letter-spacing:.08em;line-height:1.5}
-.ti .tpi svg{width:16px;height:16px}
-.ti.on .tpi{color:inherit;opacity:.85}
 .ti.on{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-weight:700;box-shadow:0 8px 20px -10px var(--pri)}
 .ti.on .tn{color:#fff;opacity:.8}
 .ti.lock{color:var(--mute);cursor:default}
@@ -420,11 +417,13 @@ body.teacher .pbox pre{font-size:17px}
 .pbox pre .ln{display:block;border-radius:6px;padding:0 6px;margin:0 -6px;min-height:1.8em}
 .blank{background:rgba(123,224,195,.14);color:var(--blank);border-radius:5px;padding:1px 1px;font-weight:600}
 .stys{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:14px}
+.stys+.stys{margin-top:14px}
 .sty{display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:var(--glass3);border:1px solid var(--line)}
 .sty>img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in;border-bottom:1px solid var(--line)}
 .styb{display:grid;gap:7px;padding:12px 14px 13px}
 .sten{font-family:var(--display);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .sty h4{margin:-5px 0 0;font-family:var(--display);font-size:18px;font-weight:800;letter-spacing:-.02em}
+.sty h4 small{margin-left:6px;font-family:inherit;font-size:11.5px;font-weight:600;letter-spacing:0;color:var(--mute)}
 .stkw{display:flex;flex-wrap:wrap;gap:5px;margin:0}
 .stkw i{font-style:normal;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:7px;background:var(--soft);color:var(--sub)}
 .stq{display:grid;gap:5px;margin:3px 0 0;padding:8px 0 0;list-style:none;border-top:1px dashed var(--line2)}
@@ -434,6 +433,11 @@ body.teacher .pbox pre{font-size:17px}
 .stq a{color:#C8232C;border-color:rgba(200,35,44,.28)}
 .stq .qcp:hover,.stq a:hover{background:var(--soft)}
 .stq .qcp.done{background:var(--build);color:#fff;border-color:transparent}
+.styb{flex:1;display:flex;flex-direction:column}
+.spick{margin-top:auto;padding:9px 12px;border-radius:11px;font-size:14px;font-weight:800;color:var(--pri);background:color-mix(in srgb,var(--pri) 9%,transparent);border:1px solid color-mix(in srgb,var(--pri) 25%,transparent)}
+.spick:hover{background:color-mix(in srgb,var(--pri) 16%,transparent)}
+.spick.on{background:var(--pri);color:#fff;border-color:transparent}
+.sty.pick{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri)}
 .styn{margin:8px 2px 0;font-size:12px;color:var(--mute)}
 .styh{margin:10px 0 0;padding:11px 14px;border-radius:12px;background:var(--soft);font-size:15.5px;line-height:1.6}
 .tips{margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--glass2);border:1px solid var(--line)}
@@ -1079,7 +1083,8 @@ function parts(sid, ln){
 }
 const lineHtml = (sid, ln) => parts(sid, ln).map(([p, k]) => k ? `<mark class="blank edit${fills[k] ? ' filled' : ''}" data-b="${esc(k)}" data-o="${esc(p)}" tabindex="0" role="button" contenteditable="false">${esc(fills[k] || p)}</mark>` : esc(p)).join('');
 const filled = (sid, txt) => txt.split('\n').map(ln => parts(sid, ln).map(([p, k]) => (k && fills[k]) || p).join('')).join('\n');
-function drawFills(){ $('#stage').querySelectorAll('.blank.edit').forEach(m => { const v = fills[m.dataset.b]; m.textContent = v || m.dataset.o; m.classList.toggle('filled', !!v); }); }
+function drawFills(){ $('#stage').querySelectorAll('.blank.edit').forEach(m => { const v = fills[m.dataset.b]; m.textContent = v || m.dataset.o; m.classList.toggle('filled', !!v); });
+  $('#stage').querySelectorAll('.spick').forEach(b => { const on = fills[b.dataset.f] === b.dataset.p; b.classList.toggle('on', on); b.textContent = on ? '✓ 골랐어요' : '이 그림체로'; b.closest('.sty').classList.toggle('pick', on); }); }
 let fillKey = null;
 function openFill(m){
   fillKey = m.dataset.b;
@@ -1209,12 +1214,14 @@ const sayHtml = (x, cls, label) => { if (!x) return ''; const b = [].concat(x.b 
   return `<div class="${cls}" data-mk="${cls}${label}">${cls === 'tipc' ? '<span class="tipl" aria-label="팁"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2Zm-2.5 18h5a.5.5 0 0 1 .5.5 1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 20.5a.5.5 0 0 1 .5-.5Z"/></svg></span>' : ''}${x.h ? `<b class="sayh">${inline(x.h)}</b>` : ''}${b.map(t => `<p>${inline(t)}</p>`).join('')}${x.chips ? `<span class="saych">${x.chips.map(c => `<span>${esc(c)}</span>`).join('')}</span>` : ''}</div>`; };
 /* 그림체 예시(레퍼런스): 그림(누르면 크게) + 이름 + 설명하는 말 + 검색어(복사, 핀터레스트로) */
 const PIN = q => 'https://www.pinterest.com/search/pins/?q=' + encodeURIComponent(q);
-const stylesHtml = s => `<div class="stys">${s.styles.map((x, i) => `<article class="sty" data-mk="st${i}">
-  <img src="${esc(x.img)}" alt="${esc(x.ko)} 예시" loading="lazy" data-z="${esc(x.img)}">
-  <div class="styb"><span class="sten">${esc(x.en)}</span><h4>${esc(x.ko)}</h4>
+const styleCard = (s, x, i) => `<article class="sty" data-mk="st${i}">
+  ${x.img ? `<img src="${esc(x.img)}" alt="${esc(x.ko)} 예시" loading="lazy" data-z="${esc(x.img)}">` : ''}
+  <div class="styb"><span class="sten">${esc(x.en)}</span><h4>${esc(x.ko)}${x.by ? `<small>그림 ${esc(x.by)}</small>` : ''}</h4>
   <p class="stkw">${x.kw.map(k => `<i>${esc(k)}</i>`).join('')}</p>
-  <ul class="stq">${x.q.map(q => `<li><code>${esc(q)}</code><button class="qcp" data-q="${esc(q)}" title="검색어 복사">복사</button><a href="${PIN(q)}" target="_blank" rel="noopener" title="핀터레스트에서 찾기">찾기 ↗</a></li>`).join('')}</ul></div></article>`).join('')}</div>
-  <p class="styn">참고용 예시 · 그림의 저작권은 각 원작자에게 있습니다</p>${s.stylesHow ? `<p class="styh" data-mk="sth">${inline(s.stylesHow)}</p>` : ''}`;
+  <ul class="stq">${x.q.map(q => `<li><code>${esc(q)}</code><button class="qcp" data-q="${esc(q)}" title="검색어 복사">복사</button><a href="${PIN(q)}" target="_blank" rel="noopener" title="핀터레스트에서 찾기">찾기 ↗</a></li>`).join('')}</ul>${x.p && s.stylesFill ? `<button class="spick" data-p="${esc(x.p)}" data-f="${esc(s.stylesFill)}">이 그림체로</button>` : ''}</div></article>`;
+/* 그림 있는 칸과 없는 칸은 줄을 나눔(높이가 달라 빈자리가 생기지 않게) */
+const stylesHtml = s => [true, false].map(has => { const c = s.styles.map((x, i) => !!x.img === has ? styleCard(s, x, i) : '').join(''); return c ? `<div class="stys">${c}</div>` : ''; }).join('') + `
+  <p class="styn">${esc(s.stylesNote || '참고용 예시 · 그림의 저작권은 각 원작자에게 있습니다')}</p>${s.stylesHow ? `<p class="styh" data-mk="sth">${inline(s.stylesHow)}</p>` : ''}`;
 /* 실습 장은 PPT처럼 한 덩어리씩: data-u 번호가 지금 순서(st.b)보다 크면 숨김. bl은 강사 노트에 보일 이름 */
 function stepHtml(s){
   const g = stageOf(s.id), wp = whereParts(s.where), w0 = WH[wp[0]] || ['etc', wp[0] || ''];
@@ -1408,6 +1415,10 @@ function render(){
   el.querySelectorAll('.hpc').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); copy(b.dataset.say, b); });
   el.querySelectorAll('.qcp').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); copy(b.dataset.q, b, '검색어를 복사했어요'); });
   el.querySelectorAll('.stq a').forEach(a => a.onclick = e => e.stopPropagation());
+  el.querySelectorAll('.spick').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); const f = b.dataset.f;   // 다시 누르면 취소
+    if (fills[f] === b.dataset.p) delete fills[f]; else { fills[f] = b.dataset.p; toast('프롬프트의 초록 칸에 넣었어요'); }
+    try { localStorage.setItem('csfill', JSON.stringify(fills)); } catch(e){} drawFills(); });
+  if (el.querySelector('.spick')) drawFills();
   el.querySelectorAll('[data-z]').forEach(m => m.onclick = e => { e.stopPropagation(); zoom(m.dataset.z, m.alt); });
   if (s.kind === 'board') bindBoard();
   if (s.kind === 'gallery') bindGallery();
@@ -1506,7 +1517,7 @@ function drawList(){
     if (IS_T){ const vals = Object.values(m).filter(Boolean), d = vals.filter(v => v.s === 'done').length, hp = vals.filter(v => v.s === 'help').length;
       tail = (hp ? `<span class="tc h" title="도움 필요">${hp}</span>` : '') + (d ? `<span class="tc d" title="다 했어요">${d}</span>` : ''); }
     else if (inRoom()){ const v = m[st.uid]; tail = (i === st.teach && st.cur !== st.teach ? '<span class="now">지금</span>' : '') + (v && v.s === 'done' ? '<span class="tc d">✓</span>' : v && v.s === 'help' ? '<span class="tc h">?</span>' : ''); }
-    h += `<button data-i="${i}" class="ti${i === st.cur ? ' on' : ''}${lock ? ' lock' : ''}"${lock ? ' disabled title="아직 열리지 않은 단계"' : ''}>${s.no ? `<span class="tn${w ? ' w-' + w[0] : ''}">${esc(s.no)}</span>` : ''}<span class="tt">${esc(s.title)}</span>${s.prompt ? '<span class="tpi" title="복사할 프롬프트가 있는 장">PROMPT</span>' : ''}${tail}</button>`;
+    h += `<button data-i="${i}" class="ti${i === st.cur ? ' on' : ''}${lock ? ' lock' : ''}"${lock ? ' disabled title="아직 열리지 않은 단계"' : ''}>${s.no ? `<span class="tn${w ? ' w-' + w[0] : ''}">${esc(s.no)}</span>` : ''}<span class="tt">${esc(s.title)}</span>${tail}</button>`;
   });
   const box = $('#tocList'); box.innerHTML = h;
   box.querySelectorAll('button').forEach(b => b.onclick = () => { if (narrow()) setToc(false); go(+b.dataset.i); });
