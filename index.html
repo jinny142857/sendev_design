@@ -157,6 +157,7 @@ h1,h2,h3,p{margin:0}
 .sen img{display:block;height:26px;width:auto}
 .sen .sen-m{display:none}
 @media (max-width:620px){.sen .sen-f{display:none}.sen .sen-m{display:block;height:28px}}
+.gdlink small{display:inline-block;margin-left:12px;font-size:15.5px;color:var(--sub)}
 .toc-sen{padding:0 8px 14px}
 .toc-sen img{display:block;height:24px;width:auto}
 .join-sen{position:absolute;left:max(18px,2.4vw);top:18px;z-index:2}
@@ -1246,7 +1247,7 @@ const plain = t => String(t).replace(/\*\*/g, '');
 const guideList = (list, start) => `<ol class="gd">${list.map((x, i) => `<li class="gds bu" data-u="${start + i + 1}" data-bl="${esc(plain(x.t))}"><span class="gdn">${i + 1}</span><div class="gdb"><p class="gdt" data-mk="gd${i}">${inline(x.t)}</p>${x.img ? `<img class="gdi zm" src="${esc(x.img)}" data-z="${esc(x.img)}" alt="${esc(plain(x.t))}" loading="lazy">` : ''}</div></li>`).join('')}</ol>`;
 function guideHtml(s){
   return `<div class="kick">${phHtml(s.ph)}<span class="stg">${sessName(s.session)}</span></div><h2>${esc(s.title)}</h2>${s.big ? `<p class="bigl" data-mk="big">${inline(s.big)}</p>` : ''}${s.lead ? `<p class="lead">${esc(s.lead)}</p>` : ''}
-    ${s.link ? `<p class="gdlink">${inline(s.link)}</p>` : ''}${guideList(s.guide || [], 0)}${helpInline(s)}${refsHtml(s)}`;
+    ${s.link ? `<p class="gdlink">${inline(s.link)}${s.linkTip ? `<small>${inline(s.linkTip)}</small>` : ''}</p>` : ''}${guideList(s.guide || [], 0)}${helpInline(s)}${refsHtml(s)}`;
 }
 /* 웹 서약서 흐름: 화면 여섯 칸. loop 칸은 '가치 5개마다 반복' 묶음 안에 */
 function tourHtml(s){

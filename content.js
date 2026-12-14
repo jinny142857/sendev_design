@@ -122,9 +122,9 @@ const BOARD = {
   cards: [
     { t: '와이파이', b: '- 이름: ((와이파이 이름))\n- 비밀번호: ((비밀번호))' },
     { t: '크롬으로 열기', b: '- 엣지(Edge)가 아니라 **크롬(Chrome)**으로 엽니다\n- 크롬을 기본 브라우저로: 오른쪽 위 ⋮ → 설정 → 기본 브라우저 → **기본으로 설정**\nhttps://design1216.vercel.app' },
-    { t: 'Google AI Studio', b: '- 크롬 오른쪽 위 **프로필 동그라미** → **추가** → **senedu 계정**으로 로그인\n- 새로 열린 senedu 창에서 이 연수 페이지와 AI Studio를 엽니다\nhttps://aistudio.google.com' },
+    { t: 'Google AI Studio', b: '- 크롬 오른쪽 위 **프로필 동그라미** → **추가** → **senedu 계정**으로 로그인\n- 새로 열린 senedu 창에서 이 연수 페이지를 엽니다\n- 아래 주소 **오른쪽 클릭** → **분할 뷰에서 링크 열기**\nhttps://aistudio.google.com' },
     { t: '깃헙 로그인', b: '**Continue with Google**을 누르고 **senedu 계정**을 고릅니다.\nhttps://github.com' },
-    { t: '화면 나누기', b: '- 왼쪽: 이 연수 페이지, 오른쪽: Google AI Studio\n- 윈도우: **윈도우 키 + ← / →**\n- 맥: **fn + control + ← / →**\n- 맥에서 안 되면: 창의 초록 단추에 마우스를 올려 **왼쪽에 배치**' },
+    { t: '화면 나누기', b: '- 주소 **오른쪽 클릭** → **분할 뷰에서 링크 열기**\n- 왼쪽 연수 페이지, 오른쪽 AI Studio. 가운데 선을 끌면 너비가 바뀝니다' },
   ],
 };
 
@@ -238,7 +238,7 @@ const STEPS = [
 
   { id: 'newapp', session: 1, kind: 'guide', ph: '기획', title: 'AI Studio에서 새 앱 열기',
     big: '여기가 오늘의 작업실',
-    link: 'https://aistudio.google.com',
+    link: 'https://aistudio.google.com', linkTip: '**오른쪽 클릭** → **분할 뷰에서 링크 열기** = 연수 페이지와 나란히',
     guide: [
       { img: 'img/guide/a1.webp', t: '처음이면 **Get started**' },
       { img: 'img/guide/a2.webp', t: '왼쪽 메뉴에서 **New app**' },
