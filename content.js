@@ -94,13 +94,12 @@ const FINALS = [
    head: 크게 보이는 한 줄 / cards: 칸 목록 (t 제목, b 내용)
    내용 쓰는 법: 줄 앞에 "- "를 쓰면 목록, **굵게**, 주소(https://…)는 저절로 링크와 복사 버튼이 붙습니다 */
 const BOARD = {
-  head: '시작 전에 아래를 준비해 주세요',
+  head: '크롬을 열고 sendevdesign.vercel.app 으로 들어오세요',
   cards: [
+    { t: '크롬으로 열기', b: '- 엣지(Edge)가 아니라 **크롬(Chrome)**으로 엽니다\n- 크롬을 기본 브라우저로: 오른쪽 위 ⋮ → 설정 → 기본 브라우저 → **기본으로 설정**\nhttps://sendevdesign.vercel.app' },
+    { t: 'Google AI Studio', b: '- 크롬 오른쪽 위 **프로필 동그라미** → **추가** → **senedu 계정**으로 로그인\n- 새로 열린 senedu 창에서 이 연수 페이지와 AI Studio를 엽니다\nhttps://aistudio.google.com' },
+    { t: '깃헙 로그인', b: '**Continue with Google**을 누르고 **senedu 계정**을 고릅니다.\nhttps://github.com' },
     { t: '화면 나누기', b: '- 왼쪽: 이 연수 페이지\n- 오른쪽: Google AI Studio' },
-    { t: 'AI Studio 로그인', b: '**senedu 계정**으로 로그인합니다.\nhttps://aistudio.google.com' },
-    { t: '깃헙 로그인', b: '미리 가입한 계정으로 로그인해 둡니다.\nhttps://github.com' },
-    { t: '교표 파일', b: '우리 학교 교표 이미지를 찾기 쉬운 곳에 둡니다.' },
-    { t: '연수 사이트', b: '(주소를 넣어 주세요)' },
   ],
 };
 
@@ -130,9 +129,6 @@ const STEPS = [
 
   { id: 'map', session: 0, kind: 'map', title: '오늘 연수 한눈에 보기',
     lead: '50분씩 세 번. 클릭만 하는 서약서를 이해하고 다짐하는 서약서로 키웁니다.' },
-
-  { id: 'goal', session: 0, kind: 'outs', title: '오늘 나와야 하는 것',
-    lead: '차시가 끝날 때마다 아래가 내 손에 있어야 합니다.' },
 
   /* ═════════════ 1차시 ═════════════ */
   { id: 's1', session: 1, kind: 'cover', title: '1차시', lead: '다짐서까지 동작하는 서약서' },
