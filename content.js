@@ -352,12 +352,14 @@ const STEPS = [
 - 학교명: 〔○○초등학교〕, 약속 이름: 〔AI·에듀테크 활용 약속〕
 - 가치 설명과 약속은 아직 "(설명 자리)", "(약속 자리)"로, 가치마다 약속 자리 3개
 - 교표와 배지는 나중에 넣을 거야. 지금은 회색 자리에 이름만
+- 시작 화면 맨 위에: 서울특별시교육청 「AI·에듀테크 공교육 도입 및 활용 가이드라인」을 바탕으로 만들었다는 한 줄
 
 [규칙]
 - 가치마다 만화 → 설명 → 미션 → 약속 순서로. 만화와 미션은 아직 비어 있으니 설명부터 시작해
 - 학교명, 설명, 약속 같은 내용은 한곳에 모아 줘. 앞으로 그곳만 고칠 거야
 - 얻지 못한 배지는 흑백으로
 - 이름·서명·진행 상황은 어디에도 저장하거나 보내지 마
+- 앞으로 생성형 AI로 만든 그림·목소리를 넣을 때마다, 그 그림·만화 바로 아래에 작은 회색 글씨로 '생성형 AI로 제작'
 
 [만드는 방식]
 깃헙 페이지스에 그대로 올릴 거야.
@@ -370,7 +372,8 @@ const STEPS = [
 - 그림체: 우리 앱의 디자인 기준과 같은 느낌으로. 첨부한 레퍼런스 그림이 있으면 그 느낌도 참고
 - 가로로 넓게(16:9). 중요한 것은 가운데에 모으고, 가장자리는 화면에 따라 잘려도 괜찮게
 - 가치 5개가 들어갈 자리 5곳을 서로 떨어지게 비워 두고, 가치 버튼을 그 자리에 맞춰 옮겨 줘
-- 그림 안에 글자·숫자·버튼은 그리지 마. 버튼과 글자가 잘 보이게 너무 복잡하지 않게`,
+- 그림 안에 글자·숫자·버튼은 그리지 마. 버튼과 글자가 잘 보이게 너무 복잡하지 않게
+- 배경 그림 하단에 작은 회색 글씨로 '배경 그림: 생성형 AI로 제작'`,
     refsUp: true,   // 참고 사이트를 프롬프트 바로 아래(기다리는 동안 줄 다음)에
     refs: [   // 첫 시안을 기다리는 동안 강사가 열어 보여 줌(12-15). 앞 둘은 배경 그림 레퍼런스 검색
       { t: '배경 레퍼런스: game level map', u: 'https://www.pinterest.com/search/pins/?q=game%20level%20map%20design', d: '지도·길 따라가기 콘셉트' },
@@ -472,14 +475,15 @@ const STEPS = [
 - 다짐서에는 출처 없이 약속 15개를 가치별로 모두
 - 배지: 왼쪽부터 주도성, 합목적성, 포용성, 안전성, 투명성. 흰 칼선까지 하나씩 잘라 가치별 자리에 넣고, 회색 배경은 투명하게
 - 키컬러: 배지의 가치별 색을 그 가치 화면의 강조색으로
-- 교표: 첨부한 교표를 시작 화면과 다짐서에`,
+- 교표: 첨부한 교표를 시작 화면과 다짐서에
+- 배지 그림 바로 아래에(다짐서에서는 배지 줄 아래에) 작은 회색 글씨로 '배지 그림: 생성형 AI로 제작'`,
     wait: '스티커를 **어디에 붙이고 언제 쓸지** 정하기',
     extraTitle: '이어서 붙여 넣기: 스티커 만들기',
     extra: `방금 넣은 배지로 인쇄용 스티커 2종을 만들어 줘. 첫 화면 아래 '스티커 인쇄' 버튼으로 열리게 하고, 학생이 진행하는 흐름은 그대로 둬.
 1. 디벗 부착용 이름표: 디벗 뒷면에 붙이는 가로로 긴 스티커
    - 위 줄: 교표, 학교명, 약속 이름, 손으로 쓸 빈칸(__학년 __반 __번 이름______)
    - 아래 줄: 배지 5개를 나란히, 배지마다 아래에 가치 이름
-2. 실천 점검용 스티커: 배지 5종을 A4 한 장에 반복해서 배치한 시트. 배지의 흰 칼선이 보이게
+2. 실천 점검용 스티커: 배지 5종을 A4 한 장에 반복해서 배치한 시트. 배지의 흰 칼선이 보이게. 시트 맨 아래에 작은 글씨로 '배지 그림: 생성형 AI로 제작'
 스티커 화면에 버튼 두 개를 만들어 줘.
 - 인쇄: 스티커만 A4에 맞게
 - PNG로 저장: 스티커 2종을 각각 그림 파일로 내려받기(배지 그림과 글자가 화면과 똑같이)`,
@@ -500,29 +504,31 @@ const STEPS = [
   { id: 'p6', session: 2, kind: 'step', ph: '제작', no: 'P6', title: '4컷 만화 1편 그리기', where: 'Build',
     big: '"아차!" 하는 장면을 4컷으로',
     /* styles의 p: "이 그림체로" 단추를 누르면 프롬프트의 그림체 빈칸(stylesFill과 같은 글자)에 들어가는 말.
-       회사·작가 이름은 쓰지 않고 특징으로만 적음. img가 없으면 그림 없이 나옴(shots/comic에 새 그림이 오면 img/ref에 넣고 연결) */
+       회사·작가 이름은 p(프롬프트에 들어가는 말)에는 쓰지 않고 특징으로만. 검색어(q)에는 써도 됨(12-15 강사). img가 없으면 그림 없이 나옴(shots/comic에 새 그림이 오면 img/ref에 넣고 연결) */
     stylesTitle: '만화 그림체 고르기',
     stylesHow: true,
     stylesSrc: { t: '핀터레스트', u: 'https://www.pinterest.com', s: '실사 영화 그림은 생성형 AI로 제작' },   // 카드 끝 빈자리의 출처 칸
-    stylesFill: '3D 애니메이션 영화풍: 둥근 얼굴, 크고 또렷한 눈, 따뜻하고 부드러운 빛',
+    stylesFill: '3D 애니메이션 영화풍: 동그랗고 큰 눈, 볼 홍조, 밝고 따뜻한 색',
     stylesNote: '"이 그림체로"를 누르면 아래 프롬프트의 초록 칸에 들어갑니다 · 참고용 예시이며 그림의 저작권은 각 원작자에게 있습니다',
     styles: [
-      { img: 'img/ref/c-3d.webp', en: '3D Animated Film', ko: '3D 애니메이션 영화풍', kw: ['둥근 얼굴', '크고 또렷한 눈', '따뜻한 빛'], q: ['3D animated movie character', 'stylized 3D kid character'],
-        p: '3D 애니메이션 영화풍 (stylized 3D animated feature film look, rounded faces, big expressive eyes, smooth textures, soft warm lighting)' },
-      { img: 'img/ref/c-webtoon.webp', en: 'Korean Webtoon', ko: '한국 웹툰', kw: ['깔끔한 선', '단순한 명암', '또렷한 표정'], q: ['korean webtoon style', 'webtoon character design'],
-        p: '한국 웹툰풍 (Korean webtoon style, clean thin line art, flat colors with simple cel shading, expressive faces)' },
-      { img: 'img/ref/c-live.webp', en: 'Cinematic Photo', ko: '실사 영화', kw: ['진짜 사진 같은', '얕은 초점', '영화 조명'], q: ['cinematic film still', 'cinematic portrait lighting'],
-        p: '실사 영화 장면 (photorealistic cinematic still, natural skin texture, shallow depth of field, soft window light, fictional person)' },
+      { img: 'img/ref/c-3d.webp', en: '3D Animated Film', ko: '3D 애니메이션 영화풍', kw: ['동그랗고 큰 눈', '볼 홍조와 매끈한 피부', '밝고 따뜻한 색'], q: ['3D animated movie character', 'pixar style kid character'],
+        p: '3D 애니메이션 영화풍: 동그랗고 큰 눈, 볼 홍조, 밝고 따뜻한 색 (stylized 3D animated feature film render, big round expressive eyes with bright catchlights, rosy cheeks, smooth soft skin, chunky sculpted hair, exaggerated cheerful expressions, saturated warm colors, soft daylight)' },
+      { img: 'img/ref/c-webtoon.webp', en: 'Korean Webtoon', ko: '한국 웹툰', kw: ['굵고 깔끔한 검은 선', '단색으로 납작하게 칠함', '가는 눈의 단순한 얼굴'], q: ['korean webtoon style', 'webtoon character design'],
+        p: '한국 웹툰풍: 굵고 깔끔한 검은 선, 단색으로 납작하게, 가는 눈의 단순한 얼굴 (Korean webtoon style, bold clean black outlines, flat solid colors with no gradients, only one hard-edged shadow shape where needed, simple faces with narrow eyes and minimal nose and mouth lines, plain muted colors)' },
+      { img: 'img/ref/c-anime.webp', en: '2D Anime', ko: '2D 애니메이션', kw: ['깔끔한 선, 두 단계 명암', '반짝이는 큰 눈', '맑고 선명한 색'], q: ['studio ghibli character', 'anime cel shading character'],
+        p: '2D 애니메이션풍: 깔끔한 선, 두 단계 셀 명암, 반짝이는 큰 눈 (Japanese 2D anime illustration style, clean confident line art, flat two-tone cel shading, large glossy eyes with detailed irises and highlights, soft blush on the cheeks, sharp highlight streaks in the hair, clear vivid colors)' },
+      { img: 'img/ref/c-live.webp', en: 'Cinematic Photo', ko: '실사 영화', kw: ['진짜 사진 같은', '차분하게 가라앉은 색', '얕은 초점'], q: ['cinematic film still', 'cinematic portrait lighting'],
+        p: '실사 영화 장면: 진짜 사진 같은, 차분한 색, 얕은 초점 (photorealistic cinematic film still, natural skin texture, muted desaturated colors, shallow depth of field, soft natural light, subtle film grain, fictional people)' },
       { img: 'img/ref/c-clay.webp', en: 'Clay Stop-motion', ko: '점토 인형극', kw: ['손자국 난 점토', '작은 세트장', '동글동글'], q: ['claymation character', 'clay stop motion'],
         p: '점토 스톱모션풍 (claymation stop-motion look, handmade clay characters with subtle fingerprints, miniature handmade set, soft studio light)' },
-      { img: 'img/ref/c-book.webp', en: 'Picture Book', ko: '그림책 수채화', by: 'Jane Massey', kw: ['번지는 물감', '종이 질감', '포근한 색'], q: ["children's book watercolor illustration", 'storybook illustration kids'],
-        p: '그림책 수채화풍 (children\'s picture book watercolor, soft paint bleeds, visible paper texture, cozy pastel colors)' },
-      { img: 'img/ref/c-retro.webp', en: 'Retro Cel Animation', ko: '추억의 TV 만화', kw: ['90년대 느낌', '진한 외곽선', '빛바랜 색'], q: ['90s anime aesthetic', '2d animation style'],
-        p: '90년대 TV 만화풍 (1990s cel animation look, bold outlines, slightly faded colors, light film grain)' },
-      { img: 'img/ref/c-doodle.webp', en: 'Doodle Comic', ko: '낙서풍 일상툰', kw: ['삐뚤빼뚤한 선', '점 눈', '색은 조금만'], q: ['cute doodle comic', 'simple daily life comic character'],
-        p: '낙서풍 일상툰 (simple hand-drawn doodle comic, wobbly black lines, dot eyes, white background with one or two accent colors)' },
-      { img: 'img/ref/c-pixel.webp', en: 'Pixel Art', ko: '픽셀 아트', kw: ['네모난 점', '옛날 게임 느낌', '정해진 색 몇 개'], q: ['pixel art character', 'pixel art illustration'],
-        p: '픽셀 아트풍 (cozy 16-bit pixel art, crisp square pixels, limited warm color palette, dark outlines, cute big-headed characters)' },
+      { img: 'img/ref/c-book.webp', en: 'Picture Book', ko: '그림책 수채화', by: 'Jane Massey', kw: ['연필 선에 묽은 물감', '넉넉한 하얀 여백', '점 눈과 단순한 얼굴'], q: ["children's book watercolor illustration", 'storybook illustration kids'],
+        p: '그림책 수채화풍: 가는 연필 선에 묽은 물감, 하얀 여백, 단순한 얼굴 (children\'s picture book illustration, loose thin pencil lines with light watercolor washes, plenty of white paper, soft paint bleeds, simple round faces with dot eyes, gentle pastel colors)' },
+      { img: 'img/ref/c-retro.webp', en: 'Retro Cel Animation', ko: '추억의 TV 만화', kw: ['진한 잉크 외곽선', '빛바랜 베이지·분홍', '셀 명암과 필름 결'], q: ['90s anime aesthetic', '90s anime screenshot'],
+        p: '90년대 TV 만화풍: 진한 잉크 외곽선, 빛바랜 색, 셀 명암 (1990s anime cel animation look, bold ink outlines, flat two-tone cel shading, muted retro palette of beige, dusty pink and brown, light film grain)' },
+      { img: 'img/ref/c-doodle.webp', en: 'Doodle Comic', ko: '낙서풍 일상툰', kw: ['삐뚤빼뚤한 잉크 선', '동그란 볼 홍조', '색은 한두 가지'], q: ['cute doodle comic', 'simple daily life comic character'],
+        p: '낙서풍 일상툰: 삐뚤빼뚤한 잉크 선, 동그란 볼 홍조, 색은 한두 가지 (hand-drawn doodle comic, loose wobbly black ink lines, big round blush cheeks, simple dark eyes, mostly black and white with one or two soft accent colors like peach)' },
+      { img: 'img/ref/c-pixel.webp', en: 'Pixel Art', ko: '픽셀 아트', kw: ['네모난 점', '큰 머리 작은 몸', '차분하고 따뜻한 색'], q: ['pixel art character', 'pixel art illustration'],
+        p: '픽셀 아트풍: 네모난 점, 큰 머리 작은 몸, 차분하고 따뜻한 색 (cozy 16-bit pixel art, crisp square pixels, limited muted warm palette, dark outlines, chibi characters with big heads and small bodies, soft warm lighting)' },
     ],
     say: { stylesTip: { h: '"○○ 스타일" 대신 **특징**으로', b: ['회사·작가 이름 없이 **선 · 색 · 빛 · 얼굴**을 말하면 됩니다'] },
       promptTip: { kn: 4, first: true, h: '프롬프트도 AI가 쓴다, **메타프롬프트**', b: ['한국어로 **조건만** 주면 → AI가 **그림용 영어 프롬프트**를 완성합니다'] } },
@@ -538,16 +544,17 @@ const STEPS = [
 [이야기]
 - 위에서 정한 그 가치의 약속 3개 중, 장면으로 보여 주기 좋은 것 1개를 골라 줘
 - 흐름: 1컷 평소 상황 → 2컷 약속을 어길 뻔함 → 3컷 스스로 깨닫거나 친구·선생님이 도움 → 4컷 약속을 지킨 모습
-- 등장인물은 2명까지. 주인공 외모를 한 줄로 정해 줘 (머리 모양, 옷, 눈에 띄는 특징)
+- 등장인물은 2명까지. 주인공은 〔초등학생〕. 그 나이에 맞는 외모를 한 줄로 정해 줘 (머리 모양, 옷, 눈에 띄는 특징)
 
 [결과는 두 덩어리로]
 ① 그림 프롬프트 (영어로, 그대로 쓸 수 있는 완성본)
    - 한 장의 이미지, 2×2 격자. 네 칸은 크기가 똑같고 칸 사이에 틈이나 테두리 없이
    - 네 칸 모두 같은 주인공이 나오도록 외모를 칸마다 적기
    - 이미지 안에 글자·숫자·말풍선 없음. 칸 위쪽에 말풍선을 얹을 여백
-   - 그림체: 〔3D 애니메이션 영화풍: 둥근 얼굴, 크고 또렷한 눈, 따뜻하고 부드러운 빛〕
+   - 그림체: 〔3D 애니메이션 영화풍: 동그랗고 큰 눈, 볼 홍조, 밝고 따뜻한 색〕
    - 첨부한 그림이 있으면 그 그림의 선·색·빛을 말로 풀어 그림체에 더하기 (그 그림의 인물과 글자는 따라 그리지 않기)
-   - 배경: 〔한국 초등학교 교실(원목 책걸상, 초록색 칠판, 사복·후드티 차림, 보호 케이스 씌운 태블릿)〕
+   - 인물: 〔초등학생〕 나이에 맞는 키·얼굴·옷차림 (중·고등학생이면 교복)
+   - 배경: 그 학교급의 한국 교실 (책걸상, 칠판, 〔보호 케이스 씌운 태블릿〕)
 ② 컷별 대사 (한국어): 1~4컷 한 줄씩, 말하는 사람 이름과 함께. 한 줄은 20자 안팎`,
     extraTitle: '이야기가 마음에 들면 이어서 붙여 넣기',
     extra: `위 ① 그림 프롬프트 그대로 만화를 한 장의 그림 파일로 그려 줘. 앱은 아직 고치지 마.`,
@@ -568,6 +575,7 @@ const STEPS = [
 - 한 번에 한 컷씩 크게, 스크롤 없이 한 화면에
 - 위에서 만든 ② 컷별 대사를 〔말풍선〕으로. 그림에 그리지 말고 코드로 얹고, 얼굴을 가리지 않게
 - 진행 바만 두고 컷 번호, 컷 설명, 컷 고르기 버튼은 넣지 마
+- 만화 바로 아래에 작은 회색 글씨로 '그림: 생성형 AI로 제작'
 
 [진행]
 - 각 컷은 〔6〕초 뒤 자동으로 넘어가고, 학생이 건너뛸 수 없게
@@ -582,9 +590,10 @@ const STEPS = [
     prompt: `〔주도성〕 만화의 대사를 Gemini TTS로 음성 파일(.wav)로 만들어 각 컷에 연결해 줘.
 음성은 지금 한 번 만들어 파일로 저장해 두고, 앱이 열릴 때마다 새로 만들지 마.
 
-- 등장인물마다 목소리를 다르게 (예: 학생은 밝은 초등학생 목소리, 선생님은 따뜻하고 차분한 어른 목소리)
+- 등장인물마다 목소리를 다르게 (예: 학생은 〔초등학생〕 또래의 밝은 목소리, 선생님은 따뜻하고 차분한 어른 목소리)
 - 컷이 열리면 대사가 나오고, 음성이 끝나면 다음 컷으로. 소리가 꺼져 있으면 지금처럼 〔6〕초 뒤에
 - 맨 위에 전체 [소리 켜짐/꺼짐] 버튼 하나만
+- 만화 아래 표시를 '그림·목소리: 생성형 AI로 제작'으로 바꿔 줘
 - 태블릿은 첫 터치 전에 소리가 나지 않으니, 만화를 시작할 때 "소리 켜고 보기" 버튼을 한 번 누르게 해 줘`,
     wait: '나머지 4가치에서 만화로 보여 줄 **약속 하나씩** 골라 두기',
     check: '소리 켜고 보기 → 컷마다 목소리 → 음성이 끝나면 다음 컷' },
@@ -602,7 +611,7 @@ const STEPS = [
     extra: `좋아. 위 ① 그림 프롬프트와 ② 대사로 〔합목적성, 포용성, 안전성, 투명성〕 만화를 한 번에 완성해 줘.
 1. 그림: 가치마다 2×2 그림 한 장씩. 첫 만화와 같은 주인공, 같은 그림체로
 2. 목소리: ② 대사를 인물별 목소리의 음성 파일로 만들어 저장
-3. 넣기: 〔주도성〕 만화와 똑같은 방식(4컷 자르기, 말풍선, 목소리, 자동 넘김)으로 각 가치의 만화 자리에
+3. 넣기: 〔주도성〕 만화와 똑같은 방식(4컷 자르기, 말풍선, 목소리, 자동 넘김, '생성형 AI로 제작' 표시)으로 각 가치의 만화 자리에
 4. 다섯 편을 다 넣은 뒤 첫 화면 아래에 '만화 모아보기' 버튼: 다섯 편을 골라 바로 볼 수 있게. 학생 진행(배지)에는 영향 없이
 다른 기능과 디자인은 그대로 둬.`,
     extraWait: '우리 반에서 디벗 쓰다 **실제로 있었던 일** 적기',
