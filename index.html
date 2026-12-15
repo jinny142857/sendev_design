@@ -457,10 +457,10 @@ body.teacher .pbox pre{font-size:17px}
 .stq{display:grid;gap:5px;margin:3px 0 0;padding:8px 0 0;list-style:none;border-top:1px dashed var(--line2)}
 .stq li{display:flex;align-items:center;gap:5px;min-width:0}
 .stq code{flex:1;min-width:0;font-family:inherit;font-size:13px;font-weight:600;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
-.stq .qcp,.stq a{flex:none;padding:3px 8px;border-radius:8px;font-size:12px;font-weight:800;white-space:nowrap;background:var(--glass3);border:1px solid var(--line);color:var(--sub);text-decoration:none}
+.stq .qcp,.stq a,.mvp .qcp{flex:none;padding:3px 8px;border-radius:8px;font-size:12px;font-weight:800;white-space:nowrap;background:var(--glass3);border:1px solid var(--line);color:var(--sub);text-decoration:none}
 .stq a{color:#C8232C;border-color:rgba(200,35,44,.28)}
-.stq .qcp:hover,.stq a:hover{background:var(--soft)}
-.stq .qcp.done{background:var(--build);color:#fff;border-color:transparent}
+.stq .qcp:hover,.stq a:hover,.mvp .qcp:hover{background:var(--soft)}
+.stq .qcp.done,.mvp .qcp.done{background:var(--build);color:#fff;border-color:transparent}
 .styb{flex:1;display:flex;flex-direction:column}
 .spick{margin-top:auto;padding:9px 12px;border-radius:11px;font-size:14px;font-weight:800;color:var(--pri);background:color-mix(in srgb,var(--pri) 9%,transparent);border:1px solid color-mix(in srgb,var(--pri) 25%,transparent)}
 .spick:hover{background:color-mix(in srgb,var(--pri) 16%,transparent)}
@@ -476,6 +476,76 @@ body.teacher .pbox pre{font-size:17px}
 .caph i{font-style:normal;font-weight:700;color:var(--ink);min-width:3em}
 .caph kbd{padding:3px 7px;border-radius:7px;background:#fff;border:1px solid var(--line2);box-shadow:0 2px 0 var(--line2);font:700 12.5px/1.3 var(--font);color:var(--ink)}
 @media(max-width:900px){.tiprow{flex-direction:column}.caph{width:auto}}
+.mvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.mvc{display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:var(--glass3);border:1px solid var(--line)}
+.mvb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.mvb h4{margin:-3px 0 0;font-family:var(--display);font-size:18px;font-weight:800;letter-spacing:-.02em}
+.mvu{margin:0;font-size:13px;color:var(--sub)}
+.mvp{margin:6px 0 0;padding-top:8px;border-top:1px dashed var(--line2);display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.45;color:var(--ink)}
+.mvp span{flex:1}
+.mvadd{margin-top:8px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line2);background:var(--soft);font:800 13px/1.2 var(--font);color:var(--pri-d);cursor:pointer}
+.mvadd:hover{border-color:var(--pri)}
+.mvadd.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.mv{position:relative;height:112px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#F1EFFF,#EAF5FF);border-bottom:1px solid var(--line);--a1:#5B5CF0;--a2:#F2A93B;--a3:#2EC4A6;font-family:var(--display)}
+.mv i,.mv b,.mv u,.mv em{font-style:normal;text-decoration:none}
+/* 튀어나오기 */
+.mv-pop .bub{position:relative;padding:9px 14px;border-radius:16px;background:#fff;box-shadow:0 6px 16px -8px #3d35b566;font-size:14px;font-weight:800;color:var(--ink);animation:mvPop 2.4s cubic-bezier(.3,1.6,.5,1) infinite}
+.mv-pop .bub:after{content:"";position:absolute;left:18px;bottom:-7px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+@keyframes mvPop{0%,8%{transform:scale(0);opacity:0}24%,80%{transform:scale(1);opacity:1}92%,100%{transform:scale(.6);opacity:0}}
+/* 차례로 */
+.mv-stagger{display:flex;flex-direction:column;gap:8px;justify-content:center}
+.mv-stagger i{display:block;width:120px;height:12px;border-radius:6px;background:var(--a1);opacity:0;animation:mvSt 2.8s infinite}
+.mv-stagger i:nth-child(2){background:var(--a3);animation-delay:.25s}.mv-stagger i:nth-child(3){background:var(--a2);animation-delay:.5s}
+@keyframes mvSt{0%{opacity:0;transform:translateX(-18px)}15%,75%{opacity:1;transform:none}90%,100%{opacity:0}}
+/* 한 글자씩 */
+.mv-type{display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:var(--ink)}
+.mv-type i{clip-path:inset(0 100% 0 0);animation:mvTy 3.2s infinite}
+.mv-type b{width:2px;height:22px;margin-left:3px;background:var(--a1);animation:mvCar .8s infinite steps(1)}
+@keyframes mvTy{0%{clip-path:inset(0 100% 0 0);animation-timing-function:steps(7,end)}45%,85%{clip-path:inset(0 0 0 0)}86%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes mvCar{50%{opacity:0}}
+/* 숫자 */
+@property --mvn{syntax:'<integer>';inherits:false;initial-value:0}
+.mv-count{display:flex;align-items:baseline;justify-content:center;gap:6px;font-weight:800;color:var(--sub);font-size:15px}
+.mv-count em{font-size:44px;color:var(--a1);counter-reset:n var(--mvn);animation:mvCnt 2.6s infinite}
+.mv-count em:after{content:counter(n)}
+@keyframes mvCnt{0%{--mvn:0}55%,100%{--mvn:5}}
+/* 터지듯 */
+.mv-burst b{position:relative;z-index:1;font-size:36px;animation:mvBb 2.2s infinite}
+.mv-burst i{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--a2);transform:rotate(var(--a)) translateY(0);opacity:0;animation:mvBu 2.2s infinite}
+.mv-burst i:nth-child(odd){background:var(--a1)}
+@keyframes mvBu{0%,20%{opacity:0;transform:rotate(var(--a)) translateY(0)}30%{opacity:1}70%,100%{opacity:0;transform:rotate(var(--a)) translateY(-46px)}}
+@keyframes mvBb{0%,15%{transform:scale(.8)}25%{transform:scale(1.25)}40%,100%{transform:scale(1)}}
+/* 흔들기 */
+.mv-shake i{padding:9px 14px;border-radius:12px;background:#FFE9EC;border:1.5px solid #F06A8A;color:#C8304F;font-size:14px;font-weight:800;animation:mvSh 2.4s infinite}
+@keyframes mvSh{0%,30%,62%,100%{transform:none}34%,42%,50%{transform:translateX(-9px)}38%,46%,54%{transform:translateX(9px)}58%{transform:translateX(-3px)}}
+/* 뒤집기 */
+.mv-flip{perspective:400px}
+.mv-flip>i{position:relative;width:62px;height:78px;transform-style:preserve-3d;animation:mvFl 3s infinite}
+.mv-flip b{position:absolute;inset:0;display:grid;place-items:center;border-radius:12px;backface-visibility:hidden;font-size:30px;font-weight:800}
+.mv-flip b:first-child{background:var(--a1);color:#fff}.mv-flip b:last-child{background:#fff;transform:rotateY(180deg);box-shadow:inset 0 0 0 2px var(--a2)}
+@keyframes mvFl{0%,25%{transform:none}45%,85%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+/* 선 그리기 */
+.mv-draw svg{width:150px;height:56px;overflow:visible}
+.mv-draw path{fill:none;stroke:var(--a1);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:320;stroke-dashoffset:320;animation:mvDr 3s infinite}
+.mv-draw span{position:absolute;left:22px;bottom:14px;font-size:11px;color:var(--mute);border-top:1px solid var(--line2);width:calc(100% - 44px);padding-top:2px}
+@keyframes mvDr{0%{stroke-dashoffset:320}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+/* 꽃가루 */
+.mv-confetti b{font-size:17px;font-weight:800;color:var(--ink)}
+.mv-confetti i{position:absolute;top:-10px;left:var(--x);width:7px;height:11px;border-radius:2px;background:var(--c);animation:mvCf 2.4s var(--d) infinite linear}
+@keyframes mvCf{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(135px) rotate(540deg)}}
+/* 말랑하게 */
+.mv-squash{align-items:end;padding-bottom:20px}
+.mv-squash i{width:38px;height:38px;border-radius:50%;background:var(--a1);transform-origin:50% 100%;animation:mvSq 1.3s infinite}
+.mv-squash u{position:absolute;left:30%;right:30%;bottom:18px;height:2px;border-radius:2px;background:var(--line2)}
+@keyframes mvSq{0%,100%{transform:translateY(0) scale(1.25,.75)}12%{transform:translateY(0) scale(.9,1.1)}50%{transform:translateY(-52px) scale(1)}88%{transform:translateY(0) scale(.95,1.05)}}
+/* 밀어 넘기기 */
+.mv-slide{place-items:center start;padding-left:calc(50% - 40px)}
+.mv-slide div{display:flex;gap:10px;animation:mvSl 6s infinite}
+.mv-slide i{flex:none;width:80px;height:70px;border-radius:12px;display:grid;place-items:center;background:#fff;box-shadow:0 6px 14px -8px #3d35b555;font-size:22px;font-weight:800;color:var(--a1)}
+@keyframes mvSl{0%,18%{transform:none}25%,43%{transform:translateX(-90px)}50%,68%{transform:translateX(-180px)}75%,93%{transform:translateX(-270px)}100%{transform:none}}
+/* 두근두근 */
+.mv-pulse i{padding:10px 20px;border-radius:999px;background:var(--a1);color:#fff;font-size:15px;font-weight:800;animation:mvPu 1.6s infinite}
+@keyframes mvPu{0%{box-shadow:0 0 0 0 #5B5CF099;transform:scale(1)}50%{transform:scale(1.06)}70%{box-shadow:0 0 0 16px #5B5CF000}100%{box-shadow:0 0 0 0 #5B5CF000;transform:scale(1)}}
 .styh{margin:10px 0 0;padding:11px 14px;border-radius:12px;background:var(--soft);font-size:15.5px;line-height:1.6}
 .tips{margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--glass2);border:1px solid var(--line)}
 .tips b{display:block;font-size:13px;color:var(--sub);margin-bottom:6px}
@@ -1174,7 +1244,8 @@ let adds = {}; try { adds = JSON.parse(localStorage.getItem('csadd')) || {}; } c
 let edits = {}; try { edits = JSON.parse(localStorage.getItem('csedit')) || {}; } catch(e){}
 const edLine = (sid, i, j, ln) => { const e = (edits[sid + ':' + i] || {})[j]; return e && e[0] === ln ? e[1] : null; };
 const lnText = (n, tok) => [...n.childNodes].map(c => c.nodeType === 1 && c.matches('mark.blank') ? (tok ? c.dataset.o : c.textContent) : c.textContent).join('').replace(/\n+$/, '');
-const boxText = box => [...box.querySelectorAll('pre .ln')].map(n => lnText(n)).join('\n');
+// 복사할 때는 채우지 않은 빈칸도 괄호 〔 〕를 뗌(괄호째 앱 제목에 들어간 일이 있음, 12-15)
+const boxText = box => [...box.querySelectorAll('pre .ln')].map(n => lnText(n).replace(/〔([^〕]*)〕/g, '$1')).join('\n');
 const withAdd = (sid, i, txt) => { const a = (adds[sid + ':' + i] || '').trim(); return a ? txt + '\n\n' + a : txt; };
 // 한 줄을 [글, 열쇠] 조각으로 나눔. 한 줄에 같은 빈칸이 여러 번 나오면(〔아이템〕 등) 자리마다 열쇠가 다름
 function parts(sid, ln){
@@ -1267,7 +1338,7 @@ function helpHtml(s){
 }
 /* 따라 하기: 그림 한 장 = 한 덩어리(data-u). start는 앞에서 쓴 덩어리 수 */
 const plain = t => String(t).replace(/\*\*/g, '');
-const guideList = (list, start) => `<ol class="gd">${list.map((x, i) => `<li class="gds bu" data-u="${start + i + 1}" data-bl="${esc(plain(x.t))}"><span class="gdn">${i + 1}</span><div class="gdb"><p class="gdt" data-mk="gd${i}">${inline(x.t)}</p>${x.img ? `<img class="gdi zm" src="${esc(x.img)}" data-z="${esc(x.img)}" alt="${esc(plain(x.t))}" loading="lazy">` : ''}</div></li>`).join('')}</ol>`;
+const guideList = (list, start, pre = 'gd') => `<ol class="gd">${list.map((x, i) => `<li class="gds bu" data-u="${start + i + 1}" data-bl="${esc(plain(x.t))}"><span class="gdn">${i + 1}</span><div class="gdb"><p class="gdt" data-mk="${pre}${i}">${inline(x.t)}</p>${x.img ? `<img class="gdi zm" src="${esc(x.img)}" data-z="${esc(x.img)}" alt="${esc(plain(x.t))}" loading="lazy">` : ''}</div></li>`).join('')}</ol>`;
 function guideHtml(s){
   return `<div class="kick">${phHtml(s.ph)}<span class="stg">${sessName(s.session)}</span></div><h2>${esc(s.title)}</h2>${s.big ? `<p class="bigl" data-mk="big">${inline(s.big)}</p>` : ''}${s.lead ? `<p class="lead">${esc(s.lead)}</p>` : ''}
     ${s.link ? `<p class="gdlink">${inline(s.link)}${s.linkTip ? `<small>${inline(s.linkTip)}</small>` : ''}</p>` : ''}${guideList(s.guide || [], 0)}${helpInline(s)}${refsHtml(s)}`;
@@ -1350,6 +1421,27 @@ const styleCard = (s, x, i) => `<article class="sty" data-mk="st${i}">
 /* 그림 있는 칸과 없는 칸은 줄을 나눔(높이가 달라 빈자리가 생기지 않게) */
 const stylesHtml = s => [true, false].map(has => { const c = s.styles.map((x, i) => !!x.img === has ? styleCard(s, x, i) : '').join('') + (has && s.stylesSrc ? `<aside class="stsrc"><span>이미지 출처</span><a href="${esc(s.stylesSrc.u)}" target="_blank" rel="noopener">${esc(s.stylesSrc.t)} ↗</a>${s.stylesSrc.s ? `<small>${esc(s.stylesSrc.s)}</small>` : ''}</aside>` : ''); return c ? `<div class="stys">${c}</div>` : ''; }).join('') + `
   <p class="styn">${esc(s.stylesNote || '참고용 예시 · 그림의 저작권은 각 원작자에게 있습니다')}</p>`;
+/* 움직임 예시 칸: 칸마다 실제로 움직이는 작은 장면 + 쓰는 곳 + 복사할 한 줄 */
+const MV = {
+  pop: '<i class="bub">먼저 생각할래!</i>',
+  stagger: '<i></i><i></i><i></i>',
+  type: '<i>먼저 생각하기</i><b></b>',
+  count: '<span>배지</span><em></em><span>/ 5</span>',
+  burst: '<b>🏅</b>' + Array.from({ length: 8 }, (_, i) => `<i style="--a:${i * 45}deg"></i>`).join(''),
+  shake: '<i>✕ 다시 생각해 봐요</i>',
+  flip: '<i><b>?</b><b>🏅</b></i>',
+  draw: '<svg viewBox="0 0 160 60"><path d="M10 42c14-20 22-26 26-18s-8 20 2 18 16-24 22-16-4 18 6 16 14-16 22-12 8 10 18 6 12-8 20-6"/></svg><span>서명</span>',
+  confetti: Array.from({ length: 12 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i * 0.17).toFixed(2)}s;--c:${['#5B5CF0', '#F2A93B', '#2EC4A6', '#F06A8A'][i % 4]}"></i>`).join('') + '<b>다짐서 완성!</b>',
+  squash: '<i></i><u></u>',
+  slide: '<div><i>1</i><i>2</i><i>3</i><i>4</i></div>',
+  pulse: '<i>다음 →</i>',
+};
+const mvHas = (k, p) => (adds[k] || '').split('\n').map(x => x.trim()).includes(p);
+const motionsHtml = to => `<div class="mvs">${(typeof MOTIONS === 'undefined' ? [] : MOTIONS).map((x, i) => `<article class="mvc" data-mk="mv${i}">
+  <div class="mv mv-${x.k}" aria-hidden="true">${MV[x.k] || ''}</div>
+  <div class="mvb"><span class="sten">${esc(x.en)}</span><h4>${esc(x.ko)}</h4><p class="mvu">쓰는 곳 · ${esc(x.use)}</p>
+  <p class="mvp"><span>${esc(x.p)}</span><button class="qcp" data-q="${esc(x.p)}" data-msg="한 줄을 복사했어요" title="한 줄 복사">복사</button></p>
+  ${typeof to === 'string' ? `<button class="mvadd${mvHas(to, x.p) ? ' on' : ''}" data-t="${esc(to)}" data-p="${esc(x.p)}">${mvHas(to, x.p) ? '✓ ' : '＋ '}${esc(to.split(':')[0].toUpperCase())}에 더하기</button>` : ''}</div></article>`).join('')}</div>`;
 /* 캡처 단축키: 레퍼런스 팁 칸 오른쪽(좁으면 아래) */
 const CAPTURE = `<aside class="caph" data-mk="sth"><b>마음에 드는 그림 한 장 캡처</b><span><i>윈도우</i><kbd>⊞ Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span><span><i>맥</i><kbd>⇧ Shift</kbd>+<kbd>⌘ Cmd</kbd>+<kbd>4</kbd></span></aside>`;
 /* 실습 장은 PPT처럼 한 덩어리씩: data-u 번호가 지금 순서(st.b)보다 크면 숨김. bl은 강사 노트에 보일 이름 */
@@ -1364,7 +1456,9 @@ function stepHtml(s){
   if (s.prompt) todos.push([s.promptTitle ? esc(s.promptTitle).replace('{w}', wEm) : wp.length ? `프롬프트를 복사해 ${wEm}에 붙여 넣기` : '프롬프트를 복사해 붙여 넣기', say.prompt, say.promptTip,
     pbox('프롬프트', s.prompt, 0, s.id) + waitHtml(s.wait, 'w0') + (s.tips ? `<div class="tips"><b>답할 때 참고</b><ul>${s.tips.map((t, i) => `<li data-mk="ti${i}">${esc(t)}</li>`).join('')}</ul></div>` : ''), '프롬프트']);
   xtras(s).forEach((x, j) => todos.push([esc(x.t || '이어서 붙여 넣기'), j ? null : say.extra, j ? null : say.extraTip, pbox('이어서', x.p, j + 1, s.id) + waitHtml(x.w, 'w' + (j + 1)), '이어서 붙여 넣기']));
+  if (s.motions) todos.push(['기다리는 동안 둘러보기: 움직임 이름', say.motions, say.motionsTip, motionsHtml(s.motions), '움직임 예시']);
   if (s.guide) todos.push(['이어서 따라 하기', null, null, '', '따라 하기', s.guide]);
+  if (s.guide2) todos.push([esc(s.guide2Title || '이어서'), null, null, '', s.guide2Title || '따라 하기', s.guide2, '', 'gr']);
   if (s.points) todos.push(['이어서 따라 하기', say.points, null, `<ol class="steps">${s.points.map((t, i) => `<li data-mk="pt${i}">${esc(t)}</li>`).join('')}</ol>`, '따라 하기']);
   const shot = `<figure class="shot" data-shot><figcaption>잘 됐을 때 모습</figcaption><img src="shots/${esc(s.id)}.png" alt="${esc(s.title)} 결과 예시" onerror="this.closest('[data-shot]').remove()"></figure>`;
   if (s.check) todos.push(['확인하기', say.check, null, `<div class="check" data-mk="check"><span>${blanks(esc(s.check))}</span></div>${shot}`, '확인하기']);
@@ -1381,7 +1475,7 @@ function stepHtml(s){
     const u1 = ++b, l1 = tipFirst ? (t[2].kn ? '핵심 노하우 ' + (KNO[t[2].kn - 1] || '') : `${t[4]} · 팁`) : t[1] ? `${t[4]} · 설명` : t[4];
     if (tipFirst && t[1]) parts += `<div class="bu" data-u="${++b}" data-bl="${esc(t[4])} · 설명">${sayHtml(t[1], 'say', k)}</div>`;
     if (t[2] && !tipFirst) parts += `<div class="bu" data-u="${++b}" data-bl="${t[2].kn ? '핵심 노하우 ' + (KNO[t[2].kn - 1] || '') : esc(t[4]) + ' · 팁'}">${sayHtml(t[2], 'tipc', k)}</div>`;
-    if (t[5]) { parts += guideList(t[5], b); b += t[5].length; }
+    if (t[5]) { parts += guideList(t[5], b, t[7]); b += t[5].length; }
     else if (t[1] || t[2]) parts += `<div class="bu" data-u="${++b}" data-bl="${esc(t[4])}"><div class="tb">${t[3]}</div></div>`;
     else in1 += `<div class="tb">${t[3]}</div>`;
     return `<section class="todo bu${k === todos.length - 1 ? ' last' : ''}" data-u="${u1}" data-bl="${esc(l1)}"><span class="tnum">${k + 1}</span><div class="tmain">${in1}${parts}</div></section>`;
@@ -1534,6 +1628,12 @@ function render(){
       if (was && IS_T){ const b2 = $('#stage').querySelector(`.pbox[data-k="${k}"] .ped`); b2 && b2.click(); } };
     ped.onclick = () => { const on = !box.classList.contains('ed'); setEd(on); ped.textContent = on ? '✓ 고치기 끝' : '✎ 고치기'; ped.classList.toggle('on', on); };
     if (!IS_T) setEd(true); });
+  el.querySelectorAll('.mvadd').forEach(b => b.onclick = () => {   // 고른 움직임을 다음 장 프롬프트의 내 요청 더하기에 한 줄씩
+    const k = b.dataset.t, p = b.dataset.p, ls = (adds[k] || '').split('\n').map(x => x.trim()).filter(Boolean), on = !ls.includes(p);
+    const nx = on ? [...ls, p] : ls.filter(x => x !== p); if (nx.length) adds[k] = nx.join('\n'); else delete adds[k];
+    try { localStorage.setItem('csadd', JSON.stringify(adds)); } catch(e){}
+    b.classList.toggle('on', on); b.textContent = (on ? '✓ ' : '＋ ') + k.split(':')[0].toUpperCase() + '에 더하기';
+    toast(on ? k.split(':')[0].toUpperCase() + ' 프롬프트의 "내 요청 더하기"에 넣었어요' : '뺐어요'); });
   el.querySelectorAll('.paddt').forEach(t => { const fit = () => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };
     t.oninput = () => { const v = t.value; if (v.trim()) adds[t.dataset.k] = v; else delete adds[t.dataset.k]; try { localStorage.setItem('csadd', JSON.stringify(adds)); } catch(e){} fit(); };
     if (t.value) requestAnimationFrame(fit); });
@@ -1543,7 +1643,7 @@ function render(){
   });
   bindMarks(el);
   el.querySelectorAll('.hpc').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); copy(b.dataset.say, b); });
-  el.querySelectorAll('.qcp').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); copy(b.dataset.q, b, '검색어를 복사했어요'); });
+  el.querySelectorAll('.qcp').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); copy(b.dataset.q, b, b.dataset.msg || '검색어를 복사했어요'); });
   el.querySelectorAll('.stq a').forEach(a => a.onclick = e => e.stopPropagation());
   el.querySelectorAll('.spick').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); const f = b.dataset.f;   // 다시 누르면 취소
     if (fills[f] === b.dataset.p) delete fills[f]; else { fills[f] = b.dataset.p; toast('프롬프트의 초록 칸에 넣었어요'); }
