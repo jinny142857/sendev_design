@@ -412,11 +412,11 @@ const STEPS = [
        그림은 강사가 모은 참고용 캡처(shots/badge)를 작게 줄인 것 */
     stylesTitle: '레퍼런스에서 그림체 고르기',
     stylesSrc: { t: '핀터레스트', u: 'https://www.pinterest.com' },
-    stylesFill: '세미 플랫: 납작한 색면에 두 톤 명암, 왼쪽 위 반사광, 두툼한 이중 테두리',   // 12-15: 카드의 '이 그림체로'가 이 빈칸에 생김새를 구체적으로(빛 방향·두 톤 명암·반사광·테두리) 넣음
+    stylesFill: '세미 플랫: 두툼한 밝은 테두리, 햇살 무늬 바탕, 반짝임 점',   // 12-15: 카드의 '이 그림체로'가 이 빈칸에 생김새를 구체적으로(빛 방향·두 톤 명암·반사광·테두리) 넣음
     stylesHow: true,   // 레퍼런스 노하우 칸 오른쪽에 캡처 단축키
     styles: [
-      { img: 'img/ref/flat.webp', en: 'Semi-flat', ko: '세미 플랫', kw: ['두 톤 명암', '왼쪽 위 반사광', '두툼한 이중 테두리'], q: ['semi flat icon design', 'flat badge with shading design'],
-        p: '세미 플랫: 납작한 색면에 두 톤 명암, 왼쪽 위 반사광, 두툼한 이중 테두리 (semi-flat vector badge, light from the top-left, two-tone cel shading with one darker shade on the lower-right of each shape, a curved white highlight along the top-left rim, thick double border, a darker lower edge so it looks raised, no gradients)' },
+      { img: 'img/ref/flat.webp', en: 'Semi-flat', ko: '세미 플랫', kw: ['두툼한 밝은 테두리', '햇살 무늬 바탕', '반짝임 점'], q: ['semi flat badge design', 'flat badge with shading design'],
+        p: '세미 플랫: 두툼한 밝은 테두리, 햇살 무늬 바탕, 반짝임 점 (semi-flat vector badge, thick lighter double border, sunburst rays behind the main object, two-tone shading with soft gradients, light from the top-left, small white sparkles around, a darker lower edge so it looks raised)' },
       { img: 'img/ref/outline.webp', en: 'Bold Outline', ko: '굵은 외곽선', kw: ['굵고 진한 테두리', '두 톤 명암', '왼쪽 위 반사광'], q: ['bold outline badge design', 'retro emblem badge design'],
         p: '굵은 외곽선: 굵고 진한 테두리, 두 톤 명암, 왼쪽 위 반사광 (bold outline emblem badge, thick dark outlines, limited 4-5 color palette, light from the top-left, two-tone cel shading with a darker shade on the lower-right of each shape, a white highlight line and small sparkle dots on the top-left, slightly raised rim with a darker lower edge)' },
       { img: 'img/ref/round.webp', en: 'Reward Sticker', ko: '칭찬 스티커', kw: ['동그란 틀', '파스텔 색', '귀여운 그림 하나'], q: ['kids reward sticker design', 'pastel sticker design'],
@@ -451,7 +451,7 @@ const STEPS = [
 
 - 순서: 왼쪽부터 주도성, 합목적성, 포용성, 안전성, 투명성
 - 배지 안 그림: 위에서 정한 설명과 약속이 〔초등학생〕에게 바로 떠오르는 물건 하나를 가치마다 골라 줘. 장면·사람·배경은 그리지 말고 물건만 크게. 다섯 개가 서로 헷갈리지 않게
-- 그림체: 〔세미 플랫: 납작한 색면에 두 톤 명암, 왼쪽 위 반사광, 두툼한 이중 테두리〕. 첨부한 그림의 선 굵기, 색을 칠한 방식, 입체감도 참고하되 그림 속 물건·글자·로고는 따라 그리지 마
+- 그림체: 〔세미 플랫: 두툼한 밝은 테두리, 햇살 무늬 바탕, 반짝임 점〕. 첨부한 그림의 선 굵기, 색을 칠한 방식, 입체감도 참고하되 그림 속 물건·글자·로고는 따라 그리지 마
 - 키컬러: 가치마다 색을 하나씩 정해 배지 틀과 바탕에 써 줘. 우리 앱의 디자인 기준에 어울리는 맑고 산뜻한 색으로(칙칙하거나 회색빛 도는 색 말고), 다섯 색이 서로 또렷이 구별되게
 - 모양: 배지 틀은 모두 같은 〔육각형〕, 같은 크기로 가로 한 줄
 - 칼선: 배지마다 바깥에 같은 두께의 흰 테두리를 두르고, 배지 사이는 넉넉히 띄워 줘
