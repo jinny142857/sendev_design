@@ -467,6 +467,15 @@ body.teacher .pbox pre{font-size:17px}
 .spick.on{background:var(--pri);color:#fff;border-color:transparent}
 .sty.pick{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri)}
 .styn{margin:8px 2px 0;font-size:12px;color:var(--mute)}
+.tiprow{display:flex;gap:14px;align-items:stretch;margin-top:12px}
+.tiprow>*{margin-top:0!important}
+.tiprow>:first-child{flex:1;min-width:0}
+.caph{flex:none;width:300px;display:flex;flex-direction:column;justify-content:center;gap:9px;padding:16px 18px;border-radius:20px;background:var(--glass3);border:1px solid var(--line);font-size:14px}
+.caph b{font-family:var(--display);font-size:15px;font-weight:800}
+.caph span{display:flex;align-items:center;gap:4px;white-space:nowrap;color:var(--sub)}
+.caph i{font-style:normal;font-weight:700;color:var(--ink);min-width:3em}
+.caph kbd{padding:3px 7px;border-radius:7px;background:#fff;border:1px solid var(--line2);box-shadow:0 2px 0 var(--line2);font:700 12.5px/1.3 var(--font);color:var(--ink)}
+@media(max-width:900px){.tiprow{flex-direction:column}.caph{width:auto}}
 .styh{margin:10px 0 0;padding:11px 14px;border-radius:12px;background:var(--soft);font-size:15.5px;line-height:1.6}
 .tips{margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--glass2);border:1px solid var(--line)}
 .tips b{display:block;font-size:13px;color:var(--sub);margin-bottom:6px}
@@ -1180,7 +1189,7 @@ function parts(sid, ln){
 const lineHtml = (sid, ln) => parts(sid, ln).map(([p, k]) => k ? `<mark class="blank edit${fills[k] ? ' filled' : ''}" data-b="${esc(k)}" data-o="${esc(p)}" tabindex="0" role="button" contenteditable="false">${esc(fills[k] || p)}</mark>` : esc(p)).join('');
 const filled = (sid, txt) => txt.split('\n').map(ln => parts(sid, ln).map(([p, k]) => (k && fills[k]) || p).join('')).join('\n');
 function drawFills(){ $('#stage').querySelectorAll('.blank.edit').forEach(m => { const v = fills[m.dataset.b]; m.textContent = v || m.dataset.o; m.classList.toggle('filled', !!v); });
-  $('#stage').querySelectorAll('.spick').forEach(b => { const on = fills[b.dataset.f] === b.dataset.p; b.classList.toggle('on', on); b.textContent = on ? '✓ 골랐어요' : '이 그림체로'; b.closest('.sty').classList.toggle('pick', on); }); }
+  $('#stage').querySelectorAll('.spick').forEach(b => { const on = fills[b.dataset.f] === b.dataset.p; b.classList.toggle('on', on); b.textContent = on ? '✓ 골랐어요' : (STEPS[st.cur].stylesPick || '이 그림체로'); b.closest('.sty').classList.toggle('pick', on); }); }
 let fillKey = null;
 function openFill(m){
   fillKey = m.dataset.b;
@@ -1337,10 +1346,12 @@ const styleCard = (s, x, i) => `<article class="sty" data-mk="st${i}">
   ${x.img ? `<img src="${esc(x.img)}" alt="${esc(x.ko)} 예시" loading="lazy" data-z="${esc(x.img)}">` : ''}
   <div class="styb"><span class="sten">${esc(x.en)}</span><h4>${esc(x.ko)}${x.by ? `<small>그림 ${esc(x.by)}</small>` : ''}</h4>
   <p class="stkw">${x.kw.map(k => `<i>${esc(k)}</i>`).join('')}</p>
-  <ul class="stq">${x.q.map(q => `<li><code>${esc(q)}</code><button class="qcp" data-q="${esc(q)}" title="검색어 복사">복사</button><a href="${PIN(q)}" target="_blank" rel="noopener" title="핀터레스트에서 찾기">찾기 ↗</a></li>`).join('')}</ul>${x.p && s.stylesFill ? `<button class="spick" data-p="${esc(x.p)}" data-f="${esc(s.stylesFill)}">이 그림체로</button>` : ''}</div></article>`;
+  <ul class="stq">${x.q.map(q => `<li><code>${esc(q)}</code><button class="qcp" data-q="${esc(q)}" title="검색어 복사">복사</button><a href="${PIN(q)}" target="_blank" rel="noopener" title="핀터레스트에서 찾기">찾기 ↗</a></li>`).join('')}</ul>${x.p && s.stylesFill ? `<button class="spick" data-p="${esc(x.p)}" data-f="${esc(s.stylesFill)}">${esc(s.stylesPick || '이 그림체로')}</button>` : ''}</div></article>`;
 /* 그림 있는 칸과 없는 칸은 줄을 나눔(높이가 달라 빈자리가 생기지 않게) */
 const stylesHtml = s => [true, false].map(has => { const c = s.styles.map((x, i) => !!x.img === has ? styleCard(s, x, i) : '').join('') + (has && s.stylesSrc ? `<aside class="stsrc"><span>이미지 출처</span><a href="${esc(s.stylesSrc.u)}" target="_blank" rel="noopener">${esc(s.stylesSrc.t)} ↗</a>${s.stylesSrc.s ? `<small>${esc(s.stylesSrc.s)}</small>` : ''}</aside>` : ''); return c ? `<div class="stys">${c}</div>` : ''; }).join('') + `
-  <p class="styn">${esc(s.stylesNote || '참고용 예시 · 그림의 저작권은 각 원작자에게 있습니다')}</p>${s.stylesHow ? `<p class="styh" data-mk="sth">${inline(s.stylesHow)}</p>` : ''}`;
+  <p class="styn">${esc(s.stylesNote || '참고용 예시 · 그림의 저작권은 각 원작자에게 있습니다')}</p>`;
+/* 캡처 단축키: 레퍼런스 팁 칸 오른쪽(좁으면 아래) */
+const CAPTURE = `<aside class="caph" data-mk="sth"><b>마음에 드는 그림 한 장 캡처</b><span><i>윈도우</i><kbd>⊞ Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span><span><i>맥</i><kbd>⇧ Shift</kbd>+<kbd>⌘ Cmd</kbd>+<kbd>4</kbd></span></aside>`;
 /* 실습 장은 PPT처럼 한 덩어리씩: data-u 번호가 지금 순서(st.b)보다 크면 숨김. bl은 강사 노트에 보일 이름 */
 function stepHtml(s){
   const g = stageOf(s.id), wp = whereParts(s.where), w0 = WH[wp[0]] || ['etc', wp[0] || ''];
@@ -1348,7 +1359,7 @@ function stepHtml(s){
   const say = s.say || {}, todos = [];
   // 할 일 하나 = [제목, 설명 칸, 팁 칸, 본문, 본문 이름]
   if (req.length) todos.push([`자료 내려받기${s.filesHint ? `<small>${esc(s.filesHint)}</small>` : ''}`, say.files, say.filesTip, dlsHtml(req), '자료 내려받기']);
-  if (s.styles) todos.push([esc(s.stylesTitle || '레퍼런스 찾기'), say.styles, say.stylesTip, stylesHtml(s), '그림체 예시']);
+  if (s.styles) todos.push([esc(s.stylesTitle || '레퍼런스 찾기'), say.styles, say.stylesTip, stylesHtml(s), '그림체 예시', null, s.stylesHow ? CAPTURE : '']);
   const wEm = `<em class="w-${w0[0]}">${esc(w0[1] || wp[0])}</em>`;
   if (s.prompt) todos.push([s.promptTitle ? esc(s.promptTitle).replace('{w}', wEm) : wp.length ? `프롬프트를 복사해 ${wEm}에 붙여 넣기` : '프롬프트를 복사해 붙여 넣기', say.prompt, say.promptTip,
     pbox('프롬프트', s.prompt, 0, s.id) + waitHtml(s.wait, 'w0') + (s.tips ? `<div class="tips"><b>답할 때 참고</b><ul>${s.tips.map((t, i) => `<li data-mk="ti${i}">${esc(t)}</li>`).join('')}</ul></div>` : ''), '프롬프트']);
@@ -1366,7 +1377,7 @@ function stepHtml(s){
   h += todos.map((t, k) => {
     let in1 = `<h3 data-mk="t${k}">${t[0]}</h3>`, parts = '';
     const tipFirst = t[2] && (t[2].first || !t[1]);   // 설명 칸이 없으면 팁이 제목과 함께 나옴
-    if (tipFirst) in1 += sayHtml(t[2], 'tipc', k); else if (t[1]) in1 += sayHtml(t[1], 'say', k);
+    if (tipFirst) in1 += t[6] ? `<div class="tiprow">${sayHtml(t[2], 'tipc', k)}${t[6]}</div>` : sayHtml(t[2], 'tipc', k); else if (t[1]) in1 += sayHtml(t[1], 'say', k);
     const u1 = ++b, l1 = tipFirst ? (t[2].kn ? '핵심 노하우 ' + (KNO[t[2].kn - 1] || '') : `${t[4]} · 팁`) : t[1] ? `${t[4]} · 설명` : t[4];
     if (tipFirst && t[1]) parts += `<div class="bu" data-u="${++b}" data-bl="${esc(t[4])} · 설명">${sayHtml(t[1], 'say', k)}</div>`;
     if (t[2] && !tipFirst) parts += `<div class="bu" data-u="${++b}" data-bl="${t[2].kn ? '핵심 노하우 ' + (KNO[t[2].kn - 1] || '') : esc(t[4]) + ' · 팁'}">${sayHtml(t[2], 'tipc', k)}</div>`;
