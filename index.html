@@ -443,7 +443,12 @@ body.teacher .paddt{font-size:16.5px}
 body.teacher .pbox pre{font-size:17px}
 .pbox pre .ln{display:block;border-radius:6px;padding:0 6px;margin:0 -6px;min-height:1.8em}
 .blank{background:rgba(123,224,195,.14);color:var(--blank);border-radius:5px;padding:1px 1px;font-weight:600}
-.stys{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:14px}
+.stys{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.stybox:not(.showq) .stq{display:none}   /* 카드 다이어트(12-15): 검색어는 '더 찾아보기'를 눌렀을 때만 */
+.stybox.showq .stys{grid-template-columns:repeat(auto-fill,minmax(212px,1fr))}
+.stqt{display:inline-flex;align-items:center;gap:6px;margin:10px 2px 0;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;color:var(--sub);background:var(--glass3);border:1px solid var(--line);cursor:pointer}
+.stqt:hover{background:var(--soft)}
+#bDone,.side .num.d,.side .bar,.ti .tc.d{display:none!important}   /* '다 했어요'는 뺌(12-15 강사: 진행하며 확인할 수 없음). 도움 필요만 남김 */
 .stys+.stys{margin-top:14px}
 .stsrc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px;border-radius:16px;border:1.5px dashed var(--line2);text-align:center;color:var(--mute);font-size:13px;font-weight:600}
 .stsrc a{font-family:var(--display);font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--sub);text-decoration:none}
@@ -1396,6 +1401,7 @@ const ptsHtml = pts => `<ul class="pts">${pts.map((t, i) => `<li data-mk="pt${i}
 const dlHtml = x => `<a class="dl" href="${esc(x.f.href)}" download data-mk="f${x.i}"><span class="dl-ic">↓</span><span class="dl-t"><b>${esc(x.f.name)}</b><small>눌러서 내려받기</small></span></a>`;
 /* 학교급 자료(grp)는 한 묶음: 위에 이름, 아래 초등·중등·고등 알약 */
 const LVC = { 초등: 'e', 중등: 'm', 고등: 'h' };
+const LVF = { 초등: { 초등학생: '초등학생', '○○초등학교': '○○초등학교' }, 중등: { 초등학생: '중학생', '○○초등학교': '○○중학교' }, 고등: { 초등학생: '고등학생', '○○초등학교': '○○고등학교' } };   // 빈칸 글자 → 학교급별 값
 function dlsHtml(list){
   const groups = {}, singles = [];
   list.forEach(x => x.f.grp ? (groups[x.f.grp] = groups[x.f.grp] || []).push(x) : singles.push(x));
@@ -1498,7 +1504,7 @@ const xtras = s => s.extra == null ? [] : Array.isArray(s.extra) ? s.extra : [{ 
 const waitHtml = () => '';   // ⏳ 기다리는 동안은 화면에서 빼고 강사 발표자 노트로 옮김(12-15, drawNotes)
 const pno = (sid, i) => { const s = STEPS.find(x => x.id === sid) || {}, n = String(s.no || '').replace(/^P/, '').replace(/^(\d)(?!\d)/, '0$1'); return 'PROMPT ' + n + (xtras(s).length ? '-' + (+i + 1) : ''); };
 const pbox = (t, txt, i, sid) => { const k = sid + ':' + i, src = txt.split('\n');
-  return `<div class="pbox" data-k="${k}"><div class="ph"><span class="pno">${esc(pno(sid, i))}</span><span class="lg">${txt.includes('〔') ? '<b>초록 칸</b>은 꼭 바꾸기 · ' : ''}나머지 글도 눌러서 고칠 수 있어요</span><span class="sp"></span><button class="ped" title="본문 고치기">✎ 고치기</button><button class="pre0"${edits[k] && Object.keys(edits[k]).length ? '' : ' hidden'}>처음대로</button><button class="copy" data-i="${i}">복사하기</button></div><pre>${src.map((ln, j) => { const ed = edLine(sid, i, j, ln);
+  return `<div class="pbox" data-k="${k}"><div class="ph"><span class="pno">${esc(pno(sid, i))}</span><span class="lg">${txt.includes('〔') ? '<b>초록 칸</b>과 글은 눌러서 고칠 수 있어요' : '글을 눌러서 고칠 수 있어요'}</span><span class="sp"></span><button class="ped" title="본문 고치기">✎ 고치기</button><button class="pre0"${edits[k] && Object.keys(edits[k]).length ? '' : ' hidden'}>처음대로</button><button class="copy" data-i="${i}">복사하기</button></div><pre>${src.map((ln, j) => { const ed = edLine(sid, i, j, ln);
     return `<span class="ln${ed != null ? ' chg' : ''}" data-mk="p${i}-l${j}" data-j="${j}" spellcheck="false">${lineHtml(sid, ed != null ? ed : ln)}</span>`; }).join('')}</pre><div class="padd"><label for="add-${sid}-${i}">＋ 내 요청 더하기</label><textarea class="paddt" id="add-${sid}-${i}" data-k="${k}" rows="1" maxlength="600" placeholder="여기에 쓴 말은 프롬프트 맨 끝에 붙어 함께 복사됩니다">${esc(adds[k] || '')}</textarea></div></div>`; };
 /* 설명 칸(say)과 팁 칸(tip): { h 제목, b 줄(문자열 또는 배열, **굵게**), chips [..] } */
 const sayHtml = (x, cls, label) => { if (!x) return ''; const b = [].concat(x.b || []);
@@ -1512,8 +1518,9 @@ const styleCard = (s, x, i) => `<article class="sty" data-mk="st${i}">
   <p class="stkw">${x.kw.map(k => `<i>${esc(k)}</i>`).join('')}</p>
   <ul class="stq">${x.q.map(q => `<li><code>${esc(q)}</code><button class="qcp" data-q="${esc(q)}" title="검색어 복사">복사</button><a href="${PIN(q)}" target="_blank" rel="noopener" title="핀터레스트에서 찾기">찾기 ↗</a></li>`).join('')}</ul>${x.p && s.stylesFill ? `<button class="spick" data-p="${esc(x.p)}" data-f="${esc(s.stylesFill)}">${esc(s.stylesPick || '이 그림체로')}</button>` : ''}</div></article>`;
 /* 그림 있는 칸과 없는 칸은 줄을 나눔(높이가 달라 빈자리가 생기지 않게) */
-const stylesHtml = s => [true, false].map(has => { const c = s.styles.map((x, i) => !!x.img === has ? styleCard(s, x, i) : '').join('') + (has && s.stylesSrc ? `<aside class="stsrc"><span>이미지 출처</span><a href="${esc(s.stylesSrc.u)}" target="_blank" rel="noopener">${esc(s.stylesSrc.t)} ↗</a>${s.stylesSrc.s ? `<small>${esc(s.stylesSrc.s)}</small>` : ''}</aside>` : ''); return c ? `<div class="stys">${c}</div>` : ''; }).join('') + `
-  <p class="styn">${esc(s.stylesNote || '참고용 예시 · 그림의 저작권은 각 원작자에게 있습니다')}</p>`;
+const stylesHtml = s => '<div class="stybox">' + [true, false].map(has => { const c = s.styles.map((x, i) => !!x.img === has ? styleCard(s, x, i) : '').join('') + (has && s.stylesSrc ? `<aside class="stsrc"><span>이미지 출처</span><a href="${esc(s.stylesSrc.u)}" target="_blank" rel="noopener">${esc(s.stylesSrc.t)} ↗</a>${s.stylesSrc.s ? `<small>${esc(s.stylesSrc.s)}</small>` : ''}</aside>` : ''); return c ? `<div class="stys">${c}</div>` : ''; }).join('') + `
+  <button class="stqt" type="button">🔍 검색어로 더 찾아보기</button>
+  <p class="styn">${esc(s.stylesNote || '참고용 예시 · 그림의 저작권은 각 원작자에게 있습니다')}</p></div>`;
 /* 움직임 예시 칸: 칸마다 실제로 움직이는 작은 장면 + 쓰는 곳 + 복사할 한 줄 */
 const MV = {
   pop: '<i class="bub">먼저 생각할래!</i>',
@@ -1558,6 +1565,7 @@ function stepHtml(s){
   const wEm = `<em class="w-${w0[0]}">${esc(w0[1] || wp[0])}</em>`;
   if (s.prompt) todos.push([s.promptTitle ? esc(s.promptTitle).replace('{w}', wEm) : wp.length ? `프롬프트를 복사해 ${wEm}에 붙여 넣기` : '프롬프트를 복사해 붙여 넣기', say.prompt, say.promptTip,
     pbox('프롬프트', s.prompt, 0, s.id) + waitHtml(s.wait, 'w0') + (s.refsUp ? refsHtml(s) : '') + (s.tips ? `<div class="tips"><b>답할 때 참고</b><ul>${s.tips.map((t, i) => `<li data-mk="ti${i}">${esc(t)}</li>`).join('')}</ul></div>` : ''), '프롬프트']);
+  if (s.fix) todos.push([esc(s.fix.t), null, s.fix, '', '고치는 법']);   // 12-15: 만들기만 있고 고치는 법이 없어서
   xtras(s).forEach((x, j) => todos.push([esc(x.t || '이어서 붙여 넣기'), j ? null : say.extra, j ? null : say.extraTip, pbox('이어서', x.p, j + 1, s.id) + waitHtml(x.w, 'w' + (j + 1)), '이어서 붙여 넣기']));
   if (s.motions) todos.push(['기다리는 동안 둘러보기: 움직임 이름', say.motions, say.motionsTip, motionsHtml(s.motions), '움직임 예시']);
   if (s.guide) todos.push(['이어서 따라 하기', null, null, '', '따라 하기', s.guide]);
@@ -1759,6 +1767,11 @@ function render(){
   el.querySelectorAll('.hpc').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); copy(b.dataset.say, b); });
   el.querySelectorAll('.qcp').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); copy(b.dataset.q, b, b.dataset.msg || '검색어를 복사했어요'); });
   el.querySelectorAll('.stq a').forEach(a => a.onclick = e => e.stopPropagation());
+  el.querySelectorAll('.stqt').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); const on = b.closest('.stybox').classList.toggle('showq'); b.textContent = on ? '검색어 접기' : '🔍 검색어로 더 찾아보기'; });
+  // 발췌본 학교급을 고르면 프롬프트의 학교급 빈칸도 맞춤(12-15: 중·고등 연수생이 초등 기본값으로 흘러가지 않게). 직접 고친 값은 건드리지 않음
+  el.querySelectorAll('.lvp[class*="lv-"]').forEach(a => a.addEventListener('click', () => { const L = LVF[a.textContent.trim()]; if (!L) return; let ch = false;
+    Object.keys(LVF.초등).forEach(k => { const auto = Object.values(LVF).map(o => o[k]); if (fills[k] && !auto.includes(fills[k])) return; if (L[k] === k) { if (fills[k]) { delete fills[k]; ch = true; } } else if (fills[k] !== L[k]) { fills[k] = L[k]; ch = true; } });
+    try { localStorage.setItem('csfill', JSON.stringify(fills)); } catch(e){} drawFills(); toast(`프롬프트의 학교급을 '${L.초등학생}'으로 맞췄어요`); }));
   el.querySelectorAll('.spick').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); const f = b.dataset.f;   // 다시 누르면 취소
     if (fills[f] === b.dataset.p) delete fills[f]; else { fills[f] = b.dataset.p; toast('프롬프트의 초록 칸에 넣었어요'); }
     try { localStorage.setItem('csfill', JSON.stringify(fills)); } catch(e){} drawFills(); });
