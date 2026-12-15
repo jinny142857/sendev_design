@@ -952,8 +952,9 @@ body.teacher [data-mk]:not(.hl):hover{box-shadow:0 0 0 2px var(--hl)}
 .dmurl{flex:1;font-size:13px;font-weight:700;color:var(--sub);padding:5px 12px;border-radius:10px;background:#fff;border:1px solid var(--line)}
 .dmre,.dmgo{padding:6px 12px;border-radius:10px;font-size:13px;font-weight:800;background:#fff;border:1px solid var(--line2);color:var(--pri-d);text-decoration:none}
 .dmf{display:block;width:100%;height:max(540px,calc(100vh - 290px));border:0;background:#fff}
-.dlg{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(20,18,50,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.dlg[hidden]{display:none}
+/* 강사 입력 창: 이름이 발췌본 내려받기 칸(.dlg)과 겹쳐 자료 칸이 어두운 창처럼 그려졌음(12-15) → .tdlg */
+.tdlg{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(20,18,50,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.tdlg[hidden]{display:none}
 .dbox{width:min(520px,100%);background:#fff;border-radius:22px;padding:24px;box-shadow:0 30px 80px -20px rgba(20,18,60,.5);display:grid;gap:12px}
 .dbox h4{font-family:var(--display);font-size:20px;font-weight:800}
 .dsub{font-size:14px;color:var(--sub);margin-top:-6px}
@@ -1009,6 +1010,25 @@ body.teacher [data-mk]:not(.hl):hover{box-shadow:0 0 0 2px var(--hl)}
 body.wide .wrap{grid-template-columns:minmax(0,1fr)}
 body.wide .side{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:1180px){.side{position:static}}
+/* 12-15 강사 요청: 오른쪽 칸을 작고 눈에 덜 띄게(강사 화면을 크게 비추므로). 마우스를 올리면 또렷이 */
+@media(min-width:1181px){body.teacher:not(.wide):not(.noside) .wrap{grid-template-columns:minmax(0,1fr) 240px}}
+.side{gap:8px;opacity:.62;transition:opacity .2s}
+.side:hover,.side:focus-within{opacity:1}
+.side .panel{padding:10px 12px;border-radius:14px;box-shadow:none;background:var(--glass3)}
+.side .panel h3{font-size:11.5px;margin-bottom:6px}
+.side .nums{display:flex;gap:10px;text-align:left}
+.side .num{display:flex;align-items:baseline;gap:3px}
+.side .num b{display:inline;font-size:16px}
+.side .num span{font-size:11px}
+.side .bar{height:4px;margin-top:6px}
+.side .names span{font-size:12px;padding:2px 8px}
+.side .panel.mkrow .markbtn{padding:4px 9px;font-size:12px;border-radius:9px}
+.side .pnnext,.side .pnl{font-size:12.5px}
+.side .pnote .pnnext{margin-top:6px}
+/* AI Studio 열기(newapp) 전까지는 숨김: 그때까지는 화면 전체로 함께 봄. N 키로 잠깐 꺼내 봄 */
+body.noside .side{display:none}
+body.noside .wrap{grid-template-columns:minmax(0,1fr)}
+body.noside.peek .side{display:grid;position:fixed;right:16px;top:76px;width:260px;z-index:7;opacity:1}
 .panel .hint{font-size:13px;color:var(--sub);margin-bottom:10px;line-height:1.5}
 .markbtn{width:100%;background:var(--soft);border:1px solid var(--line);border-radius:14px;font-weight:800;padding:11px;font-size:15px}
 .markbtn:hover{background:var(--hl-l);border-color:var(--hl)}
@@ -1118,7 +1138,7 @@ body.wide .side{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
 </div>
 <div class="zoom" id="zoom" hidden role="dialog" aria-label="그림 크게 보기"><img id="zImg" alt=""><span>아무 곳이나 누르면 닫힙니다</span></div>
 <div class="toast" id="toast"></div>
-<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true"><form class="dbox" id="dbox"></form></div>
+<div class="tdlg" id="dlg" hidden role="dialog" aria-modal="true"><form class="dbox" id="dbox"></form></div>
 
 
 <script src="config.js"></script>
@@ -1745,7 +1765,7 @@ function applyBuild(anim){
   });
   heroStep();
   if (first && STEPS[st.cur].kind !== 'hero') setTimeout(() => first.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
-  drawNotes(); drawTop();
+  drawNotes(); drawTop(); drawSide();
 }
 // 이전·다음(12-15 슬라이드 쪽 나누기는 강사와 상의 뒤 되돌림, 원래처럼 한 장을 아래로 길게)
 function fwd(d){ if (IS_T) return d > 0 ? next() : prev(); if (st.solo) go(st.cur + d, d < 0); }
@@ -1879,6 +1899,10 @@ $('#bBig').onclick = () => {
 function startBig(m){ if (!(m > 0)) { toast('몇 분인지 써 주세요'); return false; } const sec = Math.round(m * 60);
   acOn(); btBeep = -1; st.bt = { end: Date.now() + sec * 1000, sec }; drawBig(); return true; }
 /* ── 둘레 그리기 ── */
+function drawSide(){
+  if (!IS_T) return; const na = STEPS.findIndex(s => s.id === 'newapp');
+  document.body.classList.toggle('noside', na > 0 && st.cur < na);
+}
 function drawTop(){
   drawTimer();
   const s = STEPS[st.cur];
@@ -2080,7 +2104,7 @@ addEventListener('keydown', e => {
   if (!IS_T && !st.solo) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown' || (IS_T && e.key === ' ')){ e.preventDefault(); fwd(1); }
   if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); fwd(-1); }
-  if (IS_T && (e.key === 'n' || e.key === 'N' || e.key === 'ㅜ') && !e.metaKey && !e.ctrlKey && !e.altKey) setNote($('#pnote').classList.contains('shut'), true);
+  if (IS_T && (e.key === 'n' || e.key === 'N' || e.key === 'ㅜ') && !e.metaKey && !e.ctrlKey && !e.altKey){ if (document.body.classList.contains('noside')) document.body.classList.toggle('peek'); else setNote($('#pnote').classList.contains('shut'), true); }
 });
 }
 </script>
