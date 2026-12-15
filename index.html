@@ -365,23 +365,6 @@ body.teacher .know li{font-size:19.5px}
 .lv-e{--c:#E0742A}.lv-m{--c:var(--build)}.lv-h{--c:var(--git)}
 /* 순서대로 나타내기 */
 .later{display:none!important}
-.gone{display:none!important}
-body.paged .wrap{padding-top:14px;padding-bottom:14px}
-body.paged .stage{padding-top:28px;padding-bottom:28px}
-body.paged .foot{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
-body.paged .foot .st{padding-top:10px;padding-bottom:10px}
-body.paged .foot .nav{padding-top:10px;padding-bottom:10px}
-body.paged .pbox pre{max-height:var(--premax,none);overflow-y:auto}
-body.paged .side{max-height:calc(100vh - 160px);overflow-y:auto;top:74px;overscroll-behavior:contain}
-.hnav{display:none}
-body.paged .stys,body.paged .mvs{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 42px) / 4);overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 10px;overscroll-behavior-x:contain}
-@media(max-width:1100px){body.paged .stys,body.paged .mvs{grid-auto-columns:calc((100% - 28px) / 3)}}
-@media(max-width:760px){body.paged .stys,body.paged .mvs{grid-auto-columns:calc((100% - 14px) / 2)}}
-body.paged .stys>*,body.paged .mvs>*{scroll-snap-align:start}
-body.paged .hnav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;font-size:13px;font-weight:700;color:var(--sub)}
-.hnav button{width:36px;height:36px;border-radius:50%;background:var(--glass3);border:1px solid var(--line2);font-size:13px;color:var(--pri-d)}
-.stage .pgfirst{margin-top:0!important}
-.todo.cont>.tmain>h3::after{content:" (이어서)";font-size:.7em;font-weight:700;color:var(--mute)}
 .pop{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 .todo .bu{margin-top:12px}
 /* 설명 칸·팁 칸 */
@@ -950,43 +933,54 @@ body.teacher [data-mk]:not(.hl):hover{box-shadow:0 0 0 2px var(--hl)}
 
 
 /* ── 강사 입력 창·안내창·큰 타이머(12-15) ── */
-.dlg,.ntc{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(20,18,50,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.dlg[hidden],.ntc[hidden],.bigt[hidden]{display:none}
+.p84{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(18px,3.4vw,48px);margin:16px 0 4px;padding:22px 26px;border-radius:24px;background:linear-gradient(135deg,#F4F2FF,#EEF7FF);border:1px solid var(--line)}
+.p84 p{margin-top:12px;font-weight:700;color:var(--sub);text-align:center}
+.p84 p b{font-family:var(--display);font-size:34px;font-weight:800;color:var(--ink);margin-right:3px;letter-spacing:-.03em}
+.p84g{display:grid;grid-template-columns:repeat(12,15px);gap:5px}
+.p84g i{width:15px;height:20px;border-radius:3px;background:#fff;border:1px solid #D6D9EE;box-shadow:inset 0 5px 0 -3px #E3E6F4,inset 0 9px 0 -7px #E3E6F4;animation:p84in .35s calc(var(--j) * 9ms) both,p84dim .7s 1.5s forwards}
+.p84g i.k{animation:p84in .35s calc(var(--j) * 9ms) both,p84key .7s 1.5s forwards;position:relative;z-index:1}
+@keyframes p84in{from{opacity:0;transform:translateY(8px)}}
+@keyframes p84dim{to{opacity:.2}}
+@keyframes p84key{to{background:var(--vc);border-color:var(--vc);box-shadow:0 4px 12px -4px var(--vc);transform:scale(1.4)}}
+.p84a{font-size:40px;font-weight:800;color:var(--pri);animation:p84in .5s 2s both}
+.p84v{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.p84v span{padding:8px 18px;border-radius:999px;background:var(--vc);color:#1E1B3A;font-family:var(--display);font-weight:800;font-size:18px;box-shadow:0 6px 16px -8px var(--vc);animation:pop .5s calc(2.2s + var(--j) * .15s) cubic-bezier(.3,1.5,.5,1) both}
+@media (prefers-reduced-motion:reduce){.p84g i{opacity:.2}.p84g i.k{opacity:1;background:var(--vc);border-color:var(--vc)}}
+.demo{margin-top:18px;border-radius:22px;overflow:hidden;border:1px solid var(--line2);background:#fff;box-shadow:0 24px 60px -30px rgba(20,18,60,.45)}
+.dmbar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--glass3);border-bottom:1px solid var(--line)}
+.dmdots{display:flex;gap:6px}.dmdots i{width:10px;height:10px;border-radius:50%;background:var(--line2)}
+.dmurl{flex:1;font-size:13px;font-weight:700;color:var(--sub);padding:5px 12px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.dmre,.dmgo{padding:6px 12px;border-radius:10px;font-size:13px;font-weight:800;background:#fff;border:1px solid var(--line2);color:var(--pri-d);text-decoration:none}
+.dmf{display:block;width:100%;height:max(540px,calc(100vh - 290px));border:0;background:#fff}
+.dlg{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(20,18,50,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.dlg[hidden]{display:none}
 .dbox{width:min(520px,100%);background:#fff;border-radius:22px;padding:24px;box-shadow:0 30px 80px -20px rgba(20,18,60,.5);display:grid;gap:12px}
 .dbox h4{font-family:var(--display);font-size:20px;font-weight:800}
 .dsub{font-size:14px;color:var(--sub);margin-top:-6px}
 .dbox textarea{width:100%;font:16px/1.55 var(--font);padding:12px 14px;border-radius:14px;border:1.5px solid var(--line2);resize:vertical}
 .dact{display:flex;gap:8px;align-items:center}.dact .sp{flex:1}
-.dact button,.nact button,.btact button,.tpre button{padding:10px 18px;border-radius:12px;font-weight:800;font-size:15px;background:var(--glass3);border:1px solid var(--line2);color:var(--ink)}
-.dact .pri,.nact .pri,.btact .pri{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0}
+.dact button,.tpre button{padding:10px 18px;border-radius:12px;font-weight:800;font-size:15px;background:var(--glass3);border:1px solid var(--line2);color:var(--ink)}
+.dact .pri{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0}
 .tpre{display:flex;gap:8px;flex-wrap:wrap}.tpre button{flex:1;font-size:17px;padding:14px 0}
 .tmin{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--sub)}
 .tmin input{width:110px;font:800 20px var(--font);padding:8px 12px;border-radius:12px;border:1.5px solid var(--line2)}
-.nbox{width:min(760px,100%);background:#fff;border-radius:28px;padding:34px 40px 28px;box-shadow:0 40px 100px -24px rgba(20,18,60,.55);animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
-.ntag{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--soft);color:var(--pri-d);font-weight:800;font-size:14px}
-.ntx{margin:16px 0 22px;font-family:var(--display);font-size:clamp(24px,3.4vw,38px);font-weight:800;line-height:1.4;letter-spacing:-.02em;color:var(--ink)}
-.ntx p+p{margin-top:8px}.ntx b{background:linear-gradient(transparent 58%,#FFE38A 58%)}
-.nact{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-.bigt{position:fixed;inset:0;z-index:58;display:grid;place-items:center;background:rgba(20,18,50,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.btbox{width:min(640px,92vw);background:#fff;border-radius:32px;padding:30px 36px;text-align:center;box-shadow:0 40px 100px -24px rgba(20,18,60,.55)}
-.btl{font-weight:800;color:var(--sub);font-size:18px;min-height:1.4em}
-.btn0{display:block;font-family:var(--display);font-size:clamp(84px,14vw,168px);font-weight:800;line-height:1.05;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ink)}
-.btbar{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;margin:14px 0 18px}
-.btbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--pri),var(--pri2));transition:width .25s linear}
-.btact{display:flex;gap:8px;justify-content:center;min-height:8px}
-.bigt.warn .btn0{color:#E65100}.bigt.warn .btbar i{background:#FB8C00}
-.bigt.end .btn0{color:#C62828;animation:btShake .5s 2}
+.tban{position:sticky;top:60px;z-index:6;display:grid;gap:8px;padding:10px max(16px,2.4vw) 0;max-width:1340px;width:100%;margin:0 auto}
+.tbn,.tbt{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line2);border-radius:20px;padding:12px 14px 12px 20px;box-shadow:0 16px 40px -20px rgba(20,18,60,.4);animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
+.tbtag{flex:none;padding:5px 12px;border-radius:999px;background:var(--soft);color:var(--pri-d);font-weight:800;font-size:14px}
+.tbx{flex:1;font-family:var(--display);font-size:clamp(22px,2.6vw,34px);font-weight:800;line-height:1.35;letter-spacing:-.02em;color:var(--ink)}
+.tbx p+p{margin-top:2px}.tbx b{background:linear-gradient(transparent 58%,#FFE38A 58%)}
+.tbx0{flex:none;padding:8px 12px;border-radius:12px;font-weight:800;font-size:14px;background:var(--glass3);border:1px solid var(--line2);color:var(--sub)}
+.tbt b{font-family:var(--display);font-size:clamp(40px,5vw,64px);font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink);min-width:3.2em}
+.tbbar{flex:1;height:12px;border-radius:99px;background:var(--soft);overflow:hidden}
+.tbbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--pri),var(--pri2));transition:width .25s linear}
+.tbt.warn b{color:#E65100}.tbt.warn .tbbar i{background:#FB8C00}
 @keyframes btShake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
-.bigt.mini{inset:auto 16px 92px auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;cursor:pointer}
-.bigt.mini .btbox{width:auto;padding:10px 18px;border-radius:18px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 34px -12px rgba(20,18,60,.45)}
-.bigt.mini .btn0{font-size:30px}.bigt.mini .btl,.bigt.mini .btbar{display:none}
-.bigt.mini::after{content:"크게";font-size:12px;font-weight:800;color:var(--mute);position:absolute;right:26px;bottom:-18px}
+.tbt.end{border-color:#EF9A9A;background:#FFF5F5}.tbt.end b{color:#C62828;animation:btShake .5s 2}
 /* ── 아래 줄 ── */
 .foot{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--glass);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-top:1px solid var(--stroke)}
 .foot .nav{background:var(--glass3);border:1px solid var(--line);border-radius:14px;padding:12px 20px;font-weight:700}
 .foot .nav:disabled{opacity:.35;cursor:default}
 .foot .nav.nx{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0;padding:12px 30px;font-weight:800}
-.pgi{font-size:13px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums;min-width:4.2em;text-align:center}
 .ttools{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;gap:8px}
 .ttools .nav{padding:10px 14px;font-size:14px}
 @media(max-width:860px){.ttools{position:static;transform:none}}
@@ -1067,6 +1061,10 @@ body.wide .side{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
       <span class="chip live" id="live"></span>
       <span class="chip code hide" id="codeChip"></span>
     </header>
+    <div class="tban hide" id="tban" aria-live="polite">
+      <div class="tbn hide" id="tbN"><span class="tbtag">📢 안내</span><div class="tbx" id="tbTx"></div><button type="button" class="tbx0" data-a="nedit" title="고치기">고치기</button><button type="button" class="tbx0" data-a="noff" title="안내 닫기">✕</button></div>
+      <div class="tbt hide" id="tbT"><span class="tbtag">⏱ 타이머</span><b id="tbNum">0:00</b><div class="tbbar"><i id="tbBar"></i></div><button type="button" class="tbx0" data-a="add">+1분</button><button type="button" class="tbx0" data-a="toff" title="타이머 끝내기">✕</button></div>
+    </div>
     <div class="backbar hide" id="back"><span id="backMsg"></span><button id="backBtn"></button></div>
 
     <main class="wrap">
@@ -1091,10 +1089,9 @@ body.wide .side{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
       <button class="nav hide" id="fPrev">← 이전</button>
       <button class="st help hide" id="bHelp">도움 필요</button>
       <button class="st done hide" id="bDone">다 했어요</button>
-      <span class="pgi hide" id="pgi"></span>
       <button class="nav nx hide" id="fNext">다음 →</button>
       <span class="follow-msg hide" id="fMsg">강사 화면을 따라가는 중입니다</span>
-      <span class="ttools hide" id="ttools"><button class="nav" id="bNtc" title="모든 연수생 화면에 안내창 띄우기">📢 안내창</button><button class="nav" id="bBig" title="모든 연수생 화면에 큰 타이머 띄우기">⏱ 타이머</button></span>
+      <span class="ttools hide" id="ttools"><button class="nav" id="bNtc" title="강사 화면 위쪽에 안내 띄우기">📢 안내</button><button class="nav" id="bBig" title="강사 화면 위쪽에 타이머 띄우기">⏱ 타이머</button></span>
     </footer>
   </div>
 </div>
@@ -1122,8 +1119,7 @@ body.wide .side{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
 <div class="zoom" id="zoom" hidden role="dialog" aria-label="그림 크게 보기"><img id="zImg" alt=""><span>아무 곳이나 누르면 닫힙니다</span></div>
 <div class="toast" id="toast"></div>
 <div class="dlg" id="dlg" hidden role="dialog" aria-modal="true"><form class="dbox" id="dbox"></form></div>
-<div class="ntc" id="ntc" hidden role="dialog" aria-label="강사 안내"><div class="nbox"><span class="ntag">📢 강사 안내</span><div class="ntx" id="ntTx"></div><div class="nact" id="ntAct"></div></div></div>
-<div class="bigt" id="bigt" hidden role="timer" aria-live="off"><div class="btbox"><p class="btl" id="btL">남은 시간</p><b class="btn0" id="btNum">0:00</b><div class="btbar"><i id="btBar"></i></div><div class="btact" id="btAct"></div></div></div>
+
 
 <script src="config.js"></script>
 <script src="content.js"></script>
@@ -1416,6 +1412,13 @@ function tourHtml(s){
   return `<span class="eyebrow">초등 예시</span><h2>${esc(s.title)}</h2>${s.big ? `<p class="bigl" data-mk="big">${inline(s.big)}</p>` : ''}${s.lead ? `<p class="lead">${esc(s.lead)}</p>` : ''}
     <ol class="trs">${h}</ol><p class="trk"><em>P1</em> 처럼 적힌 번호는 그 화면을 만드는 단계입니다</p>`;
 }
+/* 실제 예시 장(12-15, 강사 요청으로 흐름 그림 장 대신): 강사 초등 예시 서약서(ex/e.html)를 페이지 안에서 직접 눌러 봄 */
+function demoHtml(s){
+  return `<span class="eyebrow">${esc(s.eyebrow || '초등 예시')}</span><h2>${esc(s.title)}</h2>${s.big ? `<p class="bigl" data-mk="big">${inline(s.big)}</p>` : ''}
+    <div class="demo"><div class="dmbar"><span class="dmdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="dmurl">${esc(s.label || s.src)}</span>
+      <button type="button" class="dmre">↻ 처음부터</button><a class="dmgo" href="${esc(s.src)}" target="_blank" rel="noopener">새 창 ↗</a></div>
+      <iframe class="dmf" src="${esc(s.src)}" title="${esc(s.title)}" allow="autoplay"></iframe></div>`;
+}
 function talkHtml(s){
   const files = filesOf(s);
   return `<div class="kick"><span class="stg">${sessName(s.session)}</span></div><h2>${esc(s.title)}</h2>${s.lead ? `<p class="lead">${esc(s.lead)}</p>` : ''}${knowHtml(s)}${s.points ? ptsHtml(s.points) : ''}${refsHtml(s)}${optHtml(files)}`;
@@ -1463,7 +1466,7 @@ function whyHtml(s){
 }
 /* 이어서 붙여 넣는 프롬프트: extra가 글 하나면 [{ t: extraTitle, p: extra, w: extraWait }], 여러 개면 [{ t 제목, p 프롬프트, w 기다리는 동안 }] */
 const xtras = s => s.extra == null ? [] : Array.isArray(s.extra) ? s.extra : [{ t: s.extraTitle, p: s.extra, w: s.extraWait }];
-const waitHtml = (w, k) => w ? `<p class="wait" data-mk="${k}"><b>⏳ 기다리는 동안</b><span>${inline(w)}</span></p>` : '';
+const waitHtml = () => '';   // ⏳ 기다리는 동안은 화면에서 빼고 강사 발표자 노트로 옮김(12-15, drawNotes)
 const pno = (sid, i) => { const s = STEPS.find(x => x.id === sid) || {}, n = String(s.no || '').replace(/^P/, '').replace(/^(\d)(?!\d)/, '0$1'); return 'PROMPT ' + n + (xtras(s).length ? '-' + (+i + 1) : ''); };
 const pbox = (t, txt, i, sid) => { const k = sid + ':' + i, src = txt.split('\n');
   return `<div class="pbox" data-k="${k}"><div class="ph"><span class="pno">${esc(pno(sid, i))}</span><span class="lg">${txt.includes('〔') ? '<b>초록 칸</b>은 꼭 바꾸기 · ' : ''}나머지 글도 눌러서 고칠 수 있어요</span><span class="sp"></span><button class="ped" title="본문 고치기">✎ 고치기</button><button class="pre0"${edits[k] && Object.keys(edits[k]).length ? '' : ' hidden'}>처음대로</button><button class="copy" data-i="${i}">복사하기</button></div><pre>${src.map((ln, j) => { const ed = edLine(sid, i, j, ln);
@@ -1506,6 +1509,15 @@ const motionsHtml = to => `<div class="mvs">${(typeof MOTIONS === 'undefined' ? 
 /* 캡처 단축키: 레퍼런스 팁 칸 오른쪽(좁으면 아래) */
 const CAPTURE = `<aside class="caph" data-mk="sth"><b>마음에 드는 그림 한 장 캡처</b><span><i>윈도우</i><kbd>⊞ Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span><span><i>맥</i><kbd>⇧ Shift</kbd>+<kbd>⌘ Cmd</kbd>+<kbd>4</kbd></span></aside>`;
 /* 실습 장은 PPT처럼 한 덩어리씩: data-u 번호가 지금 순서(st.b)보다 크면 숨김. bl은 강사 노트에 보일 이름 */
+/* 분석 장: 가이드라인 84쪽이 깔렸다가 다섯 쪽만 색이 남고, 핵심 가치 5개가 나옴(12-15) */
+function p84Html(){
+  const V = ['주도성', '합목적성', '포용성', '안전성', '투명성'], K = [15, 30, 44, 61, 75];
+  const tiles = Array.from({ length: 84 }, (_, i) => { const k = K.indexOf(i); return `<i${k < 0 ? '' : ` class="k" style="--j:${i};--vc:${HVC[k]}"`}${k < 0 ? ` style="--j:${i}"` : ''}></i>`; }).join('');
+  return `<div class="p84" data-mk="big" role="img" aria-label="가이드라인 84쪽에서 핵심 가치 5개">
+    <div class="p84l"><div class="p84g">${tiles}</div><p><b>84</b>쪽 가이드라인</p></div>
+    <div class="p84a" aria-hidden="true">→</div>
+    <div class="p84r"><div class="p84v">${V.map((v, i) => `<span style="--j:${i};--vc:${HVC[i]}">${v}</span>`).join('')}</div><p><b>5</b>가지 핵심 가치</p></div></div>`;
+}
 function stepHtml(s){
   const g = stageOf(s.id), wp = whereParts(s.where), w0 = WH[wp[0]] || ['etc', wp[0] || ''];
   const files = filesOf(s), req = files.filter(x => !x.f.opt), opt = files.filter(x => x.f.opt);
@@ -1524,6 +1536,7 @@ function stepHtml(s){
   // 확인하기 칸은 12-15 강사 요청으로 뺌(content.js의 check는 남아 있으나 그리지 않음)
   let h = `<div class="kick">${s.no ? `<span class="no">${esc(s.no)}</span>` : ''}${phHtml(s.ph)}<span class="stg">${sessName(s.session)}</span></div><h2>${esc(s.title)}</h2>`;
   if (s.big) h += `<p class="bigl" data-mk="big">${inline(s.big)}</p>`;
+  if (s.viz === 'p84') h += p84Html();
   if (s.lead) h += `<p class="lead">${esc(s.lead)}</p>`;
   if (s.note) h += `<p class="note" data-mk="note">${esc(s.note)}</p>`;
   h += knowHtml(s);
@@ -1663,20 +1676,16 @@ function onSpot(){
   drawGallery();
 }
 
-const VIEW = { hero: heroHtml, make: makeHtml, why: whyHtml, gallery: galleryHtml, board: boardHtml, tour: tourHtml, guide: guideHtml, help: helpHtml, map: mapHtml, outs: outsHtml, cover: coverHtml, talk: talkHtml, step: stepHtml };
+const VIEW = { hero: heroHtml, make: makeHtml, why: whyHtml, gallery: galleryHtml, board: boardHtml, tour: tourHtml, demo: demoHtml, guide: guideHtml, help: helpHtml, map: mapHtml, outs: outsHtml, cover: coverHtml, talk: talkHtml, step: stepHtml };
 
 function render(){
   const s = STEPS[st.cur], el = $('#stage');
-  el.className = `stage k-${s.kind} s${s.session}`; pgDirty = true;
-  if (st.pgFor !== st.cur){ st.pgFor = st.cur; st.pg = st.pgEnd ? 999 : 0; st.pgEnd = false; }
-  document.body.classList.toggle('wide', ['map', 'outs', 'tour', 'hero'].includes(s.kind)); document.body.classList.toggle('hero', s.kind === 'hero');
+  el.className = `stage k-${s.kind} s${s.session}`;
+  document.body.classList.toggle('wide', ['map', 'outs', 'tour', 'hero', 'demo'].includes(s.kind)); document.body.classList.toggle('hero', s.kind === 'hero');
   if (['cover', 'why', 'hero'].includes(s.kind)) el.dataset.theme = 'dark'; else delete el.dataset.theme;   // 표지는 늘 남색
   el.innerHTML = (VIEW[s.kind] || talkHtml)(s);
   [...el.children].forEach((c, i) => c.style.setProperty('--i', i));   // 위에서부터 차례로 떠오름
-  el.querySelectorAll('img').forEach(m => { if (m.loading === 'lazy') m.loading = 'eager'; m.complete || m.addEventListener('load', pgRedo, { once: true }); });
-  el.querySelectorAll('.stys,.mvs').forEach(g => { const n = document.createElement('div'); n.className = 'hnav';   // 쪽 나누기 때는 카드를 옆으로 넘김
-    n.innerHTML = '<button type="button" data-d="-1" aria-label="앞 카드">◀</button><span>옆으로 넘겨 보기</span><button type="button" data-d="1" aria-label="다음 카드">▶</button>';
-    n.onclick = e => { const d = +e.target.dataset.d; if (d) g.scrollBy({ left: d * g.clientWidth * .9, behavior: 'smooth' }); }; g.after(n); });
+  el.querySelectorAll('.dmre').forEach(b => b.onclick = () => { const f = el.querySelector('.dmf'); f.src = f.src; });
   el.querySelectorAll('.copy').forEach(b => b.onclick = () => copy(withAdd(s.id, b.dataset.i, boxText(b.closest('.pbox'))), b));
   /* 본문 고치기: 연수생·혼자 보기는 늘 고칠 수 있고, 강사는 "✎ 고치기"를 켰을 때만(평소 누르기는 형광펜) */
   el.querySelectorAll('.pbox').forEach(box => { const k = box.dataset.k, src = (k.endsWith(':0') ? s.prompt : xtras(s)[+k.split(':').pop() - 1].p).split('\n');
@@ -1735,86 +1744,11 @@ function applyBuild(anim){
     if (anim && on && !was){ n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop'); first = first || n; }
   });
   heroStep();
-  const pg0 = pgAt; applyPage();
-  const over = document.documentElement.scrollHeight > innerHeight + 4;   // 한 덩어리가 화면보다 클 때만 스크롤
-  if (!anim || pgAt !== pg0 || !over) scrollTo({ top: 0, behavior: 'instant' });
-  else if (first && STEPS[st.cur].kind !== 'hero') setTimeout(() => first.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
-  drawNotes(); drawTop(); drawFoot();
+  if (first && STEPS[st.cur].kind !== 'hero') setTimeout(() => first.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+  drawNotes(); drawTop();
 }
-/* ── 슬라이드처럼 쪽 나누기(12-15 강사 요청: 아래로 스크롤하지 말고 화면을 넘으면 다음 쪽).
-   쪽은 기기마다 자기 화면 높이로 나눔: 덩어리(.bu[data-u])를 다 펼쳐 놓고 높이를 재서, 화면에 들어가는 만큼씩 묶음.
-   다음 쪽에서는 장 제목(.kick, h2)과 이어지는 할 일의 제목(h3)만 남기고 앞 쪽은 숨김(.gone) ── */
-let pgs = [], pgAt = 0, pgDirty = true;
-window.__pg = () => ({ pgs, pgAt });   // 시험용
-const unitEls = () => [...$('#stage').querySelectorAll('.bu[data-u]')];
-function ownBoxes(n){ if (!n.querySelector('.bu[data-u]')) return [n]; const o = [];
-  [...n.children].forEach(c => { if (c.matches('.bu[data-u]')) return; if (c.querySelector('.bu[data-u]')) o.push(...ownBoxes(c)); else o.push(c); }); return o; }
-function calcPages(){
-  const el = $('#stage'), us = unitEls(); pgDirty = false; pgs = [];
-  document.body.classList.toggle('paged', STEPS[st.cur].kind !== 'hero');
-  el.style.zoom = ''; el.style.width = '';
-  if (!us.length || STEPS[st.cur].kind === 'hero') return;
-  el.style.zoom = ''; el.style.width = ''; el.style.removeProperty('--premax');
-  const keep = us.map(n => n.className), hid = [...el.querySelectorAll('.gone')];
-  hid.forEach(n => n.classList.remove('gone')); us.forEach(n => n.classList.remove('later')); el.classList.remove('pgc');
-  const y0 = scrollY; scrollTo(0, 0);
-  const top = el.getBoundingClientRect().top, ft = $('#foot').classList.contains('hide') ? 0 : $('#foot').offsetHeight;
-  const lim = innerHeight - ft - parseFloat(getComputedStyle(el).paddingBottom) - 30, T = {}, B = {}, PR = {}, mx = maxB();
-  us.forEach(n => { const u = +n.dataset.u; ownBoxes(n).forEach(x => { const r = x.getBoundingClientRect(); if (!r.height) return; T[u] = Math.min(T[u] ?? 1e9, r.top); B[u] = Math.max(B[u] ?? -1e9, r.bottom);
-    x.querySelectorAll('.pbox pre').forEach(q => (PR[u] = PR[u] || []).push(q.offsetHeight)); }); });
-  const headMini = parseFloat(getComputedStyle(el).paddingTop);   // 다음 쪽에서는 장 제목도 숨김(위 줄에 제목이 있음)
-  const contH = u => { const n = el.querySelector(`.bu[data-u="${u}"]`), sec = n && n.parentElement.closest('.bu[data-u]'); if (!sec || +sec.dataset.u >= u) return 0;
-    const h = sec.querySelector('h3'); if (!h) return 0; const r = h.getBoundingClientRect(); return r.bottom - sec.getBoundingClientRect().top + 12; };
-  for (let P = 1; P <= mx;){
-    const off = P === 1 || T[P] == null ? 0 : T[P] - top - headMini - contH(P);
-    let z = P, bc = -1e9;
-    for (let u = P; u <= mx; u++){ if (B[u] != null) bc = Math.max(bc, B[u]); if (u === P || bc - off <= lim) z = u; else break; }
-    let zb = -1e9; for (let u = P; u <= z; u++) if (B[u] != null) zb = Math.max(zb, B[u]);
-    const pr = []; for (let u = P; u <= z; u++) if (PR[u]) pr.push(...PR[u]);
-    pgs.push({ a: P, z, pr, h: (zb > -1e9 ? zb - off : top) - top + parseFloat(getComputedStyle(el).paddingBottom) }); P = z + 1;
-  }
-  us.forEach((n, i) => n.className = keep[i]); hid.forEach(n => n.classList.add('gone')); scrollTo(0, y0);
-}
-function applyPage(){
-  const el = $('#stage'); el.querySelectorAll('.gone').forEach(n => n.classList.remove('gone')); el.querySelectorAll('.cont,.pgfirst').forEach(n => n.classList.remove('cont', 'pgfirst')); el.classList.remove('pgc');
-  if (pgDirty) calcPages();
-  if (pgs.length < 2){ pgAt = 0; fitZoom(pgs[0] && pgs[0].h, pgs[0] && pgs[0].pr); return; }
-  if (showAll()) pgAt = st.pg = Math.max(0, Math.min(pgs.length - 1, st.pg));
-  else { const i = pgs.findIndex(p => st.b <= p.z); pgAt = i < 0 ? pgs.length - 1 : i; }
-  const p = pgs[pgAt];
-  unitEls().forEach(n => { const u = +n.dataset.u;
-    if (u > p.z) n.classList.add('gone');
-    else if (u < p.a){ if ([...n.querySelectorAll('.bu[data-u]')].some(c => +c.dataset.u >= p.a)) n.classList.add('cont'), ownBoxes(n).forEach(x => { if (!x.matches('h3,.tnum')) x.classList.add('gone'); }); else n.classList.add('gone'); } });
-  if (pgAt > 0){ el.classList.add('pgc'); [...el.children].forEach(c => { if (!c.matches('.bu[data-u]') && !c.querySelector('.bu[data-u]')) c.classList.add('gone'); });
-    const f = [...el.children].find(c => !c.classList.contains('gone')); f && f.classList.add('pgfirst'); }
-  fitZoom(p.h, p.pr);
-}
-/* 한 쪽이 화면보다 조금 크면 무대를 통째로 줄여 맞춤(0.8배까지, 더 작으면 글이 너무 작아짐). 그보다 크면 스크롤 */
-function fitZoom(h, pr){
-  const el = $('#stage'), k = STEPS[st.cur].kind; el.style.zoom = ''; el.style.width = ''; el.style.removeProperty('--premax');
-  if (['hero', 'gallery', 'help'].includes(k)) return;
-  const y0 = scrollY; scrollTo(0, 0);
-  const top = el.getBoundingClientRect().top, ft = $('#foot').classList.contains('hide') ? 0 : $('#foot').offsetHeight;
-  let need = h || el.offsetHeight; const room = innerHeight - ft - 16 - top;
-  scrollTo(0, y0);
-  if (need <= room) return;
-  if (pr && pr.length){   // 먼저 긴 프롬프트 상자를 줄이고(상자 안에서 스크롤), 그래도 크면 무대를 줄임
-    let X = Math.max(...pr); const cut = x => pr.reduce((s, v) => s + Math.max(0, v - x), 0);
-    while (X > 170 && cut(X) < need - room) X -= 10;
-    X = Math.max(170, X); need -= cut(X); el.style.setProperty('--premax', X + 'px');
-    if (need <= room) return; }
-  const w0 = el.offsetWidth, z = Math.max(k === 'step' || k === 'guide' ? .8 : .5, room / need); el.style.zoom = z.toFixed(3); el.style.width = `${Math.round(w0 / z)}px`;   // px는 줄임을 따라가므로 보이는 너비는 그대로
-}
-// 쪽 넘기기(지난 장 다시 보기·전체 자료 보기). 강사는 덩어리를 하나씩(next/prev)
-function pgMove(d){ if (!showAll() || pgs.length < 2) return false; const n = pgAt + d; if (n < 0 || n >= pgs.length) return false; st.pg = n; applyBuild(false); return true; }
-function fwd(d){
-  if (IS_T) return d > 0 ? next() : prev();
-  if (pgMove(d)) return;
-  if (st.solo){ st.pgEnd = d < 0; go(st.cur + d, d < 0); }
-}
-let pgT = 0; const pgRedo = () => { clearTimeout(pgT); pgT = setTimeout(() => { if ($('#app').classList.contains('hide')) return; pgDirty = true; const a = pgAt; applyPage(); if (pgAt !== a || document.documentElement.scrollHeight <= innerHeight + 4) scrollTo(0, 0); drawFoot(); }, 140); };
-addEventListener('resize', pgRedo);
-document.fonts && document.fonts.ready.then(pgRedo);
+// 이전·다음(12-15 슬라이드 쪽 나누기는 강사와 상의 뒤 되돌림, 원래처럼 한 장을 아래로 길게)
+function fwd(d){ if (IS_T) return d > 0 ? next() : prev(); if (st.solo) go(st.cur + d, d < 0); }
 /* 크게 보여 주는 장: 장면 번호만큼 h1, h2…를 붙임. 강사 없이 볼 때는 저절로 이어짐 */
 let heroT = [];
 function heroStep(){
@@ -1825,9 +1759,9 @@ function heroStep(){
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return set(mx);
   set(0); for (let i = 1; i <= mx; i++) heroT.push(setTimeout(() => set(i), (s.scene === 'paper' ? 2400 : 600) + i * 2000));
 }
-const pushState = () => S.set(`rooms/${st.code}/state`, { step: STEPS[st.cur].id, b: st.b, at: Date.now(), tm: st.tm, nt: st.nt || null, bt: st.bt || null });
+const pushState = () => S.set(`rooms/${st.code}/state`, { step: STEPS[st.cur].id, b: st.b, at: Date.now(), tm: st.tm });
 function setB(b){
-  st.b = b; applyBuild(true);
+  st.b = b; applyBuild(true); drawFoot();
   if (IS_T) pushState().catch(() => toast('화면을 넘기지 못했어요'));
 }
 // 다음: 남은 덩어리가 있으면 하나 더, 없으면 다음 장. 이전: 거꾸로
@@ -1836,7 +1770,7 @@ function prev(){ if (IS_T && st.b > 0) setB(st.b - 1); else go(st.cur - 1, true)
 /* 발표자 노트: 강사 화면에만. content.js의 notes(배열), 다음에 나올 덩어리 이름 */
 function drawNotes(){
   if (!IS_T) return;
-  const s = STEPS[st.cur], ns = [].concat(s.notes || []), mx = maxB(), box = $('#pnote');
+  const s = STEPS[st.cur], ws = [s.wait, ...xtras(s).map(x => x.w)].filter(Boolean), ns = [].concat(s.notes || [], ws.map(w => '⏳ 기다리는 동안: ' + w)), mx = maxB(), box = $('#pnote');   // 기다리는 동안은 발표자 노트에만(12-15)
   const nx = mx && st.b < mx ? $('#stage').querySelector(`.bu[data-u="${st.b + 1}"]`) : null;
   $('#pnNext').innerHTML = mx ? (nx ? `다음 → <b>${esc(nx.dataset.bl || '')}</b> <span>${st.b + 1}/${mx}</span>` : `다음 → <b>다음 장</b> <span>${mx}/${mx}</span>`) : '';
   $('#pnList').innerHTML = ns.length ? ns.map(t => `<li>${inline(t)}</li>`).join('') : '<li class="none">이 장의 노트가 없어요</li>';
@@ -1881,7 +1815,7 @@ function tmReset(){ const g = stageOf(STEPS[st.cur].id); if (!IS_T || !g || !sta
 function drawTimer(){
   const el = $('#tmr'); if (!el) return;
   const s = STEPS[inRoom() ? st.teach : st.cur], g = s && stageOf(s.id), t0 = g && st.tm[g.n], mn = g ? stageMin(g) : 0;
-  if (!st.code || st.solo || !g || !mn || !t0 || Date.now() - t0 > TM_OLD){ el.classList.add('hide'); return; }
+  if (!IS_T || !st.code || !g || !mn || !t0 || Date.now() - t0 > TM_OLD){ el.classList.add('hide'); return; }   // 연수생 화면에는 안 보임(12-15 강사 요청)
   const left = Math.round((t0 + mn * 60e3 - Date.now()) / 1000), a = Math.abs(left), mmss = `${Math.floor(a / 60)}:${String(a % 60).padStart(2, '0')}`;
   el.classList.remove('hide'); el.classList.toggle('warn', left >= 0 && left < 120); el.classList.toggle('over', left < 0);
   el.innerHTML = `<i>${esc(g.n)} ${esc(g.name)}</i><b>${left < 0 ? '+' + mmss : mmss}</b><small>${left < 0 ? '초과' : '남음 / ' + mn + '분'}</small>`;
@@ -1889,31 +1823,24 @@ function drawTimer(){
 }
 setInterval(drawTimer, 1000);
 
-/* ── 안내창(12-15): 강사가 갑자기 전할 말을 모든 화면에 크게. state.nt = { t 글, at }. 연수생은 "확인"으로 내 화면에서만 닫음 ── */
-let ntSeen = 0;
+/* ── 안내창·큰 타이머(12-15, 강사 요청으로 연수생 화면에는 안 띄움): 강사 화면 위쪽 띠(#tban)에만.
+   강사 화면을 크게 비추며 공통 안내나 남은 시간을 보여 주는 용. 저장·전송하지 않음 ── */
+function drawBan(){ $('#tban').classList.toggle('hide', !IS_T || (!st.nt && !st.bt)); }
 function drawNotice(){
-  const nt = st.nt, box = $('#ntc');
-  if (!nt || !nt.t || st.solo || (!IS_T && ntSeen === nt.at) || (IS_T && ntSeen === nt.at)){ box.hidden = true; return; }
-  $('#ntTx').innerHTML = String(nt.t).split('\n').map(l => l.trim() ? `<p>${inline(l)}</p>` : '').join('');
-  $('#ntAct').innerHTML = IS_T ? '<button type="button" data-a="edit">고치기</button><button type="button" data-a="hide">내 화면에서 닫기</button><button type="button" class="pri" data-a="off">모두에게서 내리기</button>' : '<button type="button" class="pri" data-a="ok">확인</button>';
-  box.hidden = false;
+  const nt = st.nt; $('#tbN').classList.toggle('hide', !nt);
+  if (nt) $('#tbTx').innerHTML = String(nt.t).split('\n').map(l => l.trim() ? `<p>${inline(l)}</p>` : '').join('');
+  drawBan();
 }
-const ntcOff = () => { if (!$('#ntc').hidden){ ntSeen = st.nt ? st.nt.at : 0; $('#ntc').hidden = true; } };
-$('#ntAct').onclick = e => { const a = e.target.dataset.a; if (!a) return;
-  if (a === 'ok' || a === 'hide') ntcOff();
-  if (a === 'off'){ st.nt = null; drawNotice(); pushState().catch(() => toast('안내창을 내리지 못했어요')); }
-  if (a === 'edit') openNtc(); };
-$('#ntc').onclick = e => { if (e.target.id === 'ntc') ntcOff(); };
 function openNtc(){
   const cur = st.nt && st.nt.t || '';
-  dlgOpen(`<h4>📢 모두에게 안내창 띄우기</h4><p class="dsub">모든 연수생 화면 가운데에 크게 뜹니다. **굵게** 쓸 수 있어요.</p>
-    <textarea id="ntIn" rows="4" maxlength="400" placeholder="예: 5분 쉬고 10시 50분에 시작합니다">${esc(cur)}</textarea>
+  dlgOpen(`<h4>📢 안내 띄우기</h4><p class="dsub">강사 화면 위쪽에 크게 뜹니다(연수생 화면에는 안 뜸). **굵게** 쓸 수 있어요.</p>
+    <textarea id="ntIn" rows="3" maxlength="300" placeholder="예: 5분 쉬고 10시 50분에 시작합니다">${esc(cur)}</textarea>
     <div class="dact">${st.nt ? '<button type="button" data-a="off">내리기</button>' : ''}<span class="sp"></span><button type="button" data-a="x">취소</button><button type="submit" class="pri">띄우기</button></div>`,
-    () => { const v = $('#ntIn').value.trim(); if (!v) return toast('전할 말을 써 주세요'); st.nt = { t: v, at: Date.now() }; ntSeen = 0; drawNotice(); pushState().catch(() => toast('안내창을 보내지 못했어요')); return true; },
-    a => { if (a === 'off'){ st.nt = null; drawNotice(); pushState().catch(() => {}); return true; } });
+    () => { const v = $('#ntIn').value.trim(); if (!v) return toast('전할 말을 써 주세요'); st.nt = { t: v }; drawNotice(); return true; },
+    a => { if (a === 'off'){ st.nt = null; drawNotice(); return true; } });
   setTimeout(() => { const i = $('#ntIn'); if (i){ i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 30);
 }
-/* 강사 입력 창(안내창·타이머 공용) */
+/* 강사 입력 창(안내·타이머 공용) */
 let dlgOk = null, dlgAct = null;
 function dlgOpen(html, ok, act){ $('#dbox').innerHTML = html; dlgOk = ok; dlgAct = act; $('#dlg').hidden = false; }
 const dlgOff = () => { $('#dlg').hidden = true; $('#dbox').innerHTML = ''; };
@@ -1921,44 +1848,36 @@ $('#dbox').onsubmit = e => { e.preventDefault(); if (dlgOk && dlgOk()) dlgOff();
 $('#dbox').onclick = e => { const a = e.target.dataset.a; if (!a) return; if (a === 'x') return dlgOff(); if (dlgAct && dlgAct(a)) dlgOff(); };
 $('#dlg').onclick = e => { if (e.target.id === 'dlg') dlgOff(); };
 $('#bNtc').onclick = openNtc;
-
-/* ── 큰 타이머(12-15): 강사가 필요할 때 모든 화면에 크게. state.bt = { end 끝나는 시각, sec 처음 길이 }. 5초 남으면 1초마다 삑, 끝나면 길게 ── */
-let AC = null, btMini = false, btBeep = -1, btFor = 0;
+/* 큰 타이머: 5초 남으면 1초마다 삑, 끝나면 길게 두 번 */
+let AC = null, btBeep = -1;
 const acOn = () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch(e){} };
 addEventListener('pointerdown', acOn, { passive: true }); addEventListener('keydown', acOn);
 function beep(f, d, v = .3){ if (!AC || AC.state !== 'running') return; const o = AC.createOscillator(), g = AC.createGain(), t0 = AC.currentTime;
   o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(v, t0); g.gain.exponentialRampToValueAtTime(.001, t0 + d); o.connect(g).connect(AC.destination); o.start(t0); o.stop(t0 + d + .05); }
 function drawBig(){
-  const bt = st.bt, box = $('#bigt');
-  if (!bt || !bt.end || st.solo || Date.now() - bt.end > 120e3){ box.hidden = true; return; }
-  if (btFor !== bt.end){ btFor = bt.end; btMini = false; btBeep = -1; }
-  if (btMini && bt.end - Date.now() < 5500 && bt.end - Date.now() > 4500 && btBeep !== 5) btMini = false;   // 5초 남으면 다시 크게
+  const bt = st.bt, box = $('#tbT'); box.classList.toggle('hide', !bt); drawBan(); if (!bt) return;
   const left = Math.ceil((bt.end - Date.now()) / 1000), a = Math.max(0, left);
-  box.hidden = false; box.classList.toggle('mini', btMini); box.classList.toggle('warn', left <= 10 && left > 0); box.classList.toggle('end', left <= 0);
-  $('#btNum').textContent = left <= 0 ? '시간 끝!' : `${Math.floor(a / 60)}:${String(a % 60).padStart(2, '0')}`;
-  $('#btL').textContent = left <= 0 ? '' : '남은 시간';
-  $('#btBar').style.width = Math.max(0, Math.min(100, (bt.end - Date.now()) / (bt.sec * 10))) + '%';
-  const act = IS_T ? (btMini ? '' : '<button type="button" data-a="add">+1분</button><button type="button" data-a="mini">작게</button><button type="button" class="pri" data-a="off">끝내기</button>') : (btMini ? '' : '<button type="button" data-a="mini">작게</button>');
-  if ($('#btAct').dataset.h !== act){ $('#btAct').innerHTML = act; $('#btAct').dataset.h = act; }
+  box.classList.toggle('warn', left <= 10 && left > 0); box.classList.toggle('end', left <= 0);
+  $('#tbNum').textContent = left <= 0 ? '시간 끝!' : `${Math.floor(a / 60)}:${String(a % 60).padStart(2, '0')}`;
+  $('#tbBar').style.width = Math.max(0, Math.min(100, (bt.end - Date.now()) / (bt.sec * 10))) + '%';
   if (left !== btBeep && left <= 5 && left >= 0 && Date.now() - bt.end < 2000){ btBeep = left; left > 0 ? beep(880, .14) : (beep(660, .9), setTimeout(() => beep(990, .9), 280)); }
 }
-setInterval(drawBig, 250);
-function bigMini(on){ if ($('#bigt').hidden) return; btMini = on; drawBig(); }
-$('#btAct').onclick = e => { e.stopPropagation(); const a = e.target.dataset.a; if (!a) return;
-  if (a === 'mini') bigMini(true);
-  if (a === 'add' && st.bt){ st.bt = { end: Math.max(st.bt.end, Date.now()) + 60e3, sec: st.bt.sec + 60 }; drawBig(); pushState().catch(() => {}); }
-  if (a === 'off'){ st.bt = null; drawBig(); pushState().catch(() => toast('타이머를 내리지 못했어요')); } };
-$('#bigt').onclick = e => { if (btMini) bigMini(false); };
+setInterval(() => st.bt && drawBig(), 250);
+$('#tban').onclick = e => { const a = e.target.dataset.a; if (!a) return;
+  if (a === 'noff'){ st.nt = null; drawNotice(); }
+  if (a === 'nedit') openNtc();
+  if (a === 'toff'){ st.bt = null; drawBig(); }
+  if (a === 'add' && st.bt){ st.bt = { end: Math.max(st.bt.end, Date.now()) + 60e3, sec: st.bt.sec + 60 }; btBeep = -1; drawBig(); } };
 $('#bBig').onclick = () => {
-  dlgOpen(`<h4>⏱ 모두에게 타이머 띄우기</h4><p class="dsub">모든 연수생 화면에 크게 뜨고, 5초 남으면 소리가 납니다.</p>
+  dlgOpen(`<h4>⏱ 타이머 띄우기</h4><p class="dsub">강사 화면 위쪽에 크게 뜨고, 5초 남으면 소리가 납니다(연수생 화면에는 안 뜸).</p>
     <div class="tpre">${[1, 2, 3, 5, 10].map(m => `<button type="button" data-a="m${m}">${m}분</button>`).join('')}</div>
     <label class="tmin"><input id="btIn" type="number" min="0.5" max="90" step="0.5" value="3"> 분</label>
     <div class="dact">${st.bt ? '<button type="button" data-a="off">지금 타이머 끝내기</button>' : ''}<span class="sp"></span><button type="button" data-a="x">취소</button><button type="submit" class="pri">시작</button></div>`,
     () => startBig(+$('#btIn').value),
-    a => { if (a === 'off'){ st.bt = null; drawBig(); pushState().catch(() => {}); return true; } if (a[0] === 'm') return startBig(+a.slice(1)); });
+    a => { if (a === 'off'){ st.bt = null; drawBig(); return true; } if (a[0] === 'm') return startBig(+a.slice(1)); });
 };
 function startBig(m){ if (!(m > 0)) { toast('몇 분인지 써 주세요'); return false; } const sec = Math.round(m * 60);
-  acOn(); st.bt = { end: Date.now() + sec * 1000, sec }; drawBig(); pushState().catch(() => toast('타이머를 보내지 못했어요')); return true; }
+  acOn(); btBeep = -1; st.bt = { end: Date.now() + sec * 1000, sec }; drawBig(); return true; }
 /* ── 둘레 그리기 ── */
 function drawTop(){
   drawTimer();
@@ -1973,18 +1892,15 @@ function drawTop(){
 }
 function drawFoot(){
   const s = STEPS[st.cur], v = st.status[s.id] && st.status[s.id][st.uid], showSt = inRoom() && ['step', 'board', 'help', 'guide'].includes(s.kind);
-  const pgNav = !IS_T && !st.solo && showAll() && pgs.length > 1;   // 지난 장을 다시 보는 연수생: 쪽만 넘김
   $('#foot').classList.remove('hide');
   $('#bDone').classList.toggle('hide', !showSt); $('#bHelp').classList.toggle('hide', !showSt);
   $('#bDone').classList.toggle('on', !!v && v.s === 'done'); $('#bHelp').classList.toggle('on', !!v && v.s === 'help');
   $('#bDone').textContent = v && v.s === 'done' ? '다 했어요 ✓' : '다 했어요';
   $('#bHelp').textContent = v && v.s === 'help' ? '도움 필요 ✓' : '도움 필요';
-  const navOn = IS_T || st.solo || pgNav;
+  const navOn = IS_T || st.solo;
   $('#fPrev').classList.toggle('hide', !navOn); $('#fNext').classList.toggle('hide', !navOn);
-  const lastPg = pgAt >= pgs.length - 1;
-  $('#fPrev').disabled = IS_T ? st.cur === 0 && !st.b : pgNav ? pgAt === 0 : st.cur === 0 && pgAt === 0;
-  $('#fNext').disabled = IS_T ? st.cur === N - 1 && st.b >= maxB() : pgNav ? lastPg : st.cur === N - 1 && lastPg;
-  $('#pgi').classList.toggle('hide', pgs.length < 2); $('#pgi').textContent = pgs.length > 1 ? `${pgAt + 1} / ${pgs.length}쪽` : '';
+  $('#fPrev').disabled = IS_T ? st.cur === 0 && !st.b : st.cur === 0;
+  $('#fNext').disabled = IS_T ? st.cur === N - 1 && st.b >= maxB() : st.cur === N - 1;
   $('#fMsg').classList.toggle('hide', !inRoom() || showSt);
 }
 function drawList(){
@@ -2104,7 +2020,7 @@ $('#go').onclick = async () => {
     }
   } catch(e){ jErr(e.message === 'pw' ? '비밀번호가 맞지 않아요.' : '연결하지 못했어요. 인터넷을 확인하거나 "전체 자료 보기"를 써 주세요.'); return; }
   let entered = false, first = true;
-  S.on(`rooms/${code}/state`, v => { const i = v && v.step ? idx(v.step) : 0, was = st.teach, nb = (v && +v.b) || 0; st.teach = i; st.teachB = nb; st.tm = (v && v.tm) || {}; st.nt = (v && v.nt) || null; st.bt = (v && v.bt) || null; drawTimer(); drawNotice(); drawBig();
+  S.on(`rooms/${code}/state`, v => { const i = v && v.step ? idx(v.step) : 0, was = st.teach, nb = (v && +v.b) || 0; st.teach = i; st.teachB = nb; st.tm = (v && v.tm) || {}; drawTimer();
     if (first){ first = false; st.cur = i; st.b = nb; if (entered){ IS_T ? go(i) : render(); } return; }   // 다시 들어와도 하던 장에서 이어감
     if (IS_T){ if (v && st.cur !== i){ st.cur = i; st.b = nb; render(); } else if (v && st.b !== nb){ st.b = nb; applyBuild(true); } }
     else if (st.cur === was && was === i){ if (st.b !== nb){ st.b = nb; applyBuild(true); } }   // 같은 장에서 다음 덩어리
@@ -2161,8 +2077,7 @@ addEventListener('keydown', e => {
   if (!$('#zoom').hidden){ if (e.key === 'Escape') zoomOff(); return; }
   if (e.key === 'Escape' && narrow() && document.body.classList.contains('toc-open')){ setToc(false); return; }
   if ($('#app').classList.contains('hide') || !$('#join').classList.contains('hide') || !$('#fill').hidden || /input|textarea/i.test(e.target.tagName) || e.target.isContentEditable) return;
-  if (e.key === 'Escape' && (!$('#ntc').hidden || !$('#bigt').hidden)){ ntcOff(); bigMini(true); return; }
-  if (!IS_T && !st.solo && !showAll()) return;
+  if (!IS_T && !st.solo) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown' || (IS_T && e.key === ' ')){ e.preventDefault(); fwd(1); }
   if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); fwd(-1); }
   if (IS_T && (e.key === 'n' || e.key === 'N' || e.key === 'ㅜ') && !e.metaKey && !e.ctrlKey && !e.altKey) setNote($('#pnote').classList.contains('shut'), true);
