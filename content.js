@@ -369,6 +369,7 @@ const STEPS = [
 - 따로 변환하지 않아도 index.html만 열면 바로 작동하게 (React나 빌드 없이 HTML·CSS·JavaScript로)
 - 앱 안에서 AI를 불러 쓰는 기능(API 키가 필요한 기능)은 넣지 마`,
     wait: '발췌본에서 우리 아이들에게 **꼭 필요한 약속**에 표시해 두기',
+    refsUp: true,   // 참고 사이트를 프롬프트 바로 아래(기다리는 동안 줄 다음)에
     refs: [   // 첫 시안을 기다리는 동안 강사가 열어 보여 줌(12-15)
       { t: '21st.dev', u: 'https://21st.dev', d: 'UI 부품 모음 · 부품마다 AI에게 줄 설명 복사' },
       { t: 'Uiverse', u: 'https://uiverse.io', d: '버튼·카드·토글을 HTML·CSS로 무료' },
@@ -433,15 +434,15 @@ const STEPS = [
 코드로 그리지 말고 그림 파일로 만들어 줘. 앱은 아직 고치지 마.
 
 - 순서: 왼쪽부터 주도성, 합목적성, 포용성, 안전성, 투명성
-- 배지 안 그림: 위에서 정한 설명과 약속이 〔초등학생〕에게 바로 떠오르는 물건이나 장면을 가치마다 하나씩 골라 줘. 다섯 개가 서로 헷갈리지 않게
+- 배지 안 그림: 위에서 정한 설명과 약속이 〔초등학생〕에게 바로 떠오르는 물건 하나를 가치마다 골라 줘. 장면·사람·배경은 그리지 말고 물건만 크게. 다섯 개가 서로 헷갈리지 않게
 - 그림체: 첨부한 그림을 참고해 줘(선 굵기, 색을 칠한 방식, 입체감). 그림 속 물건·글자·로고는 따라 그리지 마
-- 색: 위에서 정한 디자인 기준대로
+- 키컬러: 가치마다 색을 하나씩 정해 배지 틀과 바탕에 써 줘. 우리 앱의 디자인 기준에 어울리는 맑고 산뜻한 색으로(칙칙하거나 회색빛 도는 색 말고), 다섯 색이 서로 또렷이 구별되게
 - 모양: 배지 틀은 모두 같은 〔육각형〕, 같은 크기로 가로 한 줄
 - 칼선: 배지마다 바깥에 같은 두께의 흰 테두리를 두르고, 배지 사이는 넉넉히 띄워 줘
 - 배경: 흰 칼선이 보이게 연한 회색 한 가지 색으로. 그림자 없이
 - 그림 안에 글자와 숫자를 넣지 마
 
-그린 뒤, 가치마다 무엇을 그렸는지 한 줄씩 알려 줘.`,
+그린 뒤, 가치마다 그린 물건과 키컬러(색 이름, #색 코드)를 한 줄씩 알려 줘.`,
     wait: '**교표 파일** 찾아 두기',
     check: '그림체가 레퍼런스와 닮았나요? 흰 칼선이 고르게 둘러져 있나요? 바꾸고 싶은 그림은 말로 바꿉니다. (예: "안전성은 자물쇠로 바꿔 줘")',
     refs: [{ t: '핀터레스트', u: 'https://www.pinterest.com', d: '그림체 레퍼런스 찾기' }] },
@@ -454,6 +455,7 @@ const STEPS = [
 - 문장은 고치지 말고 그대로. 약속 끝의 출처(예: 활용 중·40쪽)는 약속 아래에 작은 회색 글씨로
 - 다짐서에는 출처 없이 약속 15개를 가치별로 모두
 - 배지: 왼쪽부터 주도성, 합목적성, 포용성, 안전성, 투명성. 흰 칼선까지 하나씩 잘라 가치별 자리에 넣고, 회색 배경은 투명하게
+- 키컬러: 배지의 가치별 색을 그 가치 화면의 강조색으로
 - 교표: 첨부한 교표를 시작 화면과 다짐서에`,
     wait: '스티커를 **어디에 붙이고 언제 쓸지** 정하기',
     extraTitle: '이어서 붙여 넣기: 스티커 만들기',
@@ -462,7 +464,9 @@ const STEPS = [
    - 위 줄: 교표, 학교명, 약속 이름, 손으로 쓸 빈칸(__학년 __반 __번 이름______)
    - 아래 줄: 배지 5개를 나란히, 배지마다 아래에 가치 이름
 2. 실천 점검용 스티커: 배지 5종을 A4 한 장에 반복해서 배치한 시트. 배지의 흰 칼선이 보이게
-인쇄 버튼을 누르면 스티커만 A4에 맞게 나오게 해 줘.`,
+스티커 화면에 버튼 두 개를 만들어 줘.
+- 인쇄: 스티커만 A4에 맞게
+- PNG로 저장: 스티커 2종을 각각 그림 파일로 내려받기(배지 그림과 글자가 화면과 똑같이)`,
     extraWait: '핀터레스트에서 마음에 드는 **만화 그림체** 찾아 두기',
     check: '약속 아래에 출처가 보이나요? 다짐서에 약속 15개가 다 있나요? 스티커 인쇄 미리보기에 스티커만 나오나요?',
     files: ['cut'] },
@@ -489,19 +493,19 @@ const STEPS = [
     styles: [
       { img: 'img/ref/c-3d.webp', en: '3D Animated Film', ko: '3D 애니메이션 영화풍', kw: ['둥근 얼굴', '크고 또렷한 눈', '따뜻한 빛'], q: ['3D animated movie character', 'stylized 3D kid character'],
         p: '3D 애니메이션 영화풍 (stylized 3D animated feature film look, rounded faces, big expressive eyes, smooth textures, soft warm lighting)' },
-      { img: 'img/ref/c-webtoon.webp', en: 'Korean Webtoon', ko: '한국 웹툰', kw: ['깔끔한 선', '단순한 명암', '또렷한 표정'], q: ['korean webtoon style', 'webtoon school character'],
+      { img: 'img/ref/c-webtoon.webp', en: 'Korean Webtoon', ko: '한국 웹툰', kw: ['깔끔한 선', '단순한 명암', '또렷한 표정'], q: ['korean webtoon style', 'webtoon character design'],
         p: '한국 웹툰풍 (Korean webtoon style, clean thin line art, flat colors with simple cel shading, expressive faces)' },
-      { img: 'img/ref/c-live.webp', en: 'Cinematic Photo', ko: '실사 영화', kw: ['진짜 사진 같은', '얕은 초점', '영화 조명'], q: ['cinematic classroom photography', 'korean school film still'],
+      { img: 'img/ref/c-live.webp', en: 'Cinematic Photo', ko: '실사 영화', kw: ['진짜 사진 같은', '얕은 초점', '영화 조명'], q: ['cinematic film still', 'cinematic portrait lighting'],
         p: '실사 영화 장면 (photorealistic cinematic still, natural skin texture, shallow depth of field, soft window light, fictional person)' },
-      { img: 'img/ref/c-clay.webp', en: 'Clay Stop-motion', ko: '점토 인형극', kw: ['손자국 난 점토', '작은 세트장', '동글동글'], q: ['claymation character', 'clay stop motion classroom'],
+      { img: 'img/ref/c-clay.webp', en: 'Clay Stop-motion', ko: '점토 인형극', kw: ['손자국 난 점토', '작은 세트장', '동글동글'], q: ['claymation character', 'clay stop motion'],
         p: '점토 스톱모션풍 (claymation stop-motion look, handmade clay characters with subtle fingerprints, miniature classroom set, soft studio light)' },
       { img: 'img/ref/c-book.webp', en: 'Picture Book', ko: '그림책 수채화', by: 'Jane Massey', kw: ['번지는 물감', '종이 질감', '포근한 색'], q: ["children's book watercolor illustration", 'storybook illustration kids'],
         p: '그림책 수채화풍 (children\'s picture book watercolor, soft paint bleeds, visible paper texture, cozy pastel colors)' },
-      { img: 'img/ref/c-retro.webp', en: 'Retro Cel Animation', ko: '추억의 TV 만화', kw: ['90년대 느낌', '진한 외곽선', '빛바랜 색'], q: ['90s anime aesthetic', 'retro cel animation classroom'],
+      { img: 'img/ref/c-retro.webp', en: 'Retro Cel Animation', ko: '추억의 TV 만화', kw: ['90년대 느낌', '진한 외곽선', '빛바랜 색'], q: ['90s anime aesthetic', '2d animation style'],
         p: '90년대 TV 만화풍 (1990s cel animation look, bold outlines, slightly faded colors, light film grain)' },
       { img: 'img/ref/c-doodle.webp', en: 'Doodle Comic', ko: '낙서풍 일상툰', kw: ['삐뚤빼뚤한 선', '점 눈', '색은 조금만'], q: ['cute doodle comic', 'simple daily life comic character'],
         p: '낙서풍 일상툰 (simple hand-drawn doodle comic, wobbly black lines, dot eyes, white background with one or two accent colors)' },
-      { img: 'img/ref/c-pixel.webp', en: 'Pixel Art', ko: '픽셀 아트', kw: ['네모난 점', '옛날 게임 느낌', '정해진 색 몇 개'], q: ['pixel art character', 'cozy pixel art room'],
+      { img: 'img/ref/c-pixel.webp', en: 'Pixel Art', ko: '픽셀 아트', kw: ['네모난 점', '옛날 게임 느낌', '정해진 색 몇 개'], q: ['pixel art character', 'pixel art illustration'],
         p: '픽셀 아트풍 (cozy 16-bit pixel art, crisp square pixels, limited warm color palette, dark outlines, cute big-headed characters)' },
     ],
     say: { stylesTip: { h: '"○○ 스타일" 대신 **특징**으로', b: ['회사·작가 이름 없이 **선 · 색 · 빛 · 얼굴**을 말하면 됩니다'] },
