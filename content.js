@@ -364,8 +364,17 @@ const STEPS = [
 - 따로 변환하지 않아도 index.html만 열면 바로 작동하게 (React나 빌드 없이 HTML·CSS·JavaScript로)
 - 앱 안에서 AI를 불러 쓰는 기능(API 키가 필요한 기능)은 넣지 마`,
     wait: '발췌본에서 우리 아이들에게 **꼭 필요한 약속**에 표시해 두기',
+    /* 12-15 강사: 지도·우주처럼 큰 배경이 있는 콘셉트는 코드로 그린 배경이 어설퍼서 그림으로 다시 그림 → 첫 화면이 나오자마자(선택) */
+    extraTitle: '배경이 어설프면 이어서 (선택)',
+    extra: `지금 첫 화면의 〔탐험 지도〕 배경을 그림 파일로 새로 그려서 바꿔 줘. 다른 기능과 디자인은 그대로 둬.
+- 그림체: 우리 앱의 디자인 기준과 같은 느낌으로. 첨부한 레퍼런스 그림이 있으면 그 느낌도 참고
+- 가로로 넓게(16:9). 중요한 것은 가운데에 모으고, 가장자리는 화면에 따라 잘려도 괜찮게
+- 가치 5개가 들어갈 자리 5곳을 서로 떨어지게 비워 두고, 가치 버튼을 그 자리에 맞춰 옮겨 줘
+- 그림 안에 글자·숫자·버튼은 그리지 마. 버튼과 글자가 잘 보이게 너무 복잡하지 않게`,
     refsUp: true,   // 참고 사이트를 프롬프트 바로 아래(기다리는 동안 줄 다음)에
-    refs: [   // 첫 시안을 기다리는 동안 강사가 열어 보여 줌(12-15)
+    refs: [   // 첫 시안을 기다리는 동안 강사가 열어 보여 줌(12-15). 앞 둘은 배경 그림 레퍼런스 검색
+      { t: '배경 레퍼런스: game level map', u: 'https://www.pinterest.com/search/pins/?q=game%20level%20map%20design', d: '지도·길 따라가기 콘셉트' },
+      { t: '배경 레퍼런스: game world background', u: 'https://www.pinterest.com/search/pins/?q=game%20world%20background%20illustration', d: '우주·섬·마을 등 다른 콘셉트' },
       { t: '21st.dev', u: 'https://21st.dev', d: 'UI 부품 모음 · 부품마다 AI에게 줄 설명 복사' },
       { t: 'Uiverse', u: 'https://uiverse.io', d: '버튼·카드·토글을 HTML·CSS로 무료' },
     ],
@@ -403,23 +412,35 @@ const STEPS = [
        그림은 강사가 모은 참고용 캡처(shots/badge)를 작게 줄인 것 */
     stylesTitle: '레퍼런스에서 그림체 고르기',
     stylesSrc: { t: '핀터레스트', u: 'https://www.pinterest.com' },
+    stylesFill: '세미 플랫: 납작한 색면에 두 톤 명암, 왼쪽 위 반사광, 두툼한 이중 테두리',   // 12-15: 카드의 '이 그림체로'가 이 빈칸에 생김새를 구체적으로(빛 방향·두 톤 명암·반사광·테두리) 넣음
     stylesHow: true,   // 레퍼런스 노하우 칸 오른쪽에 캡처 단축키
     styles: [
-      { img: 'img/ref/flat.webp', en: 'Flat Vector', ko: '플랫 벡터', kw: ['납작한 색면', '그림자 없음', '단순한 도형'], q: ['flat vector badge design', 'achievement badge design'] },
-      { img: 'img/ref/outline.webp', en: 'Bold Outline', ko: '굵은 외곽선', kw: ['굵고 진한 테두리', '색 3~4개만', '와펜 느낌'], q: ['bold outline badge design', 'retro emblem badge design'] },
-      { img: 'img/ref/line.webp', en: 'Line Art', ko: '선 그림', kw: ['같은 굵기의 선', '차분한 색', '아래 이름 띠'], q: ['line art badge design', 'scout merit badge design'] },
-      { img: 'img/ref/round.webp', en: 'Reward Sticker', ko: '칭찬 스티커', kw: ['동그란 틀', '파스텔 색', '귀여운 그림 하나'], q: ['kids reward sticker design', 'pastel sticker design'] },
-      { img: 'img/ref/enamel.webp', en: 'Enamel Pin', ko: '에나멜 핀', kw: ['금색 금속 테두리', '색이 번지는 면', '반짝임'], q: ['enamel pin design', 'gold enamel pin design'] },
-      { img: 'img/ref/metal.webp', en: 'Metallic Emblem', ko: '금속 엠블럼', kw: ['어두운 바탕', '금속 테두리', '게임 등급 배지'], q: ['game level badge design', 'metallic emblem badge design'] },
-      { img: 'img/ref/soft3d.webp', en: 'Soft 3D', ko: '말랑한 3D', kw: ['둥글둥글한 입체', '매끈한 빛', '장난감 느낌'], q: ['soft 3D badge design', '3D clay icon design'] },
-      { img: 'img/ref/item3d.webp', en: '3D Collectible', ko: '3D 수집 아이템', kw: ['실물 같은 재질', '스티커 잔뜩', '모으고 싶은 물건'], q: ['3D collectible icon design', '3D object sticker design'] },
+      { img: 'img/ref/flat.webp', en: 'Semi-flat', ko: '세미 플랫', kw: ['두 톤 명암', '왼쪽 위 반사광', '두툼한 이중 테두리'], q: ['semi flat icon design', 'flat badge with shading design'],
+        p: '세미 플랫: 납작한 색면에 두 톤 명암, 왼쪽 위 반사광, 두툼한 이중 테두리 (semi-flat vector badge, light from the top-left, two-tone cel shading with one darker shade on the lower-right of each shape, a curved white highlight along the top-left rim, thick double border, a darker lower edge so it looks raised, no gradients)' },
+      { img: 'img/ref/outline.webp', en: 'Bold Outline', ko: '굵은 외곽선', kw: ['굵고 진한 테두리', '두 톤 명암', '왼쪽 위 반사광'], q: ['bold outline badge design', 'retro emblem badge design'],
+        p: '굵은 외곽선: 굵고 진한 테두리, 두 톤 명암, 왼쪽 위 반사광 (bold outline emblem badge, thick dark outlines, limited 4-5 color palette, light from the top-left, two-tone cel shading with a darker shade on the lower-right of each shape, a white highlight line and small sparkle dots on the top-left, slightly raised rim with a darker lower edge)' },
+      { img: 'img/ref/round.webp', en: 'Reward Sticker', ko: '칭찬 스티커', kw: ['동그란 틀', '파스텔 색', '귀여운 그림 하나'], q: ['kids reward sticker design', 'pastel sticker design'],
+        p: '칭찬 스티커: 동그란 틀, 파스텔 색, 가운데 귀여운 그림 하나 (cute kids reward sticker, round frame with a thin inner ring, soft pastel colors, one big cute icon in the center, gentle shading, tiny sparkles around)' },
+      { img: 'img/ref/enamel.webp', en: 'Enamel Pin', ko: '에나멜 핀', kw: ['금색 금속 테두리', '색이 번지는 면', '반짝임'], q: ['enamel pin design', 'gold enamel pin design'],
+        p: '에나멜 핀: 금색 금속선이 칸을 나누고, 칸마다 반들반들한 색 (hard enamel pin, thin raised gold metal lines separating glossy color fills, a white reflection streak on the top-left, polished metallic edge)' },
+      { img: 'img/ref/holo.webp', en: 'Holographic Sticker', ko: '홀로그램 스티커', kw: ['무지갯빛 반짝임', '보는 각도마다 다른 색', '톱니·동그라미 틀'], q: ['holographic sticker design', 'holo foil sticker design'],
+        p: '홀로그램 스티커: 무지갯빛 반짝임, 톱니·동그라미 틀 (holographic foil sticker, iridescent rainbow sheen shifting across the surface, scalloped or round die-cut edge, one simple bold icon in the center)' },
+      { img: 'img/ref/patch.webp', en: 'Embroidered Patch', ko: '자수 와펜', kw: ['실 결이 보이는 면', '굵은 테두리 바느질', '천 위에 도톰하게'], q: ['embroidered patch design', 'iron on patch design'],
+        p: '자수 와펜: 실 결이 보이는 면, 굵은 테두리 바느질, 도톰한 천 (embroidered fabric patch, visible satin-stitch thread texture, thick merrowed border stitch, slightly puffy raised look, matte fabric colors)' },
+      { img: 'img/ref/metal.webp', en: 'Metallic Emblem', ko: '금속 엠블럼', kw: ['어두운 바탕', '금속 테두리', '게임 등급 배지'], q: ['game level badge design', 'metallic emblem badge design'],
+        p: '금속 엠블럼: 어두운 바탕, 반짝이는 금속 테두리, 게임 등급 배지 (metallic game rank emblem, dark background plate, polished beveled metal frame, glowing accent color, strong rim light)' },
+      { img: 'img/ref/soft3d.webp', en: 'Soft 3D', ko: '말랑한 3D', kw: ['둥글둥글한 입체', '매끈한 빛', '장난감 느낌'], q: ['soft 3D badge design', '3D clay icon design'],
+        p: '말랑한 3D: 부풀어 오른 점토 같은 입체, 파스텔 색, 위에서 오는 부드러운 빛 (soft 3D clay-like badge, puffy rounded shapes, matte pastel colors, soft light from the top, gentle shading at the bottom edge)' },
+      { img: 'img/ref/item3d.webp', en: '3D Collectible', ko: '3D 수집 아이템', kw: ['실물 같은 재질', '스티커 잔뜩', '모으고 싶은 물건'], q: ['3D collectible icon design', '3D object sticker design'],
+        p: '3D 수집 아이템: 실물 같은 재질, 장난감처럼 통통한 비율 (3D collectible game item icon, realistic glossy materials, chunky toy-like proportions, studio lighting, soft reflections)' },
     ],
     promptTitle: '캡처한 그림을 첨부하고, 프롬프트를 {w}에 붙여 넣기',
     say: {
       stylesTip: { kn: 3, first: true, h: '**레퍼런스**부터 찾는다', b: ['"귀엽게", "세련되게"는 AI도 모릅니다. **닮고 싶은 그림 한 장**을 보여 줍니다'] },
       promptTip: { h: '글자는 그림에 넣지 않습니다', b: ['그림 생성에 글자를 시키면 **깨집니다**. 글자는 **코드로** 넣습니다'] } },
     notes: ['노하우 ③: 그림체를 말로 설명하려 애쓰지 말고, 닮고 싶은 그림 한 장을 캡처해 첨부. 예시 칸에서 골라도 되고, 검색어를 복사해 핀터레스트에서 더 찾아도 됨',
-      '예시 칸의 **그림을 누르면 크게** 보임 → 그 상태로 캡처. 칸 아래 낱말(납작한 색면, 굵은 테두리 등)은 "내 요청 더하기"에 그대로 써도 됨',
+      '예시 칸의 **그림을 누르면 크게** 보임 → 그 상태로 캡처. **"이 그림체로"**를 누르면 생김새(빛 방향, 두 톤 명암, 반사광, 테두리)를 구체적으로 적은 한 줄이 프롬프트 초록 칸에 들어감 → 캡처와 함께 보내면 결과가 고르게 나옴',
+      '"하이라이트 넣어 줘"만으로는 입체감이 안 생김: 빛이 **어디서** 오는지, **어느 면이** 어두운지, 반사광이 **어떤 모양**인지까지 정해 줘야 함',
       '레퍼런스에는 글자가 있어도 우리 배지는 **글자 없이**. 따라 그리는 것은 그림체뿐, 그림 속 물건·글자·로고는 아님',
       '배지 안 그림은 AI가 가치마다 하나씩 고름. 마음에 안 들면 "포용성은 손을 잡은 두 사람으로 바꿔 줘"처럼 말로',
       '그림 속 글자·숫자는 깨지거나 엉뚱한 글자가 됨 → 가치 이름은 앱이 글자로 붙임', '흰 칼선이 고르게 둘러졌는지 확인',
@@ -430,7 +451,7 @@ const STEPS = [
 
 - 순서: 왼쪽부터 주도성, 합목적성, 포용성, 안전성, 투명성
 - 배지 안 그림: 위에서 정한 설명과 약속이 〔초등학생〕에게 바로 떠오르는 물건 하나를 가치마다 골라 줘. 장면·사람·배경은 그리지 말고 물건만 크게. 다섯 개가 서로 헷갈리지 않게
-- 그림체: 첨부한 그림을 참고해 줘(선 굵기, 색을 칠한 방식, 입체감). 그림 속 물건·글자·로고는 따라 그리지 마
+- 그림체: 〔세미 플랫: 납작한 색면에 두 톤 명암, 왼쪽 위 반사광, 두툼한 이중 테두리〕. 첨부한 그림의 선 굵기, 색을 칠한 방식, 입체감도 참고하되 그림 속 물건·글자·로고는 따라 그리지 마
 - 키컬러: 가치마다 색을 하나씩 정해 배지 틀과 바탕에 써 줘. 우리 앱의 디자인 기준에 어울리는 맑고 산뜻한 색으로(칙칙하거나 회색빛 도는 색 말고), 다섯 색이 서로 또렷이 구별되게
 - 모양: 배지 틀은 모두 같은 〔육각형〕, 같은 크기로 가로 한 줄
 - 칼선: 배지마다 바깥에 같은 두께의 흰 테두리를 두르고, 배지 사이는 넉넉히 띄워 줘
@@ -493,7 +514,7 @@ const STEPS = [
       { img: 'img/ref/c-live.webp', en: 'Cinematic Photo', ko: '실사 영화', kw: ['진짜 사진 같은', '얕은 초점', '영화 조명'], q: ['cinematic film still', 'cinematic portrait lighting'],
         p: '실사 영화 장면 (photorealistic cinematic still, natural skin texture, shallow depth of field, soft window light, fictional person)' },
       { img: 'img/ref/c-clay.webp', en: 'Clay Stop-motion', ko: '점토 인형극', kw: ['손자국 난 점토', '작은 세트장', '동글동글'], q: ['claymation character', 'clay stop motion'],
-        p: '점토 스톱모션풍 (claymation stop-motion look, handmade clay characters with subtle fingerprints, miniature classroom set, soft studio light)' },
+        p: '점토 스톱모션풍 (claymation stop-motion look, handmade clay characters with subtle fingerprints, miniature handmade set, soft studio light)' },
       { img: 'img/ref/c-book.webp', en: 'Picture Book', ko: '그림책 수채화', by: 'Jane Massey', kw: ['번지는 물감', '종이 질감', '포근한 색'], q: ["children's book watercolor illustration", 'storybook illustration kids'],
         p: '그림책 수채화풍 (children\'s picture book watercolor, soft paint bleeds, visible paper texture, cozy pastel colors)' },
       { img: 'img/ref/c-retro.webp', en: 'Retro Cel Animation', ko: '추억의 TV 만화', kw: ['90년대 느낌', '진한 외곽선', '빛바랜 색'], q: ['90s anime aesthetic', '2d animation style'],
