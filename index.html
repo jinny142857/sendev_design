@@ -344,6 +344,7 @@ body.teacher .know li{font-size:19.5px}
 .tnum{width:38px;height:38px;border-radius:50%;background:var(--glass3);border:1.5px solid var(--line2);color:var(--ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:17px;box-shadow:var(--sh2)}
 .tmain h3{font-family:var(--display);font-size:21px;line-height:38px;letter-spacing:-.02em;font-weight:700;border-radius:8px;display:inline-block;padding:0 6px;margin-left:-6px}
 .tmain h3 small{font-family:var(--font);font-size:14px;font-weight:600;color:var(--sub);margin-left:6px}
+.tmain h3 .psub{display:block;margin:-4px 0 4px;line-height:1.5}
 .tmain h3 em{font-style:normal}
 .tmain h3 em.w-chat{color:var(--chat)}.tmain h3 em.w-build{color:var(--build)}.tmain h3 em.w-git{color:var(--git)}
 .tb{margin-top:10px}
@@ -444,10 +445,14 @@ body.teacher .pbox pre{font-size:17px}
 .pbox pre .ln{display:block;border-radius:6px;padding:0 6px;margin:0 -6px;min-height:1.8em}
 .blank{background:rgba(123,224,195,.14);color:var(--blank);border-radius:5px;padding:1px 1px;font-weight:600}
 .stys{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
-.stybox:not(.showq) .stq{display:none}   /* 카드 다이어트(12-15): 검색어는 '더 찾아보기'를 눌렀을 때만 */
-.stybox.showq .stys{grid-template-columns:repeat(auto-fill,minmax(212px,1fr))}
-.stqt{display:inline-flex;align-items:center;gap:6px;margin:10px 2px 0;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;color:var(--sub);background:var(--glass3);border:1px solid var(--line);cursor:pointer}
-.stqt:hover{background:var(--soft)}
+.stq{display:flex;flex-direction:column;gap:5px;margin:2px 0 4px;padding:0}   /* 레퍼런스 검색어: 누르면 핀터레스트(12-16 다시 보이게) */
+.stq a{display:flex;align-items:flex-start;gap:6px;padding:6px 9px;border-radius:9px;font-size:12.5px;font-weight:700;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--glass3);border:1px solid var(--line);overflow-wrap:anywhere}
+.stq a:hover{border-color:#C8232C;color:#C8232C}
+.stq a svg,.sfind svg{flex:none;width:14px;height:14px;margin-top:1px;color:#C8232C}
+.sth{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.sfind{flex:none;display:grid;place-items:center;width:34px;height:34px;margin-top:-10px;border-radius:50%;background:var(--glass3);border:1px solid rgba(200,35,44,.32)}
+.sfind svg{width:17px;height:17px;margin:0}
+.sfind:hover{background:rgba(200,35,44,.09)}
 #bDone,.side .num.d,.side .bar,.ti .tc.d{display:none!important}   /* '다 했어요'는 뺌(12-15 강사: 진행하며 확인할 수 없음). 도움 필요만 남김 */
 .stys+.stys{margin-top:14px}
 .stsrc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px;border-radius:16px;border:1.5px dashed var(--line2);text-align:center;color:var(--mute);font-size:13px;font-weight:600}
@@ -462,13 +467,9 @@ body.teacher .pbox pre{font-size:17px}
 .sty h4 small{margin-left:6px;font-family:inherit;font-size:11.5px;font-weight:600;letter-spacing:0;color:var(--mute)}
 .stkw{display:flex;flex-wrap:wrap;gap:5px;margin:0}
 .stkw i{font-style:normal;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:7px;background:var(--soft);color:var(--sub)}
-.stq{display:grid;gap:5px;margin:3px 0 0;padding:8px 0 0;list-style:none;border-top:1px dashed var(--line2)}
-.stq li{display:flex;align-items:center;gap:5px;min-width:0}
-.stq code{flex:1;min-width:0;font-family:inherit;font-size:13px;font-weight:600;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
-.stq .qcp,.stq a,.mvp .qcp{flex:none;padding:3px 8px;border-radius:8px;font-size:12px;font-weight:800;white-space:nowrap;background:var(--glass3);border:1px solid var(--line);color:var(--sub);text-decoration:none}
-.stq a{color:#C8232C;border-color:rgba(200,35,44,.28)}
-.stq .qcp:hover,.stq a:hover,.mvp .qcp:hover{background:var(--soft)}
-.stq .qcp.done,.mvp .qcp.done{background:var(--build);color:#fff;border-color:transparent}
+.mvp .qcp{flex:none;padding:3px 8px;border-radius:8px;font-size:12px;font-weight:800;white-space:nowrap;background:var(--glass3);border:1px solid var(--line);color:var(--sub);text-decoration:none}
+.mvp .qcp:hover{background:var(--soft)}
+.mvp .qcp.done{background:var(--build);color:#fff;border-color:transparent}
 .styb{flex:1;display:flex;flex-direction:column}
 .spick{margin-top:auto;padding:9px 12px;border-radius:11px;font-size:14px;font-weight:800;color:var(--pri);background:color-mix(in srgb,var(--pri) 9%,transparent);border:1px solid color-mix(in srgb,var(--pri) 25%,transparent)}
 .spick:hover{background:color-mix(in srgb,var(--pri) 16%,transparent)}
@@ -490,6 +491,11 @@ body.teacher .pbox pre{font-size:17px}
 .mvbar button{padding:8px 14px;border-radius:11px;font:800 13.5px/1.2 var(--font);border:1.5px solid var(--line2);background:#fff;color:var(--sub);cursor:pointer}
 .mvbar.on .mvcp{background:var(--pri);border-color:var(--pri);color:#fff}
 .mvbar:not(.on) .mvclr{display:none}
+.mvask{padding:16px 18px;border-radius:16px;background:var(--glass3);border:1.5px solid color-mix(in srgb,var(--pri) 38%,var(--line))}
+.mvask>b{font-size:17px;font-weight:800}
+.mvask .mvp{margin-top:12px;padding-top:12px;align-items:center;font-size:16px;font-weight:600}
+.mvg{margin:18px 2px 10px;font-size:15px;font-weight:800}
+.mvg small{margin-left:8px;font-size:13px;font-weight:600;color:var(--sub)}
 .mvc.pick{outline:2.5px solid var(--pri);outline-offset:-1px}
 .mvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
 .mvc{display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:var(--glass3);border:1px solid var(--line)}
@@ -595,6 +601,15 @@ body.teacher .pbox pre{font-size:17px}
 .shot img{max-width:100%;border-radius:16px;border:1px solid var(--line);display:block;box-shadow:var(--sh2)}
 
 /* 설명 장 */
+.nxt{margin-top:26px;padding:22px 24px 24px;border-radius:20px;border:1.5px solid color-mix(in srgb,var(--pri) 38%,var(--line));background:var(--glass3)}
+.nxt h3{margin:0 0 4px;font-family:var(--display);font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--pri)}
+.nxi{padding:14px 6px;border-radius:10px}
+.nxi+.nxi{border-top:1px dashed var(--line2)}
+.nxt-t{font-size:18px;font-weight:800}
+.nxf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:9px 0 0}
+.nxf span{padding:4px 11px;border-radius:999px;background:var(--soft);font-size:15px;font-weight:700}
+.nxf i{font-style:normal;color:var(--mute);font-weight:700}
+.nxb{margin:8px 0 0;font-size:16px;line-height:1.55;color:var(--sub)}
 .pts{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:p}
 .pts li{counter-increment:p;display:flex;gap:16px;align-items:baseline;padding:17px 20px;border:1px solid var(--line);background:var(--glass2);border-radius:18px;font-size:19px;line-height:1.45;transition:transform .2s}
 .pts li::before{content:counter(p,decimal-leading-zero);flex:none;font-family:var(--display);font-weight:800;color:var(--pri);font-size:15px}
@@ -1454,9 +1469,11 @@ function demoHtml(s){
       <button type="button" class="dmre">↻ 처음부터</button><a class="dmgo" href="${esc(s.src)}" target="_blank" rel="noopener">새 창 ↗</a></div>
       <iframe class="dmf" src="${esc(s.src)}" title="${esc(s.title)}" allow="autoplay"></iframe></div>`;
 }
+/* 마지막 장의 '내일부터' 칸: [{ t 제목, flow [화살표로 잇는 말], b [줄] }] */
+const nextHtml = x => !x ? '' : `<section class="nxt"><h3>${esc(x.h)}</h3>${x.items.map((it, i) => `<div class="nxi" data-mk="nx${i}"><b class="nxt-t">${esc(it.t)}</b>${it.flow ? `<p class="nxf">${it.flow.map(f => `<span>${esc(f)}</span>`).join('<i>→</i>')}</p>` : ''}${(it.b || []).map(l => `<p class="nxb">${inline(l)}</p>`).join('')}</div>`).join('')}</section>`;
 function talkHtml(s){
   const files = filesOf(s);
-  return `<div class="kick"><span class="stg">${sessName(s.session)}</span></div><h2>${esc(s.title)}</h2>${s.lead ? `<p class="lead">${esc(s.lead)}</p>` : ''}${knowHtml(s)}${s.points ? ptsHtml(s.points) : ''}${refsHtml(s)}${optHtml(files)}`;
+  return `<div class="kick"><span class="stg">${sessName(s.session)}</span></div><h2>${esc(s.title)}</h2>${s.lead ? `<p class="lead">${esc(s.lead)}</p>` : ''}${knowHtml(s)}${s.points ? ptsHtml(s.points) : ''}${nextHtml(s.next)}${refsHtml(s)}${optHtml(files)}`;
 }
 /* 왜 웹 서약서인가 */
 /* 오늘 만들 것: 산출물 세 가지를 그림으로. 그림을 누르면 크게 */
@@ -1500,7 +1517,7 @@ function whyHtml(s){
     <div class="wsrc" data-mk="ws"><span class="wsl"><small>${esc(s.srcLead || '')}</small><b>${esc(s.src || '')}</b></span></div>`;
 }
 /* 이어서 붙여 넣는 프롬프트: extra가 글 하나면 [{ t: extraTitle, p: extra, w: extraWait }], 여러 개면 [{ t 제목, p 프롬프트, w 기다리는 동안 }] */
-const xtras = s => s.extra == null ? [] : Array.isArray(s.extra) ? s.extra : [{ t: s.extraTitle, p: s.extra, w: s.extraWait }];
+const xtras = s => s.extra == null ? [] : Array.isArray(s.extra) ? s.extra : [{ t: s.extraTitle, sub: s.extraSub, p: s.extra, w: s.extraWait }];
 const waitHtml = () => '';   // ⏳ 기다리는 동안은 화면에서 빼고 강사 발표자 노트로 옮김(12-15, drawNotes)
 const pno = (sid, i) => { const s = STEPS.find(x => x.id === sid) || {}, n = String(s.no || '').replace(/^P/, '').replace(/^(\d)(?!\d)/, '0$1'); return 'PROMPT ' + n + (xtras(s).length ? '-' + (+i + 1) : ''); };
 const pbox = (t, txt, i, sid) => { const k = sid + ':' + i, src = txt.split('\n');
@@ -1512,14 +1529,14 @@ const sayHtml = (x, cls, label) => { if (!x) return ''; const b = [].concat(x.b 
   return `<div class="${cls}" data-mk="${cls}${label}">${cls === 'tipc' ? '<span class="tipl" aria-label="팁"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2Zm-2.5 18h5a.5.5 0 0 1 .5.5 1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 20.5a.5.5 0 0 1 .5-.5Z"/></svg></span>' : ''}${x.h ? `<b class="sayh">${inline(x.h)}</b>` : ''}${b.map(t => `<p>${inline(t)}</p>`).join('')}${x.chips ? `<span class="saych">${x.chips.map(c => `<span>${esc(c)}</span>`).join('')}</span>` : ''}</div>`; };
 /* 그림체 예시(레퍼런스): 그림(누르면 크게) + 이름 + 설명하는 말 + 검색어(복사, 핀터레스트로) */
 const PIN = q => 'https://www.pinterest.com/search/pins/?q=' + encodeURIComponent(q);
+const LENS = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
 const styleCard = (s, x, i) => `<article class="sty" data-mk="st${i}">
   ${x.img ? `<img src="${esc(x.img)}" alt="${esc(x.ko)} 예시" loading="lazy" data-z="${esc(x.img)}">` : ''}
-  <div class="styb"><span class="sten">${esc(x.en)}</span><h4>${esc(x.ko)}${x.by ? `<small>그림 ${esc(x.by)}</small>` : ''}</h4>
+  <div class="styb"><span class="sten">${esc(x.en)}</span><div class="sth"><h4>${esc(x.ko)}${x.by ? `<small>그림 ${esc(x.by)}</small>` : ''}</h4>${s.stylesLens ? `<a class="sfind" href="${PIN(x.q[0])}" target="_blank" rel="noopener" title="핀터레스트에서 '${esc(x.q[0])}' 찾기" aria-label="${esc(x.ko)} 더 찾아보기">${LENS}</a>` : ''}</div>
   <p class="stkw">${x.kw.map(k => `<i>${esc(k)}</i>`).join('')}</p>
-  <ul class="stq">${x.q.map(q => `<li><code>${esc(q)}</code><button class="qcp" data-q="${esc(q)}" title="검색어 복사">복사</button><a href="${PIN(q)}" target="_blank" rel="noopener" title="핀터레스트에서 찾기">찾기 ↗</a></li>`).join('')}</ul>${x.p && s.stylesFill ? `<button class="spick" data-p="${esc(x.p)}" data-f="${esc(s.stylesFill)}">${esc(s.stylesPick || '이 그림체로')}</button>` : ''}</div></article>`;
+  ${s.stylesLens ? '' : `<div class="stq">${x.q.map(q => `<a href="${PIN(q)}" target="_blank" rel="noopener" title="핀터레스트에서 찾기">${LENS}<span>${esc(q)}</span></a>`).join('')}</div>`}${x.p && s.stylesFill ? `<button class="spick" data-p="${esc(x.p)}" data-f="${esc(s.stylesFill)}">${esc(s.stylesPick || '이 그림체로')}</button>` : ''}</div></article>`;
 /* 그림 있는 칸과 없는 칸은 줄을 나눔(높이가 달라 빈자리가 생기지 않게) */
 const stylesHtml = s => '<div class="stybox">' + [true, false].map(has => { const c = s.styles.map((x, i) => !!x.img === has ? styleCard(s, x, i) : '').join('') + (has && s.stylesSrc ? `<aside class="stsrc"><span>이미지 출처</span><a href="${esc(s.stylesSrc.u)}" target="_blank" rel="noopener">${esc(s.stylesSrc.t)} ↗</a>${s.stylesSrc.s ? `<small>${esc(s.stylesSrc.s)}</small>` : ''}</aside>` : ''); return c ? `<div class="stys">${c}</div>` : ''; }).join('') + `
-  <button class="stqt" type="button">🔍 검색어로 더 찾아보기</button>
   <p class="styn">${esc(s.stylesNote || '참고용 예시 · 그림의 저작권은 각 원작자에게 있습니다')}</p></div>`;
 /* 움직임 예시 칸: 칸마다 실제로 움직이는 작은 장면 + 쓰는 곳 + 복사할 한 줄 */
 const MV = {
@@ -1537,12 +1554,17 @@ const MV = {
   pulse: '<i>다음 →</i>',
 };
 const mvHas = (k, p) => (adds[k] || '').split('\n').map(x => x.trim()).includes(p);
-const mvBar = to => `<div class="mvbar" data-t="${esc(to)}"><span class="mvn"></span><button type="button" class="mvcp">고른 것 모두 복사</button><button type="button" class="mvclr">모두 빼기</button></div>`;
-const motionsHtml = to => (typeof to === 'string' ? mvBar(to) : '') + `<div class="mvs">${(typeof MOTIONS === 'undefined' ? [] : MOTIONS).map((x, i) => `<article class="mvc" data-mk="mv${i}">
+const MVEND = ' 다른 기능과 디자인은 그대로 둬.';
+const mvCard = (x, i, to) => { const on = to && mvHas(to, x.p);
+  return `<article class="mvc${on ? ' pick' : ''}" data-mk="mv${i}">
   <div class="mv mv-${x.k}" aria-hidden="true">${MV[x.k] || ''}</div>
-  <div class="mvb"><span class="sten">${esc(x.en)}</span><h4>${esc(x.ko)}</h4><p class="mvu">쓰는 곳 · ${esc(x.use)}</p>
-  <p class="mvp"><span>${esc(x.p)}</span><button class="qcp" data-q="${esc(x.p)}" data-msg="한 줄을 복사했어요" title="한 줄 복사">복사</button></p>
-  ${typeof to === 'string' ? `<button class="mvadd${mvHas(to, x.p) ? ' on' : ''}" data-t="${esc(to)}" data-p="${esc(x.p)}">${mvHas(to, x.p) ? '✓ ' : '＋ '}${esc(to.split(':')[0].toUpperCase())}에 더하기</button>` : ''}</div></article>`).join('')}</div>`;
+  <div class="mvb"><span class="sten">${esc(x.en)}</span><h4>${esc(x.ko)}</h4>${to ? `<p class="mvu">쓰는 곳 · ${esc(x.use)}</p>
+  <button class="mvadd${on ? ' on' : ''}" data-t="${esc(to)}" data-p="${esc(x.p)}">${on ? '✓ ' : '＋ '}P10에 더하기</button>`
+  : `<p class="mvp"><span>${esc(x.p)}</span><button class="qcp" data-q="${esc(x.p + '.' + MVEND)}" data-msg="복사했어요. AI Studio 채팅창에 붙여 넣으세요" title="요청 복사">복사</button></p>`}</div></article>`; };
+const motionsHtml = (to, ask) => { const all = MOTIONS.map((x, i) => [x, i]), grid = l => `<div class="mvs">${l.map(([x, i]) => mvCard(x, i, typeof to === 'string' ? to : '')).join('')}</div>`;
+  if (typeof to === 'string') return `<div class="mvbar" data-t="${esc(to)}"><span class="mvn"></span><button type="button" class="mvcp">고른 것 모두 복사</button><button type="button" class="mvclr">모두 빼기</button></div>` + grid(all);
+  return (ask ? `<div class="mvask" data-mk="mvask"><b>${esc(ask.h)}</b><p class="nxf">${ask.f.map(f => `<span>${esc(f)}</span>`).join('<i>+</i>')}</p><p class="mvp"><span>"${esc(ask.p)}"</span><button class="qcp" data-q="${esc(ask.p)}" data-msg="복사했어요. AI Studio 채팅창에 붙여 넣으세요">복사</button></p></div>` : '')
+    + `<p class="mvg">지금 넣을 수 있는 것</p>` + grid(all.filter(([x]) => !x.later)) + `<p class="mvg">만화·미션을 만든 뒤에</p>` + grid(all.filter(([x]) => x.later)); };
 /* 캡처 단축키: 레퍼런스 팁 칸 오른쪽(좁으면 아래) */
 const CAPTURE = `<aside class="caph" data-mk="sth"><b>마음에 드는 그림 한 장 캡처</b><span><i>윈도우</i><kbd>⊞ Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span><span><i>맥</i><kbd>⇧ Shift</kbd>+<kbd>⌘ Cmd</kbd>+<kbd>4</kbd></span></aside>`;
 /* 실습 장은 PPT처럼 한 덩어리씩: data-u 번호가 지금 순서(st.b)보다 크면 숨김. bl은 강사 노트에 보일 이름 */
@@ -1563,11 +1585,13 @@ function stepHtml(s){
   if (req.length) todos.push([`자료 내려받기${s.filesHint ? `<small>${esc(s.filesHint)}</small>` : ''}`, say.files, say.filesTip, dlsHtml(req), '자료 내려받기']);
   if (s.styles) todos.push([esc(s.stylesTitle || '레퍼런스 찾기'), say.styles, say.stylesTip, stylesHtml(s), '그림체 예시', null, s.stylesHow ? CAPTURE : '']);
   const wEm = `<em class="w-${w0[0]}">${esc(w0[1] || wp[0])}</em>`;
-  if (s.prompt) todos.push([s.promptTitle ? esc(s.promptTitle).replace('{w}', wEm) : wp.length ? `프롬프트를 복사해 ${wEm}에 붙여 넣기` : '프롬프트를 복사해 붙여 넣기', say.prompt, say.promptTip,
-    pbox('프롬프트', s.prompt, 0, s.id) + waitHtml(s.wait, 'w0') + (s.refsUp ? refsHtml(s) : '') + (s.tips ? `<div class="tips"><b>답할 때 참고</b><ul>${s.tips.map((t, i) => `<li data-mk="ti${i}">${esc(t)}</li>`).join('')}</ul></div>` : ''), '프롬프트']);
+  // 할 일 제목 = 이 프롬프트로 하는 일(pt). 붙여 넣으라는 말은 그 아래 작은 줄로(12-16 강사: 번호와 '붙여 넣기'만 있어 흐름을 알기 어려움)
+  const how = x => `<small class="psub">${x ? esc(x).replace('{w}', wEm) : wp.length ? `프롬프트를 복사해 ${wEm}에 붙여 넣기` : '프롬프트를 복사해 붙여 넣기'}</small>`;
+  if (s.prompt) todos.push([esc(s.pt || s.title) + how(s.promptTitle), say.prompt, say.promptTip,
+    pbox('프롬프트', s.prompt, 0, s.id) + waitHtml(s.wait, 'w0') + (s.refsUp ? refsHtml(s) : '') + (s.tips ? `<div class="tips"><b>답할 때 참고</b><ul>${s.tips.map((t, i) => `<li data-mk="ti${i}">${esc(t)}</li>`).join('')}</ul></div>` : ''), s.pt || '프롬프트']);
   if (s.fix) todos.push([esc(s.fix.t), null, s.fix, '', '고치는 법']);   // 12-15: 만들기만 있고 고치는 법이 없어서
-  xtras(s).forEach((x, j) => todos.push([esc(x.t || '이어서 붙여 넣기'), j ? null : say.extra, j ? null : say.extraTip, pbox('이어서', x.p, j + 1, s.id) + waitHtml(x.w, 'w' + (j + 1)), '이어서 붙여 넣기']));
-  if (s.motions) todos.push(['기다리는 동안 둘러보기: 움직임 이름', say.motions, say.motionsTip, motionsHtml(s.motions), '움직임 예시']);
+  xtras(s).forEach((x, j) => todos.push([esc(x.t || '이어서 붙여 넣기') + how(x.sub || '이어서 {w}에 붙여 넣기'), j ? null : say.extra, j ? null : say.extraTip, pbox('이어서', x.p, j + 1, s.id) + waitHtml(x.w, 'w' + (j + 1)), x.t || '이어서 붙여 넣기']));
+  if (s.motions) todos.push([esc(s.motionsT || '움직임 고르기'), say.motions, say.motionsTip, motionsHtml(s.motions, s.ask), '움직임 예시']);
   if (s.guide) todos.push(['이어서 따라 하기', null, null, '', '따라 하기', s.guide]);
   if (s.guide2) todos.push([esc(s.guide2Title || '이어서'), null, null, '', s.guide2Title || '따라 하기', s.guide2, '', 'gr']);
   if (s.points) todos.push(['이어서 따라 하기', say.points, null, `<ol class="steps">${s.points.map((t, i) => `<li data-mk="pt${i}">${esc(t)}</li>`).join('')}</ol>`, '따라 하기']);
@@ -1740,18 +1764,18 @@ function render(){
       if (was && IS_T){ const b2 = $('#stage').querySelector(`.pbox[data-k="${k}"] .ped`); b2 && b2.click(); } };
     ped.onclick = () => { const on = !box.classList.contains('ed'); setEd(on); ped.textContent = on ? '✓ 고치기 끝' : '✎ 고치기'; ped.classList.toggle('on', on); };
     if (!IS_T) setEd(true); });
-  // 움직임 고르기(12-15: 여러 개 골라 P10 내 요청 더하기에 한 줄씩, 고른 것 모두 복사)
-  const mvPicked = k => MOTIONS.map(x => x.p).filter(p => mvHas(k, p));
-  const mvSave = () => { try { localStorage.setItem('csadd', JSON.stringify(adds)); } catch(e){} };
-  const mvDraw = () => el.querySelectorAll('.mvbar').forEach(bar => { const k = bar.dataset.t, n = mvPicked(k).length, to = k.split(':')[0].toUpperCase();
-    bar.classList.toggle('on', n > 0); bar.querySelector('.mvn').innerHTML = n ? `<b>${n}개</b> 골랐어요 · ${to} 프롬프트에 함께 들어가요` : `마음에 드는 움직임을 여러 개 골라 보세요 · ${to} 프롬프트에 함께 들어가요`;
-    el.querySelectorAll('.mvadd').forEach(b => { const on = mvHas(b.dataset.t, b.dataset.p); b.classList.toggle('on', on); b.textContent = (on ? '✓ ' : '＋ ') + to + '에 더하기'; b.closest('.mvc').classList.toggle('pick', on); }); });
+  // 움직임 고르기(P9-3): 고른 줄은 P10 상자의 내 요청 더하기로
+  const mvSave = () => { try { localStorage.setItem('csadd', JSON.stringify(adds)); } catch(e){}
+    el.querySelectorAll('.paddt').forEach(t => { t.value = adds[t.dataset.k] || ''; t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }); };
+  const mvDraw = () => el.querySelectorAll('.mvbar').forEach(bar => { const n = MOTIONS.filter(x => mvHas(bar.dataset.t, x.p)).length;
+    bar.classList.toggle('on', n > 0); bar.querySelector('.mvn').innerHTML = n ? `<b>${n}개</b> 골랐어요 · P10 프롬프트에 함께 들어가요` : '여러 개 골라도 됩니다 · P10 프롬프트에 함께 들어가요';
+    el.querySelectorAll('.mvadd').forEach(b => { const on = mvHas(b.dataset.t, b.dataset.p); b.classList.toggle('on', on); b.textContent = (on ? '✓ ' : '＋ ') + 'P10에 더하기'; b.closest('.mvc').classList.toggle('pick', on); }); });
   el.querySelectorAll('.mvadd').forEach(b => b.onclick = e => { e.stopPropagation();   // 강사가 눌러도 형광펜은 안 켜짐
     const k = b.dataset.t, p = b.dataset.p, ls = (adds[k] || '').split('\n').map(x => x.trim()).filter(Boolean), on = !ls.includes(p);
     const nx = on ? [...ls, p] : ls.filter(x => x !== p); if (nx.length) adds[k] = nx.join('\n'); else delete adds[k];
     mvSave(); mvDraw(); });
-  el.querySelectorAll('.mvcp').forEach(b => b.onclick = e => { e.stopPropagation(); const ls = mvPicked(b.closest('.mvbar').dataset.t);
-    if (!ls.length) return toast('먼저 움직임을 골라 주세요'); copy(ls.join('\n'), b, `${ls.length}줄을 복사했어요`); });
+  el.querySelectorAll('.mvcp').forEach(b => b.onclick = e => { e.stopPropagation(); const k = b.closest('.mvbar').dataset.t;
+    const ls = MOTIONS.map(x => x.p).filter(p => mvHas(k, p)); if (!ls.length) return toast('먼저 움직임을 골라 주세요'); copy(ls.join('\n'), b, `${ls.length}줄을 복사했어요`); });
   el.querySelectorAll('.mvclr').forEach(b => b.onclick = e => { e.stopPropagation(); const k = b.closest('.mvbar').dataset.t;
     const ls = (adds[k] || '').split('\n').map(x => x.trim()).filter(x => x && !MOTIONS.some(m => m.p === x)); if (ls.length) adds[k] = ls.join('\n'); else delete adds[k];
     mvSave(); mvDraw(); });
@@ -1766,8 +1790,7 @@ function render(){
   bindMarks(el);
   el.querySelectorAll('.hpc').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); copy(b.dataset.say, b); });
   el.querySelectorAll('.qcp').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); copy(b.dataset.q, b, b.dataset.msg || '검색어를 복사했어요'); });
-  el.querySelectorAll('.stq a').forEach(a => a.onclick = e => e.stopPropagation());
-  el.querySelectorAll('.stqt').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); const on = b.closest('.stybox').classList.toggle('showq'); b.textContent = on ? '검색어 접기' : '🔍 검색어로 더 찾아보기'; });
+  el.querySelectorAll('.stq a,.sfind').forEach(a => a.onclick = e => e.stopPropagation());
   // 발췌본 학교급을 고르면 프롬프트의 학교급 빈칸도 맞춤(12-15: 중·고등 연수생이 초등 기본값으로 흘러가지 않게). 직접 고친 값은 건드리지 않음
   el.querySelectorAll('.lvp[class*="lv-"]').forEach(a => a.addEventListener('click', () => { const L = LVF[a.textContent.trim()]; if (!L) return; let ch = false;
     Object.keys(LVF.초등).forEach(k => { const auto = Object.values(LVF).map(o => o[k]); if (fills[k] && !auto.includes(fills[k])) return; if (L[k] === k) { if (fills[k]) { delete fills[k]; ch = true; } } else if (fills[k] !== L[k]) { fills[k] = L[k]; ch = true; } });
