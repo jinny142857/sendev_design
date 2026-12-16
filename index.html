@@ -1037,6 +1037,15 @@ body.teacher [data-mk]:not(.hl):hover{box-shadow:0 0 0 2px var(--hl)}
 .foot .nav{background:var(--glass3);border:1px solid var(--line);border-radius:14px;padding:12px 20px;font-weight:700}
 .foot .nav:disabled{opacity:.35;cursor:default}
 .foot .nav.nx{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0;padding:12px 30px;font-weight:800}
+.memo{position:fixed;z-index:55;display:flex;flex-direction:column;min-width:260px;min-height:150px;max-width:100vw;max-height:100vh;resize:both;overflow:hidden;border-radius:18px;background:#FFF9DC;border:1.5px solid #EBD88A;box-shadow:0 24px 60px -18px rgba(40,34,10,.45)}
+.memo[hidden]{display:none}
+.memoh{flex:none;display:flex;align-items:center;gap:6px;padding:8px 10px 8px 16px;background:#FBE9A0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.memo.drag .memoh{cursor:grabbing}
+.memoh b{flex:1;font-size:15px;font-weight:800;color:#5A4A0C;white-space:nowrap;overflow:hidden}
+.memoh button{min-width:38px;height:34px;padding:0 9px;border:0;border-radius:10px;background:rgba(255,255,255,.75);color:#3F3408;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.memoh button:hover{background:#fff}
+.memo textarea{flex:1;width:100%;min-height:0;padding:14px 20px 20px;border:0;outline:0;resize:none;background:transparent;color:#1C1A12;font-family:inherit;font-weight:700;line-height:1.4;word-break:keep-all}
+.memo textarea::placeholder{color:#B5A768;font-weight:600}
 .ttools{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;gap:8px}
 .ttools .nav{padding:10px 14px;font-size:14px}
 @media(max-width:860px){.ttools{position:static;transform:none}}
@@ -1166,7 +1175,7 @@ body.noside.peek .side{display:grid;position:fixed;right:16px;top:76px;width:260
       <button class="st done hide" id="bDone">다 했어요</button>
       <button class="nav nx hide" id="fNext">다음 →</button>
       <span class="follow-msg hide" id="fMsg">강사 화면을 따라가는 중입니다</span>
-      <span class="ttools hide" id="ttools"><button class="nav" id="bNtc" title="강사 화면 위쪽에 안내 띄우기">📢 안내</button><button class="nav" id="bBig" title="강사 화면 위쪽에 타이머 띄우기">⏱ 타이머</button></span>
+      <span class="ttools hide" id="ttools"><button class="nav" id="bNtc" title="강사 화면 위쪽에 안내 띄우기">📢 안내</button><button class="nav" id="bBig" title="강사 화면 위쪽에 타이머 띄우기">⏱ 타이머</button><button class="nav" id="bMemo" title="옮길 수 있는 큰 글씨 메모창 띄우기">📝 메모</button></span>
     </footer>
   </div>
 </div>
@@ -1193,6 +1202,7 @@ body.noside.peek .side{display:grid;position:fixed;right:16px;top:76px;width:260
 </div>
 <div class="zoom" id="zoom" hidden role="dialog" aria-label="그림 크게 보기"><img id="zImg" alt=""><span>아무 곳이나 누르면 닫힙니다</span></div>
 <div class="toast" id="toast"></div>
+<section class="memo" id="memo" hidden aria-label="메모창"><div class="memoh" id="memoH"><b>⠿ 메모 · 여기를 잡고 옮기기</b><button id="memoS" aria-label="글자 작게">가−</button><button id="memoL" aria-label="글자 크게">가＋</button><button id="memoC">지우기</button><button id="memoX" aria-label="메모창 닫기">✕</button></div><textarea id="memoT" placeholder="여기에 적으세요" spellcheck="false" aria-label="메모 내용"></textarea></section>
 <div class="tdlg" id="dlg" hidden role="dialog" aria-modal="true"><form class="dbox" id="dbox"></form></div>
 
 
@@ -1946,6 +1956,29 @@ function drawTimer(){
 }
 setInterval(drawTimer, 1000);
 
+/* ── 메모창(12-16 강사): 강사 화면에만 뜨고 저장·전송은 이 브라우저(localStorage cs-memo)에만. 윗줄을 끌어 옮기고, 오른쪽 아래 모서리로 크기 조절 ── */
+const memo = { t: '', f: 44, on: false, w: 520, h: 320 }; try { Object.assign(memo, JSON.parse(localStorage.getItem('cs-memo')) || {}); } catch(e){}
+const memoSave = () => { try { localStorage.setItem('cs-memo', JSON.stringify(memo)); } catch(e){} };
+function memoPut(){   // 창 크기가 바뀌어도 화면 밖으로 나가지 않게
+  const b = $('#memo'); memo.w = Math.min(memo.w, innerWidth); memo.h = Math.min(memo.h, innerHeight);
+  if (memo.x == null){ memo.x = innerWidth - memo.w - 24; memo.y = innerHeight - memo.h - 96; }
+  memo.x = Math.max(0, Math.min(memo.x, innerWidth - memo.w)); memo.y = Math.max(0, Math.min(memo.y, innerHeight - memo.h));
+  Object.assign(b.style, { left: memo.x + 'px', top: memo.y + 'px', width: memo.w + 'px', height: memo.h + 'px' }); }
+function memoShow(on, focus){ const b = $('#memo'); memo.on = on; b.hidden = !on; $('#bMemo').classList.toggle('on', on);
+  if (on){ $('#memoT').value = memo.t; $('#memoT').style.fontSize = memo.f + 'px'; memoPut(); focus && $('#memoT').focus(); } memoSave(); }
+const memoFont = k => { memo.f = Math.round(Math.max(18, Math.min(160, memo.f * k))); $('#memoT').style.fontSize = memo.f + 'px'; memoSave(); };
+$('#bMemo').onclick = () => memoShow(!memo.on, true);
+$('#memoX').onclick = () => memoShow(false); $('#memoS').onclick = () => memoFont(1 / 1.18); $('#memoL').onclick = () => memoFont(1.18);
+$('#memoC').onclick = () => { if (memo.t && !confirm('메모를 모두 지울까요?')) return; memo.t = $('#memoT').value = ''; memoSave(); $('#memoT').focus(); };
+$('#memoT').oninput = e => { memo.t = e.target.value; memoSave(); };
+$('#memoT').onkeydown = e => { if (e.key === 'Escape'){ e.stopPropagation(); e.target.blur(); } };
+$('#memoH').onpointerdown = e => { if (e.target.closest('button') || e.button) return; e.preventDefault(); const H = $('#memoH'), dx = e.clientX - memo.x, dy = e.clientY - memo.y;
+  $('#memoT').blur(); H.setPointerCapture(e.pointerId); $('#memo').classList.add('drag');
+  H.onpointermove = v => { memo.x = v.clientX - dx; memo.y = v.clientY - dy; memoPut(); };
+  H.onpointerup = H.onpointercancel = () => { H.onpointermove = H.onpointerup = H.onpointercancel = null; $('#memo').classList.remove('drag'); memoSave(); }; };
+new ResizeObserver(() => { const b = $('#memo'); if (b.hidden || !b.offsetWidth) return; memo.w = b.offsetWidth; memo.h = b.offsetHeight; memoSave(); }).observe($('#memo'));
+addEventListener('resize', () => memo.on && !$('#memo').hidden && memoPut());
+
 /* ── 안내창·큰 타이머(12-15, 강사 요청으로 연수생 화면에는 안 띄움): 강사 화면 위쪽 띠(#tban)에만.
    강사 화면을 크게 비추며 공통 안내나 남은 시간을 보여 주는 용. 저장·전송하지 않음 ── */
 function drawBan(){ $('#tban').classList.toggle('hide', !IS_T || (!st.nt && !st.bt)); }
@@ -2113,7 +2146,7 @@ function enter(){
   $('#tocTitle').textContent = COURSE.title; $('#tocSub').textContent = COURSE.sub;
   if (st.code){ $('#codeChip').textContent = st.code; $('#codeChip').classList.remove('hide'); }
   $('#live').textContent = IS_T ? '강사 화면' : st.solo ? '혼자 보기' : '강사 화면과 연결됨';
-  if (IS_T){ document.body.classList.add('teacher'); $('#side').classList.remove('hide'); $('#ttools').classList.remove('hide'); }   // 이전·다음은 아래 줄(12-15)
+  if (IS_T){ document.body.classList.add('teacher'); $('#side').classList.remove('hide'); $('#ttools').classList.remove('hide'); if (memo.on) memoShow(true); }   // 이전·다음은 아래 줄(12-15)
   let keep = false; try { keep = localStorage.getItem('cs-toc') === '1'; } catch(e){}
   setToc(keep && !narrow());   // 기본은 접힘. 넓은 화면에서 펼쳐 두었으면 다음에도 펼침
   render();
