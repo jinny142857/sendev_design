@@ -141,7 +141,7 @@
   - `rooms/{code}/people/{uid}`: `{ n, at }` 접속 중 표시(onDisconnect로 지움)
   - `rooms/{code}/status/{stepId}/{uid}`: `{ s: 'done'|'help', n }`
   - `rooms/{code}/marks`: 형광펜 `{ step, keys }` 강사만 쓰기
-  - `rooms/{code}/gallery/{uid}`: 작품 `{ n 이름, lv 'e'|'m'|'h', url, at }`. 본인 또는 강사만 쓰기/지우기. 규칙에서 `https://…github.io/…` 주소만 받음
+  - `rooms/{code}/gallery/{uid}`: 작품 `{ n 이름, lv 'e'|'m'|'h', url, at }`. 본인 또는 강사만 쓰기/지우기. 규칙에서 `https://` 주소면 모두 받음(12-17, 그전에는 github.io만)
   - `rooms/{code}/spot`: 강사의 "함께 보기" `{ u: uid, at }` 또는 없음. 강사만 쓰기
   - `rooms/{code}/board`: 첫 장 알림판 `{ head, cards: [{ t, b }], at }` 강사만 쓰기. 없으면 `content.js`의 `BOARD`를 보여 줌
 - 화면 구성(2026-12-11 개편, 12-14 수정): 목차는 **기본 접힘**. 위 줄 "☰ 목차"로 펼침. 901px 이상에서는 왼쪽에 붙고(펼친 상태를 `localStorage` `cs-toc`에 기억), 900px 이하에서는 서랍으로 덮음(Esc·바깥 누르기·단계 고르면 닫힘). 강사 화면은 보통 화면 왼쪽 절반(약 960px), 연수생 노트북도 반으로 나눠(약 720px) 오른쪽에 AI Studio를 띄우는 것을 전제로 함
@@ -167,6 +167,14 @@
 ## 시험 방법
 
 `python3 -m http.server`로 이 폴더를 띄운 뒤(파일을 직접 열면 `?teacher`가 안 먹는 미리보기가 있음) 체험 모드로 탭 두 개: 하나는 `index.html?teacher`(코드 1234, 비번 abcd), 하나는 `index.html`(코드 1234). 고친 뒤에는 브라우저 캐시 때문에 `content.js`가 옛것으로 남을 수 있으니 강력 새로고침. Playwright로도 같은 방식으로 시험했고 동기화, 도움 요청 표시, 틀린 비밀번호 차단, 390px 폭 화면을 확인함. 실제 Firebase(프로젝트 `eduportal-2a4ca`, 싱가포르, 같은 프로젝트의 다른 앱은 이메일 로그인을 씀) 연결은 2026-12-14 시험 완료: 강사 입장, 연수생 별도 익명 계정으로 읽기·접속·다 했어요·작품 올리기 허용, 화면 넘기기·형광펜·알림판·함께 보기·남의 상태 쓰기·비밀번호 읽기·틀린 비밀번호로 강사 되기·깃헙 아닌 주소는 모두 막힘 확인. 시험용 입장 코드 9999의 흔적이 DB에 남아 있음.
+
+## 1차 강의 피드백 반영 (2026-12-17)
+
+- **프롬프트 모음 PDF**: `files/프롬프트_모음.pdf`. "전체 자료 보기"(혼자 보기)의 위 줄 단추(`#pdfBtn`)로 내려받음. 강사·실시간 연수생 화면에는 안 보임. **프롬프트를 고치면 `node _ref/prompts-pdf.mjs`로 다시 만들기**(content.js에서 뽑음, `_ref/`는 깃헙에 안 올라감)
+- **배포하기(D) 안내 보강**: 빠져 있던 단계(Continue with Google, Install & Authorize, **Public 고르기**, 첫 **Push changes**, in sync 확인, source saved)를 12-15 캡처로 채움(`img/guide/da1~da7`, 아이디·이메일 가림)
+- **깃헙은 개인 구글 계정으로**: 센에듀 계정은 막히는 경우가 많음(강사). AI Studio는 센에듀 그대로
+- **버셀로 배포하기(새 장 `dv`, 번호 V)**: D 다음. 페이지스가 안 된 사람용. `va1`은 실제 가입 화면, `va2~va5`는 설명용 그림. 버셀은 framework가 Other이고 `public` 폴더가 있으면 그 안만 내보내 맨 위 index.html이 빠짐 → 프롬프트 V가 `vercel.json`(framework null, buildCommand "", installCommand "", outputDirectory ".")을 만들게 함. `vercel build`로 이 컴퓨터에서 확인(AI Studio에서 프롬프트 V를 시험하지는 못함)
+- **산출물 공유하기**: 주소 제한을 뺌. github.com, aistudio.google.com, vercel.com, app.netlify.com은 남이 못 여는 작업 화면이라 안내만. **Firebase 콘솔에 새 규칙을 게시해야** 버셀·네트리파이 주소가 저장됨(12-17 시험방에서 옛 규칙이 막는 것 확인)
 
 ## 다음 할 일
 

@@ -185,6 +185,7 @@ body.teacher .chip.tmr{cursor:pointer}
 .chip.tmr.over{background:#FFEBEE;border-color:#EF9A9A}.chip.tmr.over b,.chip.tmr.over small{color:#C62828}
 .chip.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--build);box-shadow:0 0 0 0 var(--build);animation:ping 2.4s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(15,166,116,.55)}70%,100%{box-shadow:0 0 0 7px rgba(15,166,116,0)}}
+.chip.pdfb{background:var(--solid);border-color:var(--solid);color:var(--on-solid);text-decoration:none;padding:8px 14px;font-size:14px}.chip.pdfb i{font-style:normal}
 .chip.code{font-family:var(--display);letter-spacing:.16em;font-weight:800}
 .tocbtn{display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap;padding:8px 13px;border-radius:12px;background:var(--glass3);border:1px solid var(--line);font-size:14px;font-weight:700;transition:background .15s}
 .tocbtn:hover{background:var(--glass)}
@@ -206,10 +207,12 @@ body.teacher .wrap{max-width:1340px;grid-template-columns:minmax(0,1fr) 300px}
   .toc{position:fixed;left:0;top:0;z-index:30;width:min(300px,86vw);transform:translateX(-102%);transition:transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 50px rgba(0,0,20,.3);background:var(--bg)}
   body.toc-open .toc{transform:none}
   body.toc-open .scrim{display:block;position:fixed;inset:0;z-index:29;background:var(--scrim);backdrop-filter:blur(2px)}
+  .chip.pdfb{padding:7px 11px;font-size:13px}
   .top .prog,.top .chip.live,.chip.tmr small,.chip.tmr i{display:none}
   .top{gap:8px}
 }
 
+@media(max-width:560px){.chip.pdfb i{display:none}}
 /* ── 장 ── */
 .stage{position:relative;background:var(--glass);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);border:1px solid var(--stroke);border-radius:30px;padding:clamp(24px,3.4vw,48px);box-shadow:var(--sh)}
 /* 장이 바뀌면 내용이 위에서부터 차례로 살짝 떠오름 */
@@ -1198,6 +1201,7 @@ body.noside.peek .side{display:grid;position:fixed;right:16px;top:76px;width:260
       <span class="tnav hide" id="tnav"><button id="tPrev">← 이전</button><button class="nx" id="tNext">다음 →</button></span>
       <button class="chip tmr hide" id="tmr" type="button"></button>
       <span class="chip live" id="live"></span>
+      <a class="chip pdfb hide" id="pdfBtn" href="files/프롬프트_모음.pdf" download title="모든 프롬프트를 PDF 한 파일로 내려받기">↓ <i>프롬프트 모음&nbsp;</i>PDF</a>
       <span class="chip code hide" id="codeChip"></span>
     </header>
     <div class="tban hide" id="tban" aria-live="polite">
@@ -1325,7 +1329,7 @@ const st = { code: null, uid: null, name: '', cur: 0, teach: 0, b: 0, teachB: 0,
 let lastMarkKeys = {};
 const N = STEPS.length;
 const isEnd = () => st.cur === N - 1 || !!STEPS[st.cur].last;   // last: 고맙습니다 장에서 '다음'이 멈춤
-const WH = { '채팅': ['chat', 'AI Studio 채팅'], 'Build': ['build', 'AI Studio 채팅창'], '깃헙': ['git', '깃헙'] };
+const WH = { '채팅': ['chat', 'AI Studio 채팅'], 'Build': ['build', 'AI Studio 채팅창'], '깃헙': ['git', '깃헙'], '버셀': ['git', '버셀'] };
 const whereParts = w => String(w || '').split('→').map(x => x.trim()).filter(Boolean);
 const stageOf = id => { for (const f of FLOW) for (const g of f.stages) if (g.ids.includes(id)) return g; return null; };
 const sessName = n => n === 9 ? '도움' : n ? n + '차시' : '시작';
@@ -1735,7 +1739,8 @@ function stepHtml(s){
 /* ── 작품 게시판: rooms/{code}/gallery/{uid} = { n 이름, lv 'e'|'m'|'h', url, at }. 한 사람 한 작품(다시 올리면 고치기) ── */
 const LV = { e: '초', m: '중', h: '고' };
 let gFilter = 'all', gLv = '', viewing = null, spotSeen = 0;
-const GH = /^https:\/\/[a-z0-9-]+\.github\.io(\/\S*)?$/;
+// 12-17 강사: 깃헙 페이지스뿐 아니라 버셀·네트리파이 등 어떤 배포 주소든 받음. 아래 넷은 남이 못 여는 작업 화면 주소라 안내만
+const WEB = /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?(\/\S*)?$/i, NOTPUB = /^https:\/\/(www\.)?(github\.com|aistudio\.google\.com|vercel\.com|app\.netlify\.com)(\/|$)/i;
 function normUrl(t){
   t = String(t || '').trim(); if (!t) return '';
   if (!/^https?:\/\//i.test(t)) t = 'https://' + t;
@@ -1746,8 +1751,8 @@ const gRO = 'ResizeObserver' in window ? new ResizeObserver(es => es.forEach(e =
 function galleryHtml(s){
   const g = stageOf(s.id), on = !!st.code;
   const form = on ? `<div class="gform">
-      <label class="el" for="gUrl">내 작품 주소 <small>깃헙 페이지 주소 (…github.io)</small></label>
-      <input id="gUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://아이디.github.io/저장소이름/">
+      <label class="el" for="gUrl">내 작품 주소 <small>깃헙 페이지스 · 버셀 · 네트리파이 등 배포한 주소</small></label>
+      <input id="gUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://로 시작하는 내 배포 주소">
       <div class="grow2"><span class="lvseg" id="gLv" role="group" aria-label="학교급">${Object.entries(LV).map(([k, v]) => `<button data-lv="${k}">${v}</button>`).join('')}</span>
         <input id="gName" maxlength="20" placeholder="이름(소속교)" aria-label="이름">
         <button class="gbtn" id="gPost">올리기</button><button class="gbtn ghost hide" id="gDel">내리기</button></div>
@@ -1768,7 +1773,8 @@ function drawFormState(){ const m = mine(); if (!$('#gPost')) return; $('#gPost'
 function gMsg(t, err){ const p = $('#gMsg'); if (p){ p.textContent = t; p.classList.toggle('err', !!err); } }
 async function postWork(){
   const url = normUrl($('#gUrl').value), n = $('#gName').value.trim().slice(0, 20);
-  if (!GH.test(url) || url.length > 300){ gMsg('깃헙 페이지 주소만 올릴 수 있어요. 예: https://아이디.github.io/저장소이름/', true); $('#gUrl').focus(); return; }
+  if (NOTPUB.test(url)){ gMsg('이건 나만 보는 작업 화면 주소예요. 배포된 주소를 넣어 주세요. 예: …github.io, …vercel.app, …netlify.app', true); $('#gUrl').focus(); return; }
+  if (!WEB.test(url) || url.length > 300){ gMsg('주소를 다시 확인해 주세요. 배포한 주소를 그대로 복사해 붙여 넣으면 됩니다.', true); $('#gUrl').focus(); return; }
   if (!gLv){ gMsg('초·중·고 중 하나를 눌러 주세요', true); return; }
   if (!n){ gMsg('이름을 넣어 주세요', true); $('#gName').focus(); return; }
   const had = !!mine(), v = { n, lv: gLv, url, at: Date.now() };
@@ -2213,6 +2219,7 @@ function enter(){
   $('#app').classList.remove('hide'); leaveJoin();
   $('#tocTitle').textContent = COURSE.title; $('#tocSub').textContent = COURSE.sub;
   if (st.code){ $('#codeChip').textContent = st.code; $('#codeChip').classList.remove('hide'); }
+  $('#pdfBtn').classList.toggle('hide', !st.solo);   // 전체 자료 보기에서만(12-17 강사)
   $('#live').textContent = IS_T ? '강사 화면' : st.solo ? '혼자 보기' : '강사 화면과 연결됨';
   if (IS_T){ document.body.classList.add('teacher'); $('#side').classList.remove('hide'); $('#ttools').classList.remove('hide'); if (memo.on) memoShow(true); }   // 이전·다음은 아래 줄(12-15)
   let keep = false; try { keep = localStorage.getItem('cs-toc') === '1'; } catch(e){}
