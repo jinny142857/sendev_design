@@ -175,6 +175,9 @@
 - **깃헙은 개인 구글 계정으로**: 센에듀 계정은 막히는 경우가 많음(강사). AI Studio는 센에듀 그대로
 - **버셀로 배포하기(새 장 `dv`, 번호 V)**: D 다음. 페이지스가 안 된 사람용. `va1`은 실제 가입 화면, `va2~va5`는 설명용 그림. 버셀은 framework가 Other이고 `public` 폴더가 있으면 그 안만 내보내 맨 위 index.html이 빠짐 → 프롬프트 V가 `vercel.json`(framework null, buildCommand "", installCommand "", outputDirectory ".")을 만들게 함. `vercel build`로 이 컴퓨터에서 확인(AI Studio에서 프롬프트 V를 시험하지는 못함)
 - **산출물 공유하기**: 주소 제한을 뺌. github.com, aistudio.google.com, vercel.com, app.netlify.com은 남이 못 여는 작업 화면이라 안내만. **Firebase 콘솔에 새 규칙을 게시해야** 버셀·네트리파이 주소가 저장됨(12-17 시험방에서 옛 규칙이 막는 것 확인)
+- **AI Studio 둘러보기(새 장 `look`)**: P2 다음. 맨 위에 **전체 화면 그림**(`top`, `lk0`: 아이콘마다 번호·이름표) → 아래에 같은 번호로 자세히(강사 요청). 미리보기·아티팩트·코드, 크게 보기, 그림 폴더(src/assets/images = AI가 그린 것, public/assets/aistudio = 첨부한 것), Export ZIP. 그림 `lk0`, `lk2b~lk5`는 강사 캡처(`shots/6_둘러보기/`, 깃헙에 안 올림)에서 자름. 막대그래프 아이콘은 하는 일을 확인하지 못해 설명하지 않음
+- **P10 = 만든 자료 모아 받기**: 앱 안에 체크 창을 만들던 프롬프트(`?files`)를 빼고, 강사가 AI Studio에서 돌려 성공한 방식(download.html + ZIP, 약 3분 30초)을 다듬어 넣음. 결과 그림 `zp1~zp3`(주소의 고유 번호는 가림), "리디렉션 알림"은 주소를 한 번 더 누르기. P12도 같은 ZIP을 다시 만들게 맞춤. 받은 뒤 ZIP은 지우고 올리기(안 지우면 배포 주소에서 누구나 받음). 다듬은 글 그대로는 시험하지 못함
+- 센에듀 계정은 TTS가 403으로 막히는 일이 있음(강사 화면, 12-17). 화면에는 아직 안 넣음
 
 ## 다음 할 일
 

@@ -312,6 +312,7 @@ body.teacher .know li{font-size:19.5px}
 .gdn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:16px;color:#fff;background:#F08A3C}
 .gdt{font-size:19px;font-weight:600;line-height:1.45;padding:3px 6px;margin-left:-6px;border-radius:8px}
 .gdt b{font-weight:800}
+.gdtop{display:block;width:100%;height:auto;margin:20px 0 8px;border-radius:16px;border:1px solid var(--line2);box-shadow:var(--sh2);background:#fff}   /* 설명 장 맨 위 전체 화면 그림 */
 .gdi{margin-top:8px;max-width:100%;max-height:min(56vh,460px);width:auto;height:auto;border-radius:14px;border:1px solid var(--line2);box-shadow:var(--sh2);background:#fff}
 .gdlink{margin-top:14px;font-size:18px;font-weight:700}
 /* 막힐 때 칸 */
@@ -1552,7 +1553,7 @@ const plain = t => String(t).replace(/\*\*/g, '');
 const guideList = (list, start, pre = 'gd') => `<ol class="gd">${list.map((x, i) => `<li class="gds bu" data-u="${start + i + 1}" data-bl="${esc(plain(x.t))}"><span class="gdn">${i + 1}</span><div class="gdb"><p class="gdt" data-mk="${pre}${i}">${inline(x.t)}</p>${x.img ? `<img class="gdi zm" src="${esc(x.img)}" data-z="${esc(x.img)}" alt="${esc(plain(x.t))}" loading="lazy">` : ''}</div></li>`).join('')}</ol>`;
 function guideHtml(s){
   return `<div class="kick">${phHtml(s.ph)}<span class="stg">${sessName(s.session)}</span></div><h2>${esc(s.title)}</h2>${s.big ? `<p class="bigl" data-mk="big">${inline(s.big)}</p>` : ''}${s.lead ? `<p class="lead">${esc(s.lead)}</p>` : ''}
-    ${s.link ? `<p class="gdlink">${inline(s.link)}${s.linkTip ? `<small>${inline(s.linkTip)}</small>` : ''}</p>` : ''}${guideList(s.guide || [], 0)}${helpInline(s)}${refsHtml(s)}`;
+    ${s.link ? `<p class="gdlink">${inline(s.link)}${s.linkTip ? `<small>${inline(s.linkTip)}</small>` : ''}</p>` : ''}${s.top ? `<img class="gdtop zm" src="${esc(s.top.img)}" data-z="${esc(s.top.img)}" alt="${esc(s.top.t)}">` : ''}${guideList(s.guide || [], 0)}${helpInline(s)}${refsHtml(s)}`;
 }
 /* 웹 서약서 흐름: 화면 여섯 칸. loop 칸은 '가치 5개마다 반복' 묶음 안에 */
 function tourHtml(s){
